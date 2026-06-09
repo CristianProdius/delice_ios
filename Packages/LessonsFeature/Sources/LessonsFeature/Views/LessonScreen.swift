@@ -6,61 +6,148 @@ public struct LessonScreen: View {
     @Bindable var viewModel: LessonViewModel
     @State private var quizVM: QuizViewModel?
     @State private var lastReportedSecond: Int = -1
+    @State private var didCompleteVideo: Bool = false
+    @State private var didPassQuiz: Bool = false
 
-    public init(viewModel: LessonViewModel) {
+    public var onNextLesson: ((String) -> Void)?
+
+    public init(viewModel: LessonViewModel,
+                onNextLesson: ((String) -> Void)? = nil) {
         self.viewModel = viewModel
+        self.onNextLesson = onNextLesson
     }
 
     public var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
+            VStack(spacing: 0) {
                 if let lesson = viewModel.lesson {
-                    #if canImport(AVKit)
-                    if let url = lesson.videoURL {
-                        VideoPlayerView(
-                            url: url,
-                            onProgress: { current, total in
-                                guard current != lastReportedSecond, total > 0 else { return }
-                                lastReportedSecond = current
-                                let pct = (Double(current) / Double(total)) * 100
-                                Task { await viewModel.reportProgress(seconds: current, percent: pct, completed: false) }
-                            },
-                            onEnded: {
-                                Task {
-                                    await viewModel.reportProgress(
-                                        seconds: lesson.durationSeconds ?? lastReportedSecond,
-                                        percent: 100, completed: true
-                                    )
-                                }
-                            }
-                        )
-                        .aspectRatio(16/9, contentMode: .fit)
-                        .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.lg))
-                    }
-                    #endif
-
-                    Text(lesson.title)
-                        .font(DeliceTypography.displayBold(size: 24))
-                        .foregroundStyle(DeliceColors.brandPrimary)
-
-                    if let description = lesson.description {
-                        Text(description).font(DeliceTypography.body(size: 15))
-                    }
-
-                    if let quiz = lesson.quiz, quiz.enabled, !quiz.questions.isEmpty {
-                        Divider()
-                        QuizView(viewModel: ensureQuiz(quiz)) { /* onPassed */ }
-                    }
+                    contentBody(lesson: lesson)
                 } else if viewModel.isLoading {
-                    ProgressView().padding(.top, DeliceSpacing.xxl)
+                    loadingPlaceholder
                 } else if let err = viewModel.errorMessage {
-                    Text(err).foregroundStyle(DeliceColors.destructive)
+                    errorState(err)
                 }
             }
             .padding(DeliceSpacing.lg)
         }
         .background(DeliceColors.background)
+        .navigationTitle(viewModel.lesson?.title ?? "")
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
         .task { await viewModel.load() }
+    }
+
+    @ViewBuilder
+    private func contentBody(lesson: LessonDetail) -> some View {
+        VStack(spacing: DeliceSpacing.lg) {
+            #if canImport(AVKit)
+            if let url = lesson.videoURL {
+                VideoPlayerView(
+                    url: url,
+                    onProgress: { current, total in
+                        guard current != lastReportedSecond, total > 0 else { return }
+                        lastReportedSecond = current
+                        let pct = (Double(current) / Double(total)) * 100
+                        Task { await viewModel.reportProgress(seconds: current, percent: pct, completed: false) }
+                    },
+                    onEnded: {
+                        didCompleteVideo = true
+                        Task {
+                            await viewModel.reportProgress(
+                                seconds: lesson.durationSeconds ?? lastReportedSecond,
+                                percent: 100, completed: true
+                            )
+                        }
+                    }
+                )
+                .aspectRatio(16/9, contentMode: .fit)
+                .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.lg))
+                .shadow(color: .black.opacity(0.18), radius: 12, x: 0, y: 6)
+            }
+            #endif
+
+            LessonHeaderCard(
+                lesson: lesson,
+                isCompleted: didCompleteVideo || didPassQuiz
+            )
+
+            if let quiz = lesson.quiz, quiz.enabled, !quiz.questions.isEmpty {
+                SectionAccent()
+
+                VStack(alignment: .leading, spacing: DeliceSpacing.md) {
+                    HStack(spacing: 8) {
+                        Rectangle()
+                            .fill(DeliceColors.brandAccent)
+                            .frame(width: 18, height: 1.5)
+                        Text(String(localized: "lesson.quizEyebrow",
+                                    defaultValue: "KNOWLEDGE CHECK"))
+                            .font(DeliceTypography.bodySemibold(size: 11))
+                            .foregroundStyle(DeliceColors.brandAccent)
+                            .tracking(2.5)
+                    }
+
+                    QuizView(viewModel: ensureQuiz(quiz)) {
+                        didPassQuiz = true
+                    }
+                }
+            }
+
+            if (didPassQuiz || didCompleteVideo), let nextID = lesson.nextLessonId, onNextLesson != nil {
+                Button {
+                    onNextLesson?(nextID)
+                } label: {
+                    HStack(spacing: 6) {
+                        Text(String(localized: "lesson.next",
+                                    defaultValue: "Continue to next lesson"))
+                        Image(systemName: "arrow.right")
+                            .accessibilityHidden(true)
+                    }
+                }
+                .buttonStyle(DeliceButtonStyle.primary)
+                .padding(.top, DeliceSpacing.sm)
+            }
+        }
+    }
+
+    private var loadingPlaceholder: some View {
+        VStack(spacing: DeliceSpacing.lg) {
+            RoundedRectangle(cornerRadius: DeliceRadius.lg)
+                .fill(DeliceColors.cardSurface)
+                .aspectRatio(16/9, contentMode: .fit)
+            VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(DeliceColors.foreground.opacity(0.12))
+                    .frame(height: 20)
+                    .padding(.trailing, 60)
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(DeliceColors.foreground.opacity(0.08))
+                    .frame(height: 14)
+                    .padding(.trailing, 120)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private func errorState(_ err: String) -> some View {
+        VStack(spacing: DeliceSpacing.md) {
+            Image(systemName: "wifi.exclamationmark")
+                .font(.system(size: 32))
+                .foregroundStyle(DeliceColors.mutedFG)
+                .accessibilityHidden(true)
+            Text(err)
+                .font(DeliceTypography.body())
+                .foregroundStyle(DeliceColors.secondaryFG)
+                .multilineTextAlignment(.center)
+            Button(String(localized: "common.retry",
+                          defaultValue: "Retry")) {
+                Task { await viewModel.load() }
+            }
+            .buttonStyle(DeliceButtonStyle.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, DeliceSpacing.xxl)
     }
 
     private func ensureQuiz(_ quiz: LessonQuiz) -> QuizViewModel {

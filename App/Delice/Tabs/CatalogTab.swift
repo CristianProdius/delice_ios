@@ -40,7 +40,10 @@ struct CatalogTab: View {
                             progressOutbox: Container.shared.progressOutbox,
                             courseId: cId, lessonId: lId,
                             locale: locale.current.rawValue
-                        )
+                        ),
+                        onNextLesson: { nextId in
+                            path.append(Destination.lesson(courseId: cId, lessonId: nextId))
+                        }
                     )
                 }
             }
