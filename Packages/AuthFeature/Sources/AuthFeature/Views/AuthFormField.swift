@@ -6,28 +6,46 @@ struct AuthFormField: View {
         case email, password, newPassword, firstName, lastName, text
     }
 
+    struct TrailingLink {
+        let text: String
+        let action: () -> Void
+    }
+
     let title: String
     let placeholder: String
     @Binding var text: String
     let kind: Kind
+    let trailingLink: TrailingLink?
 
     @FocusState private var isFocused: Bool
 
     init(_ title: String,
          placeholder: String,
          text: Binding<String>,
-         kind: Kind = .text) {
+         kind: Kind = .text,
+         trailingLink: TrailingLink? = nil) {
         self.title = title
         self.placeholder = placeholder
         self._text = text
         self.kind = kind
+        self.trailingLink = trailingLink
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title)
-                .font(DeliceTypography.bodyMedium(size: 13))
-                .foregroundStyle(DeliceColors.secondaryFG)
+            HStack(spacing: 4) {
+                Text(title)
+                    .font(DeliceTypography.bodyMedium(size: 13))
+                    .foregroundStyle(DeliceColors.secondaryFG)
+                Spacer(minLength: 0)
+                if let link = trailingLink {
+                    Button(action: link.action) {
+                        Text(link.text)
+                            .font(DeliceTypography.bodyMedium(size: 12))
+                            .foregroundStyle(DeliceColors.brandPrimary)
+                    }
+                }
+            }
 
             field
                 .font(DeliceTypography.body(size: 15))
@@ -108,12 +126,4 @@ struct AuthFormField: View {
         }
     }
     #endif
-}
-
-#Preview {
-    VStack(spacing: 16) {
-        AuthFormField("Email", placeholder: "you@example.com", text: .constant(""), kind: .email)
-        AuthFormField("Password", placeholder: "••••••••", text: .constant(""), kind: .password)
-    }
-    .padding()
 }
