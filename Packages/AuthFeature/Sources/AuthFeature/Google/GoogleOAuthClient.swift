@@ -62,6 +62,15 @@ public final class GoogleOAuthClient: NSObject, @unchecked Sendable {
 
         let scheme = String(redirectURI.split(separator: ":").first ?? "")
 
+        #if DEBUG && canImport(UIKit)
+        let registered = (Bundle.main.infoDictionary?["CFBundleURLTypes"] as? [[String: Any]])?
+            .flatMap { ($0["CFBundleURLSchemes"] as? [String]) ?? [] } ?? []
+        assert(registered.contains(scheme),
+               "Google OAuth redirect scheme '\(scheme)' is not registered in Info.plist CFBundleURLTypes. " +
+               "ASWebAuthenticationSession will silently fail. " +
+               "Add the scheme via the INFOPLIST_KEY_CFBundleURLTypes build setting or a custom Info.plist.")
+        #endif
+
         let callbackURL: URL = try await withCheckedThrowingContinuation { (cont: CheckedContinuation<URL, Error>) in
             let session = ASWebAuthenticationSession(
                 url: authURL,
@@ -113,8 +122,11 @@ public final class GoogleOAuthClient: NSObject, @unchecked Sendable {
     }
 
     private static func randomString(length: Int) -> String {
-        let chars = Array("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789")
-        return String((0..<length).compactMap { _ in chars.randomElement() })
+        // Use base64URL-encoded CSPRNG bytes for the OAuth state nonce.
+        var bytes = [UInt8](repeating: 0, count: max(16, (length * 3) / 4 + 1))
+        _ = SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes)
+        let encoded = Data(bytes).base64URLEncoded
+        return String(encoded.prefix(length))
     }
 }
 

@@ -23,19 +23,15 @@ public struct LoginView: View {
                     headline
                         .padding(.top, DeliceSpacing.xxl)
 
-                    HStack(spacing: 12) {
-                        GoogleSignInButton(variant: .compact) {
-                            if viewModel.isGoogleConfigured {
-                                Task { await viewModel.submitGoogle() }
-                            } else {
-                                showOAuthPlaceholder = true
-                            }
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 12) {
+                            GoogleSignInButton(variant: .compact) { handleGoogleTap() }
+                            appleButton
                         }
-
-                        AppleSignInButtonView { payload in
-                            await viewModel.submitApple(payload: payload)
+                        VStack(spacing: 12) {
+                            GoogleSignInButton(variant: .full) { handleGoogleTap() }
+                            appleButton
                         }
-                        .frame(maxWidth: .infinity)
                     }
                     .padding(.top, DeliceSpacing.lg)
 
@@ -108,6 +104,22 @@ public struct LoginView: View {
         } message: {
             Text(String(localized: "auth.googleComingSoon",
                         defaultValue: "Sign in with Google and password recovery will be available once our team finishes the backend integration."))
+        }
+    }
+
+    @ViewBuilder
+    private var appleButton: some View {
+        AppleSignInButtonView { payload in
+            await viewModel.submitApple(payload: payload)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func handleGoogleTap() {
+        if viewModel.isGoogleConfigured {
+            Task { await viewModel.submitGoogle() }
+        } else {
+            showOAuthPlaceholder = true
         }
     }
 
