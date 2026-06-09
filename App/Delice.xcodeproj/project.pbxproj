@@ -25,6 +25,7 @@
 		1BF27D9DC6604B3BB5DFCE6C /* LessonsFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 10E1BB99794D43FC86BE433E /* LessonsFeature */; };
 		B7473329679140529112EF85 /* ProfileFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 5F8101D625ED48CE92AB10F0 /* ProfileFeature */; };
 		3746D3175F374B0493E5EBFD /* ShopFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 1F967EA82E824F8C923625E6 /* ShopFeature */; };
+		F4D4D1BCAD7E46E9AD79D17D /* AIAssistantFeature in Frameworks */ = {isa = PBXBuildFile; productRef = E470AD4458CF4BD78393C26B /* AIAssistantFeature */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -55,6 +56,7 @@
 				1BF27D9DC6604B3BB5DFCE6C /* LessonsFeature in Frameworks */,
 				B7473329679140529112EF85 /* ProfileFeature in Frameworks */,
 				3746D3175F374B0493E5EBFD /* ShopFeature in Frameworks */,
+				F4D4D1BCAD7E46E9AD79D17D /* AIAssistantFeature in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -128,6 +130,7 @@
 				10E1BB99794D43FC86BE433E /* LessonsFeature */,
 				5F8101D625ED48CE92AB10F0 /* ProfileFeature */,
 				1F967EA82E824F8C923625E6 /* ShopFeature */,
+				E470AD4458CF4BD78393C26B /* AIAssistantFeature */,
 			);
 			productName = Delice;
 			productReference = 3E5BE81E9A3540F19C8A2E09 /* Delice.app */;
@@ -168,6 +171,7 @@
 				FE138A2C0C3C4558BBCF594A /* XCLocalSwiftPackageReference "../Packages/LessonsFeature" */,
 				DB20FCC3B6654EECA0E46DE8 /* XCLocalSwiftPackageReference "../Packages/ProfileFeature" */,
 				690A093F1BC74265A855E4A7 /* XCLocalSwiftPackageReference "../Packages/ShopFeature" */,
+				1F90760592844EB99AF862D1 /* XCLocalSwiftPackageReference "../Packages/AIAssistantFeature" */,
 			);
 			productRefGroup = 85E795301FC04314ACE78375 /* Products */;
 			projectDirPath = "";
@@ -452,6 +456,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../Packages/ShopFeature;
 		};
+		1F90760592844EB99AF862D1 /* XCLocalSwiftPackageReference "../Packages/AIAssistantFeature" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../Packages/AIAssistantFeature;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -486,6 +494,10 @@
 		1F967EA82E824F8C923625E6 /* ShopFeature */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = ShopFeature;
+		};
+		E470AD4458CF4BD78393C26B /* AIAssistantFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AIAssistantFeature;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

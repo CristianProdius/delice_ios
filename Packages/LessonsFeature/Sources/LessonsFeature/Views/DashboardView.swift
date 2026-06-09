@@ -7,14 +7,19 @@ public struct DashboardView: View {
     var userFirstName: String?
     public var onSelect: (EnrolledCourse) -> Void
     public var onBrowseCatalog: () -> Void
+    /// Optional slot for a feature card injected from the app target (e.g. AI assistant).
+    /// Kept as `AnyView?` to avoid coupling LessonsFeature to higher-level feature modules.
+    public var aiCard: AnyView?
 
     public init(viewModel: DashboardViewModel, userFirstName: String?,
                 onSelect: @escaping (EnrolledCourse) -> Void,
-                onBrowseCatalog: @escaping () -> Void) {
+                onBrowseCatalog: @escaping () -> Void,
+                aiCard: AnyView? = nil) {
         self.viewModel = viewModel
         self.userFirstName = userFirstName
         self.onSelect = onSelect
         self.onBrowseCatalog = onBrowseCatalog
+        self.aiCard = aiCard
     }
 
     public var body: some View {
@@ -32,6 +37,9 @@ public struct DashboardView: View {
                     } else {
                         if let cont = viewModel.continueCourse {
                             ContinueLearningCard(item: cont) { onSelect(cont) }
+                        }
+                        if let aiCard {
+                            aiCard
                         }
                         DashboardStatsRow(
                             enrolledCount: viewModel.enrolledCount,

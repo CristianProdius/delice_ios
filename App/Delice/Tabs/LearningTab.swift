@@ -1,5 +1,6 @@
 import SwiftUI
 import AppCore
+import AIAssistantFeature
 import LessonsFeature
 import Networking
 
@@ -11,6 +12,7 @@ struct LearningTab: View {
 
     enum Destination: Hashable {
         case lesson(courseId: String, lessonId: String)
+        case aiChat
     }
 
     var body: some View {
@@ -25,7 +27,12 @@ struct LearningTab: View {
                     let next = enrollment.nextLessonId ?? "l1"
                     path.append(Destination.lesson(courseId: enrollment.course.id, lessonId: next))
                 },
-                onBrowseCatalog: { switchToCatalog() }
+                onBrowseCatalog: { switchToCatalog() },
+                aiCard: AnyView(
+                    AIAssistantCard {
+                        path.append(Destination.aiChat)
+                    }
+                )
             )
             .navigationDestination(for: Destination.self) { dest in
                 switch dest {
@@ -41,6 +48,8 @@ struct LearningTab: View {
                             path.append(Destination.lesson(courseId: cId, lessonId: nextId))
                         }
                     )
+                case .aiChat:
+                    AIChatView(viewModel: AIChatViewModel(service: MockAIService()))
                 }
             }
             .task { await Container.shared.progressOutbox.drain() }
