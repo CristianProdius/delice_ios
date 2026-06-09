@@ -6,6 +6,7 @@ public struct LoginView: View {
     var onSignUpTap: () -> Void
 
     @State private var showOAuthPlaceholder = false
+    @State private var showForgotPasswordPlaceholder = false
 
     public init(viewModel: AuthViewModel, onSignUpTap: @escaping () -> Void) {
         self.viewModel = viewModel
@@ -54,7 +55,7 @@ public struct LoginView: View {
                             trailingLink: .init(
                                 text: String(localized: "auth.forgotPassword",
                                              defaultValue: "Forgot password?"),
-                                action: { showOAuthPlaceholder = true }
+                                action: { showForgotPasswordPlaceholder = true }
                             )
                         )
 
@@ -63,6 +64,7 @@ public struct LoginView: View {
                                 Image(systemName: "exclamationmark.circle.fill")
                                     .foregroundStyle(DeliceColors.destructive)
                                     .font(.system(size: 13))
+                                    .accessibilityHidden(true)
                                 Text(error)
                                     .font(DeliceTypography.body(size: 13))
                                     .foregroundStyle(DeliceColors.destructive)
@@ -95,6 +97,7 @@ public struct LoginView: View {
             }
         }
         .background(DeliceColors.background.ignoresSafeArea())
+        .scrollDismissesKeyboard(.interactively)
         .animation(.easeOut(duration: 0.2), value: viewModel.errorMessage)
         .alert(
             String(localized: "auth.comingSoonTitle", defaultValue: "Coming soon"),
@@ -103,15 +106,27 @@ public struct LoginView: View {
             Button("OK", role: .cancel) {}
         } message: {
             Text(String(localized: "auth.googleComingSoon",
-                        defaultValue: "Sign in with Google and password recovery will be available once our team finishes the backend integration."))
+                        defaultValue: "Sign in with Google will be available once our team finishes the backend integration."))
+        }
+        .alert(
+            String(localized: "auth.forgotPasswordTitle", defaultValue: "Forgot password?"),
+            isPresented: $showForgotPasswordPlaceholder
+        ) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(String(localized: "auth.forgotPasswordComingSoon",
+                        defaultValue: "Password recovery will be available once our team finishes the backend integration."))
         }
     }
 
     @ViewBuilder
     private var appleButton: some View {
-        AppleSignInButtonView { payload in
-            await viewModel.submitApple(payload: payload)
-        }
+        AppleSignInButtonView(
+            onAuthorized: { payload in
+                await viewModel.submitApple(payload: payload)
+            },
+            onError: { viewModel.errorMessage = $0 }
+        )
         .frame(maxWidth: .infinity)
     }
 

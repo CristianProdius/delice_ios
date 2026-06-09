@@ -5,12 +5,15 @@ import DesignSystem
 
 public struct AppleSignInButtonView: View {
     public var onAuthorized: (AppleLoginRequest) async -> Void
+    public var onError: ((String) -> Void)?
 
     @State private var currentNonce: String?
     @Environment(\.colorScheme) private var scheme
 
-    public init(onAuthorized: @escaping (AppleLoginRequest) async -> Void) {
+    public init(onAuthorized: @escaping (AppleLoginRequest) async -> Void,
+                onError: ((String) -> Void)? = nil) {
         self.onAuthorized = onAuthorized
+        self.onError = onError
     }
 
     public var body: some View {
@@ -29,7 +32,14 @@ public struct AppleSignInButtonView: View {
 
     private func handle(_ result: Result<ASAuthorization, Error>) {
         switch result {
-        case .failure: return
+        case .failure(let error):
+            #if canImport(AuthenticationServices)
+            if let asError = error as? ASAuthorizationError, asError.code == .canceled {
+                return
+            }
+            #endif
+            onError?(error.localizedDescription)
+            return
         case .success(let auth):
             guard let credential = auth.credential as? ASAuthorizationAppleIDCredential,
                   let tokenData = credential.identityToken,

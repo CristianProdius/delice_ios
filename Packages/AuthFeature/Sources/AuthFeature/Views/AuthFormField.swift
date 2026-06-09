@@ -16,6 +16,7 @@ struct AuthFormField: View {
     @Binding var text: String
     let kind: Kind
     let trailingLink: TrailingLink?
+    let errorMessage: String?
 
     @FocusState private var isFocused: Bool
 
@@ -23,12 +24,14 @@ struct AuthFormField: View {
          placeholder: String,
          text: Binding<String>,
          kind: Kind = .text,
-         trailingLink: TrailingLink? = nil) {
+         trailingLink: TrailingLink? = nil,
+         errorMessage: String? = nil) {
         self.title = title
         self.placeholder = placeholder
         self._text = text
         self.kind = kind
         self.trailingLink = trailingLink
+        self.errorMessage = errorMessage
     }
 
     var body: some View {
@@ -65,6 +68,19 @@ struct AuthFormField: View {
                 )
                 .focused($isFocused)
                 .animation(.easeOut(duration: 0.15), value: isFocused)
+
+            if let errorMessage {
+                HStack(alignment: .center, spacing: 4) {
+                    Image(systemName: "exclamationmark.circle.fill")
+                        .font(.system(size: 11))
+                        .accessibilityHidden(true)
+                    Text(errorMessage)
+                        .font(DeliceTypography.body(size: 12))
+                }
+                .foregroundStyle(DeliceColors.destructive)
+                .padding(.top, 2)
+                .transition(.opacity)
+            }
         }
     }
 

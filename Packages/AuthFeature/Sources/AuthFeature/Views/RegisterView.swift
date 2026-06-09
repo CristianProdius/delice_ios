@@ -73,6 +73,7 @@ public struct RegisterView: View {
                                 Image(systemName: "exclamationmark.circle.fill")
                                     .foregroundStyle(DeliceColors.destructive)
                                     .font(.system(size: 13))
+                                    .accessibilityHidden(true)
                                 Text(error)
                                     .font(DeliceTypography.body(size: 13))
                                     .foregroundStyle(DeliceColors.destructive)
@@ -106,6 +107,7 @@ public struct RegisterView: View {
             }
         }
         .background(DeliceColors.background.ignoresSafeArea())
+        .scrollDismissesKeyboard(.interactively)
         .animation(.easeOut(duration: 0.2), value: viewModel.errorMessage)
         .alert(
             String(localized: "auth.comingSoonTitle", defaultValue: "Coming soon"),
@@ -120,9 +122,12 @@ public struct RegisterView: View {
 
     @ViewBuilder
     private var appleButton: some View {
-        AppleSignInButtonView { payload in
-            await viewModel.submitApple(payload: payload)
-        }
+        AppleSignInButtonView(
+            onAuthorized: { payload in
+                await viewModel.submitApple(payload: payload)
+            },
+            onError: { viewModel.errorMessage = $0 }
+        )
         .frame(maxWidth: .infinity)
     }
 
