@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+# SPM
+.swiftpm/
+.build/
+Package.resolved
+# Secrets
+*.xcconfig.local
+Secrets.plist
