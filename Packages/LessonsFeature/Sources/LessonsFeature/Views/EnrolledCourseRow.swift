@@ -8,8 +8,26 @@ struct EnrolledCourseRow: View {
     var body: some View {
         HStack(spacing: DeliceSpacing.md) {
             AsyncImage(url: item.course.imageURL) { phase in
-                if let img = phase.image { img.resizable().scaledToFill() }
-                else { Rectangle().fill(DeliceColors.cardSurface) }
+                switch phase {
+                case .success(let img):
+                    img.resizable().scaledToFill()
+                case .empty, .failure:
+                    LinearGradient(
+                        colors: [
+                            DeliceColors.brandPrimary.opacity(0.55),
+                            DeliceColors.brandPrimary
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                    .overlay(
+                        Image(systemName: "play.fill")
+                            .font(.system(size: 18))
+                            .foregroundStyle(.white.opacity(0.5))
+                    )
+                @unknown default:
+                    DeliceColors.cardSurface
+                }
             }
             .frame(width: 80, height: 80)
             .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.md))
@@ -19,18 +37,38 @@ struct EnrolledCourseRow: View {
                     .font(DeliceTypography.bodySemibold(size: 15))
                     .foregroundStyle(DeliceColors.foreground)
                     .lineLimit(2)
-                Text("\(item.completedLessons)/\(item.totalLessons) lessons")
-                    .font(DeliceTypography.body(size: 12))
-                    .foregroundStyle(DeliceColors.mutedFG)
+
+                HStack(spacing: 4) {
+                    Image(systemName: "play.rectangle")
+                        .font(.system(size: 10))
+                        .foregroundStyle(DeliceColors.mutedFG)
+                        .accessibilityHidden(true)
+                    Text("\(item.completedLessons)/\(item.totalLessons)")
+                        .font(DeliceTypography.body(size: 12))
+                        .foregroundStyle(DeliceColors.mutedFG)
+                        .monospacedDigit()
+                }
+
                 ProgressView(value: item.progressPercent / 100)
                     .tint(DeliceColors.brandPrimary)
+                    .progressViewStyle(.linear)
             }
 
-            Spacer()
+            Spacer(minLength: DeliceSpacing.sm)
+
             ProgressRing(progress: item.progressPercent / 100, size: 40)
+
+            Image(systemName: "chevron.right")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(DeliceColors.mutedFG)
+                .accessibilityHidden(true)
         }
         .padding(DeliceSpacing.md)
         .background(DeliceColors.cardSurface)
         .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.lg))
+        .overlay(
+            RoundedRectangle(cornerRadius: DeliceRadius.lg)
+                .strokeBorder(DeliceColors.foreground.opacity(0.06), lineWidth: 1)
+        )
     }
 }

@@ -18,82 +18,126 @@ public struct DashboardView: View {
     }
 
     public var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
-                VStack(alignment: .leading, spacing: DeliceSpacing.xs) {
-                    Text(greeting)
-                        .font(DeliceTypography.displayBold(size: 28))
-                        .foregroundStyle(DeliceColors.brandPrimary)
-                    Text(String(localized: "dashboard.continueJourney",
-                                defaultValue: "Continue your journey."))
-                        .font(DeliceTypography.body(size: 15))
-                        .foregroundStyle(DeliceColors.secondaryFG)
-                }
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: 0) {
+                    DashboardHero(
+                        firstName: userFirstName,
+                        topInset: proxy.safeAreaInsets.top
+                    )
 
-                if viewModel.isLoading && viewModel.enrollments.isEmpty {
-                    ProgressView().frame(maxWidth: .infinity)
-                } else if let err = viewModel.errorMessage {
-                    Text(err).foregroundStyle(DeliceColors.destructive)
-                } else if viewModel.enrollments.isEmpty {
-                    emptyState
-                } else {
-                    overall
-                    LazyVStack(spacing: DeliceSpacing.md) {
-                        ForEach(viewModel.enrollments) { item in
-                            Button { onSelect(item) } label: { EnrolledCourseRow(item: item) }
-                                .buttonStyle(.plain)
+                    VStack(spacing: DeliceSpacing.lg) {
+                        if viewModel.isLoading && viewModel.enrollments.isEmpty {
+                            loadingPlaceholders
+                        } else if let err = viewModel.errorMessage {
+                            errorState(err)
+                        } else if viewModel.enrollments.isEmpty {
+                            emptyState
+                        } else {
+                            if let cont = viewModel.continueCourse {
+                                ContinueLearningCard(item: cont) { onSelect(cont) }
+                            }
+                            DashboardStatsRow(
+                                enrolledCount: viewModel.enrolledCount,
+                                completedLessons: viewModel.completedLessons,
+                                totalLessons: viewModel.totalLessons,
+                                overallPercent: viewModel.overallPercent
+                            )
+
+                            sectionHeader
+
+                            LazyVStack(spacing: DeliceSpacing.md) {
+                                ForEach(viewModel.enrollments) { item in
+                                    Button { onSelect(item) } label: {
+                                        EnrolledCourseRow(item: item)
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                            }
                         }
                     }
+                    .padding(.horizontal, DeliceSpacing.lg)
+                    .padding(.vertical, DeliceSpacing.lg)
                 }
             }
-            .padding(DeliceSpacing.lg)
+            .background(DeliceColors.background.ignoresSafeArea())
+            .ignoresSafeArea(edges: .top)
+            #if os(iOS)
+            .toolbar(.hidden, for: .navigationBar)
+            #endif
+            .refreshable { await viewModel.load() }
+            .task { if viewModel.enrollments.isEmpty { await viewModel.load() } }
         }
-        .background(DeliceColors.background)
-        .refreshable { await viewModel.load() }
-        .task { if viewModel.enrollments.isEmpty { await viewModel.load() } }
     }
 
-    private var greeting: String {
-        if let first = userFirstName, !first.isEmpty {
-            return String(localized: "dashboard.welcomeBackName",
-                          defaultValue: "Welcome back, \(first)")
-        }
-        return String(localized: "dashboard.welcomeBack", defaultValue: "Welcome back")
-    }
-
-    @ViewBuilder
-    private var overall: some View {
-        HStack {
-            VStack(alignment: .leading) {
-                Text(String(localized: "dashboard.overall",
-                            defaultValue: "Overall progress"))
-                    .font(DeliceTypography.body(size: 13))
-                    .foregroundStyle(DeliceColors.mutedFG)
-                Text("\(Int(viewModel.overallPercent))%")
-                    .font(DeliceTypography.displayBold(size: 24))
-                    .foregroundStyle(DeliceColors.brandPrimary)
+    private var loadingPlaceholders: some View {
+        LazyVStack(spacing: DeliceSpacing.md) {
+            ForEach(0..<3, id: \.self) { _ in
+                EnrolledCourseRowSkeleton()
             }
-            Spacer()
-            ProgressRing(progress: viewModel.overallPercent / 100, size: 56)
         }
-        .padding(DeliceSpacing.lg)
-        .background(DeliceColors.cardSurface)
-        .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.xl))
+    }
+
+    private var sectionHeader: some View {
+        HStack {
+            Text(String(localized: "dashboard.yourCourses",
+                        defaultValue: "Your courses"))
+                .font(DeliceTypography.displayBold(size: 20))
+                .foregroundStyle(DeliceColors.brandPrimary)
+            Spacer()
+            Text("\(viewModel.enrollments.count)")
+                .font(DeliceTypography.bodySemibold(size: 13))
+                .foregroundStyle(DeliceColors.brandPrimary)
+                .padding(.horizontal, 10).padding(.vertical, 4)
+                .background(Capsule().fill(DeliceColors.brandAccent.opacity(0.18)))
+        }
+        .padding(.top, DeliceSpacing.sm)
     }
 
     @ViewBuilder
+    private func errorState(_ err: String) -> some View {
+        VStack(spacing: DeliceSpacing.md) {
+            Image(systemName: "wifi.exclamationmark")
+                .font(.system(size: 32))
+                .foregroundStyle(DeliceColors.mutedFG)
+                .accessibilityHidden(true)
+            Text(err)
+                .font(DeliceTypography.body())
+                .foregroundStyle(DeliceColors.secondaryFG)
+                .multilineTextAlignment(.center)
+            Button(String(localized: "common.retry", defaultValue: "Retry")) {
+                Task { await viewModel.load() }
+            }
+            .buttonStyle(DeliceButtonStyle.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, DeliceSpacing.xxl)
+    }
+
     private var emptyState: some View {
         VStack(spacing: DeliceSpacing.md) {
+            Image(systemName: "graduationcap")
+                .font(.system(size: 44))
+                .foregroundStyle(DeliceColors.brandAccent)
+                .accessibilityHidden(true)
+            Text(String(localized: "dashboard.noCoursesTitle",
+                        defaultValue: "No courses yet"))
+                .font(DeliceTypography.displayBold(size: 22))
+                .foregroundStyle(DeliceColors.brandPrimary)
             Text(String(localized: "dashboard.noCourses",
-                        defaultValue: "You're not enrolled in any courses yet."))
+                        defaultValue: "Enroll in your first course to start your chocolate journey."))
                 .font(DeliceTypography.body())
                 .foregroundStyle(DeliceColors.secondaryFG)
                 .multilineTextAlignment(.center)
             Button(String(localized: "dashboard.browseCourses",
-                          defaultValue: "Browse courses")) { onBrowseCatalog() }
-                .buttonStyle(DeliceButtonStyle.primary)
+                          defaultValue: "Browse courses")) {
+                onBrowseCatalog()
+            }
+            .buttonStyle(DeliceButtonStyle.primary)
+            .padding(.top, DeliceSpacing.sm)
         }
         .frame(maxWidth: .infinity)
         .padding(.top, DeliceSpacing.xxl)
+        .padding(.horizontal, DeliceSpacing.lg)
     }
 }

@@ -34,9 +34,19 @@ public final class DashboardViewModel {
         ?? enrollments.first(where: { $0.progressPercent == 0 })
     }
 
+    public var enrolledCount: Int { enrollments.count }
+
+    public var completedLessons: Int {
+        enrollments.reduce(0) { $0 + $1.completedLessons }
+    }
+
+    public var totalLessons: Int {
+        enrollments.reduce(0) { $0 + $1.totalLessons }
+    }
+
     public var overallPercent: Double {
-        let total = enrollments.reduce(0) { $0 + $1.totalLessons }
-        let done  = enrollments.reduce(0) { $0 + $1.completedLessons }
+        let total = totalLessons
+        let done  = completedLessons
         guard total > 0 else { return 0 }
         return (Double(done) / Double(total)) * 100
     }
