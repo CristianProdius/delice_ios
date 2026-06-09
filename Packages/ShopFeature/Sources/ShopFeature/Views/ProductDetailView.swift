@@ -4,6 +4,7 @@ import Networking
 
 public struct ProductDetailView: View {
     @Bindable var viewModel: ProductDetailViewModel
+    @State private var showSafari: Bool = false
 
     public init(viewModel: ProductDetailViewModel) {
         self.viewModel = viewModel
@@ -81,14 +82,29 @@ public struct ProductDetailView: View {
                     }
 
                     Button {
-                        // Phase 3 — physical checkout via SFSafariViewController to web PayPal.
-                        // For now a no-op CTA.
+                        showSafari = true
                     } label: {
-                        Text(String(localized: "shop.checkout",
-                                    defaultValue: "Continue on web"))
+                        HStack(spacing: 6) {
+                            Image(systemName: "safari")
+                                .accessibilityHidden(true)
+                            Text(String(localized: "shop.orderCTA",
+                                        defaultValue: "Order on delice.academy"))
+                        }
                     }
                     .buttonStyle(DeliceButtonStyle.primary)
                     .disabled(product.availability == .outOfStock)
+                    .sheet(isPresented: $showSafari) {
+                        if let url = productPageURL {
+                            SafariView(url: url)
+                        }
+                    }
+
+                    Text(String(localized: "shop.orderCTAHint",
+                                defaultValue: "Opens delice.academy in an in-app browser."))
+                        .font(DeliceTypography.body(size: 11))
+                        .foregroundStyle(DeliceColors.mutedFG)
+                        .frame(maxWidth: .infinity, alignment: .center)
+                        .padding(.top, 4)
                 }
                 .padding(DeliceSpacing.lg)
             } else if viewModel.isLoading {
@@ -99,5 +115,10 @@ public struct ProductDetailView: View {
         }
         .background(DeliceColors.background)
         .task { await viewModel.load() }
+    }
+
+    private var productPageURL: URL? {
+        guard let product = viewModel.product else { return nil }
+        return URL(string: "https://delice.academy/shop/\(product.slug)")
     }
 }
