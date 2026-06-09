@@ -7,8 +7,11 @@ let package = Package(
     products: [
         .library(name: "AppCore", targets: ["AppCore"]),
     ],
+    dependencies: [
+        .package(path: "../Networking"),
+    ],
     targets: [
-        .target(name: "AppCore"),
-        .testTarget(name: "AppCoreTests", dependencies: ["AppCore"], path: "Tests/AppCoreTests"),
+        .target(name: "AppCore", dependencies: ["Networking"]),
+        .testTarget(name: "AppCoreTests", dependencies: ["AppCore"]),
     ]
 )
