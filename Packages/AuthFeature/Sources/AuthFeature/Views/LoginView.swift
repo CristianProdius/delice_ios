@@ -149,7 +149,7 @@ public struct LoginView: View {
                 Text(String(localized: "auth.register",
                             defaultValue: "Register"))
                     .font(DeliceTypography.bodySemibold(size: 13))
-                    .foregroundStyle(DeliceColors.brandPrimary)
+                    .foregroundStyle(DeliceColors.brandPrimaryText)
             }
         }
     }
@@ -190,7 +190,7 @@ public struct LoginView: View {
             Text(String(localized: "auth.footerBrand",
                         defaultValue: "Délice"))
                 .font(DeliceTypography.display(size: 14))
-                .foregroundStyle(DeliceColors.brandPrimary)
+                .foregroundStyle(DeliceColors.brandPrimaryText)
                 .tracking(2)
             Text(String(localized: "auth.footerTagline",
                         defaultValue: "Chocolate & Berries"))

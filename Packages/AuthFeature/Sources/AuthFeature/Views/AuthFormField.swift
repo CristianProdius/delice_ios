@@ -45,7 +45,7 @@ struct AuthFormField: View {
                     Button(action: link.action) {
                         Text(link.text)
                             .font(DeliceTypography.bodyMedium(size: 12))
-                            .foregroundStyle(DeliceColors.brandPrimary)
+                            .foregroundStyle(DeliceColors.brandPrimaryText)
                     }
                 }
             }

@@ -50,7 +50,7 @@ struct EnrolledCourseRow: View {
                 }
 
                 ProgressView(value: item.progressPercent / 100)
-                    .tint(DeliceColors.brandPrimary)
+                    .tint(DeliceColors.brandPrimaryText)
                     .progressViewStyle(.linear)
             }
 

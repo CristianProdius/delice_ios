@@ -50,7 +50,7 @@ struct DashboardStatsRow: View {
                 .accessibilityHidden(true)
             Text(value)
                 .font(DeliceTypography.displayBold(size: 18))
-                .foregroundStyle(DeliceColors.brandPrimary)
+                .foregroundStyle(DeliceColors.brandPrimaryText)
             Text(label)
                 .font(DeliceTypography.body(size: 11))
                 .foregroundStyle(DeliceColors.mutedFG)

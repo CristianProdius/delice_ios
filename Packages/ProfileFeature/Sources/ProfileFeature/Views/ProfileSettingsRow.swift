@@ -26,7 +26,7 @@ struct ProfileSettingsRow<Trailing: View>: View {
                         .frame(width: 32, height: 32)
                     Image(systemName: icon)
                         .font(.system(size: 14))
-                        .foregroundStyle(DeliceColors.brandPrimary)
+                        .foregroundStyle(DeliceColors.brandPrimaryText)
                         .accessibilityHidden(true)
                 }
                 Text(title)

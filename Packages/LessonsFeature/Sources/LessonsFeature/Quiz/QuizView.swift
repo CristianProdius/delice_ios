@@ -72,7 +72,7 @@ public struct QuizView: View {
                 } label: {
                     HStack {
                         Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                            .foregroundStyle(selected ? DeliceColors.brandPrimary : DeliceColors.mutedFG)
+                            .foregroundStyle(selected ? DeliceColors.brandPrimaryText : DeliceColors.mutedFG)
                         Text(option.label).font(DeliceTypography.body(size: 14))
                             .foregroundStyle(DeliceColors.foreground)
                         Spacer()

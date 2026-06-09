@@ -1,8 +1,25 @@
 import SwiftUI
 
 public enum DeliceColors {
+    /// Static warm brown #451C15 — for surfaces (button backgrounds, hero bands).
+    /// For brand-colored TEXT, use `brandPrimaryText` (adaptive) instead.
     public static let brandPrimary  = Color(red: 0.271, green: 0.110, blue: 0.082) // #451C15
     public static let brandAccent   = Color(red: 0.831, green: 0.647, blue: 0.455) // #D4A574
+
+    /// Adaptive brand text — warm brown #451C15 in light mode, warm cream in dark.
+    /// Use this for ANY text colored with brand identity (titles, eyebrows, tab tints).
+    /// Use `brandPrimary` only for surfaces (button backgrounds, hero bands).
+    public static let brandPrimaryText: Color = {
+        #if canImport(UIKit)
+        return Color(UIColor { trait in
+            trait.userInterfaceStyle == .dark
+                ? UIColor(red: 0.910, green: 0.824, blue: 0.710, alpha: 1.0) // warm cream
+                : UIColor(red: 0.271, green: 0.110, blue: 0.082, alpha: 1.0) // #451C15
+        })
+        #else
+        return Color(red: 0.271, green: 0.110, blue: 0.082)
+        #endif
+    }()
 
     #if canImport(UIKit)
     public static let background    = Color(.systemBackground)

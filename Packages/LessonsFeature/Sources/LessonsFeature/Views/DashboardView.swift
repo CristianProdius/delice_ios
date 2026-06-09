@@ -83,11 +83,11 @@ public struct DashboardView: View {
             Text(String(localized: "dashboard.yourCourses",
                         defaultValue: "Your courses"))
                 .font(DeliceTypography.displayBold(size: 20))
-                .foregroundStyle(DeliceColors.brandPrimary)
+                .foregroundStyle(DeliceColors.brandPrimaryText)
             Spacer()
             Text("\(viewModel.enrollments.count)")
                 .font(DeliceTypography.bodySemibold(size: 13))
-                .foregroundStyle(DeliceColors.brandPrimary)
+                .foregroundStyle(DeliceColors.brandPrimaryText)
                 .padding(.horizontal, 10).padding(.vertical, 4)
                 .background(Capsule().fill(DeliceColors.brandAccent.opacity(0.18)))
         }
@@ -123,7 +123,7 @@ public struct DashboardView: View {
             Text(String(localized: "dashboard.noCoursesTitle",
                         defaultValue: "No courses yet"))
                 .font(DeliceTypography.displayBold(size: 22))
-                .foregroundStyle(DeliceColors.brandPrimary)
+                .foregroundStyle(DeliceColors.brandPrimaryText)
             Text(String(localized: "dashboard.noCourses",
                         defaultValue: "Enroll in your first course to start your chocolate journey."))
                 .font(DeliceTypography.body())

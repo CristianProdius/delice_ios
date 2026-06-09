@@ -28,6 +28,6 @@ struct MainTabView: View {
                                  systemImage: "person.crop.circle") }
                 .tag(Tab.profile)
         }
-        .tint(DeliceColors.brandPrimary)
+        .tint(DeliceColors.brandPrimaryText)
     }
 }

@@ -67,7 +67,7 @@ public struct ChapterAccordionView: View {
         Button { onLessonTap(chapter, lesson) } label: {
             HStack(spacing: DeliceSpacing.md) {
                 Image(systemName: (isEnrolled || lesson.isPreview) ? "play.circle.fill" : "lock.fill")
-                    .foregroundStyle((isEnrolled || lesson.isPreview) ? DeliceColors.brandPrimary : DeliceColors.mutedFG)
+                    .foregroundStyle((isEnrolled || lesson.isPreview) ? DeliceColors.brandPrimaryText : DeliceColors.mutedFG)
                 Text(lesson.title)
                     .font(DeliceTypography.body(size: 14))
                     .foregroundStyle(DeliceColors.foreground)

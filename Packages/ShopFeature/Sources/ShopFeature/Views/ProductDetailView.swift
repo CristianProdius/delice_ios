@@ -29,7 +29,7 @@ public struct ProductDetailView: View {
 
                         Text(product.name)
                             .font(DeliceTypography.displayBold(size: 28))
-                            .foregroundStyle(DeliceColors.brandPrimary)
+                            .foregroundStyle(DeliceColors.brandPrimaryText)
 
                         if let s = product.shortDescription {
                             Text(s)
@@ -41,7 +41,7 @@ public struct ProductDetailView: View {
                         HStack(spacing: DeliceSpacing.md) {
                             Text(product.price.formatted(.currency(code: product.currency).precision(.fractionLength(0...2))))
                                 .font(DeliceTypography.displayBold(size: 26))
-                                .foregroundStyle(DeliceColors.brandPrimary)
+                                .foregroundStyle(DeliceColors.brandPrimaryText)
                                 .monospacedDigit()
                             if let g = product.weightGrams {
                                 Text("· \(g)g")
@@ -65,7 +65,7 @@ public struct ProductDetailView: View {
                                         defaultValue: "Allergens"))
                                 .font(DeliceTypography.bodySemibold(size: 13))
                                 .tracking(0.5)
-                                .foregroundStyle(DeliceColors.brandPrimary)
+                                .foregroundStyle(DeliceColors.brandPrimaryText)
                             HStack(spacing: 6) {
                                 ForEach(product.allergens, id: \.self) { allergen in
                                     Text(allergen.capitalized)

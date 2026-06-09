@@ -22,7 +22,7 @@ public struct ProgressRing: View {
                 .animation(.easeOut(duration: 0.4), value: progress)
             Text("\(Int(progress * 100))%")
                 .font(DeliceTypography.bodySemibold(size: max(10, size * 0.28)))
-                .foregroundStyle(DeliceColors.brandPrimary)
+                .foregroundStyle(DeliceColors.brandPrimaryText)
         }
         .frame(width: size, height: size)
     }

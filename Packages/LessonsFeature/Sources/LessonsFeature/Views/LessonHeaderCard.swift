@@ -44,7 +44,7 @@ struct LessonHeaderCard: View {
 
             Text(lesson.title)
                 .font(DeliceTypography.displayBold(size: 26))
-                .foregroundStyle(DeliceColors.brandPrimary)
+                .foregroundStyle(DeliceColors.brandPrimaryText)
                 .lineLimit(3)
                 .fixedSize(horizontal: false, vertical: true)
 

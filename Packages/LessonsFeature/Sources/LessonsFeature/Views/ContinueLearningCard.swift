@@ -43,7 +43,7 @@ struct ContinueLearningCard: View {
             VStack(alignment: .leading, spacing: DeliceSpacing.md) {
                 Text(item.course.title)
                     .font(DeliceTypography.displayBold(size: 22))
-                    .foregroundStyle(DeliceColors.brandPrimary)
+                    .foregroundStyle(DeliceColors.brandPrimaryText)
                     .lineLimit(2)
 
                 if let desc = item.course.shortDescription {
@@ -61,11 +61,11 @@ struct ContinueLearningCard: View {
                         Spacer()
                         Text("\(Int(item.progressPercent))%")
                             .font(DeliceTypography.bodySemibold(size: 13))
-                            .foregroundStyle(DeliceColors.brandPrimary)
+                            .foregroundStyle(DeliceColors.brandPrimaryText)
                     }
 
                     ProgressView(value: item.progressPercent / 100)
-                        .tint(DeliceColors.brandPrimary)
+                        .tint(DeliceColors.brandPrimaryText)
                 }
 
                 Button(action: onResume) {

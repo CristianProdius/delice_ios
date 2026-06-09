@@ -36,7 +36,7 @@ public struct DeliceButtonStyle: ButtonStyle {
     private var foreground: Color {
         switch variant {
         case .primary, .destructive: return .white
-        case .secondary:             return DeliceColors.brandPrimary
+        case .secondary:             return DeliceColors.brandPrimaryText
         case .ghost:                 return DeliceColors.foreground
         }
     }
@@ -54,7 +54,7 @@ public struct DeliceButtonStyle: ButtonStyle {
     private var border: some View {
         if variant == .secondary || variant == .ghost {
             RoundedRectangle(cornerRadius: DeliceRadius.lg)
-                .strokeBorder(DeliceColors.brandPrimary.opacity(variant == .ghost ? 0.15 : 0.4), lineWidth: 1)
+                .strokeBorder(DeliceColors.brandPrimaryText.opacity(variant == .ghost ? 0.15 : 0.4), lineWidth: 1)
         }
     }
 }

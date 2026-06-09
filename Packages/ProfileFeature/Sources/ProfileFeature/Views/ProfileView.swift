@@ -35,7 +35,7 @@ public struct ProfileView: View {
                                             .frame(width: 32, height: 32)
                                         Image(systemName: "globe")
                                             .font(.system(size: 14))
-                                            .foregroundStyle(DeliceColors.brandPrimary)
+                                            .foregroundStyle(DeliceColors.brandPrimaryText)
                                             .accessibilityHidden(true)
                                     }
                                     Text(String(localized: "profile.language",
@@ -141,7 +141,7 @@ public struct ProfileView: View {
                     .tracking(0.5)
                 Text((viewModel.user?.role ?? "student").capitalized)
                     .font(DeliceTypography.bodySemibold(size: 15))
-                    .foregroundStyle(DeliceColors.brandPrimary)
+                    .foregroundStyle(DeliceColors.brandPrimaryText)
             }
             Spacer()
             Image(systemName: "graduationcap.fill")

@@ -20,7 +20,7 @@ public struct CourseDetailView: View {
 
                     Text(course.title)
                         .font(DeliceTypography.displayBold(size: 28))
-                        .foregroundStyle(DeliceColors.brandPrimary)
+                        .foregroundStyle(DeliceColors.brandPrimaryText)
 
                     if let short = course.shortDescription {
                         Text(short).font(DeliceTypography.body(size: 16))

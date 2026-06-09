@@ -42,7 +42,7 @@ public struct DeliceLogo: View {
         VStack(spacing: 2) {
             Text("DÉLICE")
                 .font(DeliceTypography.display(size: height * 0.45))
-                .foregroundStyle(DeliceColors.brandPrimary)
+                .foregroundStyle(DeliceColors.brandPrimaryText)
                 .tracking(height * 0.05)
             Text("Chocolate & Berries")
                 .font(DeliceTypography.body(size: height * 0.18))

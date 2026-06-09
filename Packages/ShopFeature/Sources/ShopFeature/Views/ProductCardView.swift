@@ -69,7 +69,7 @@ public struct ProductCardView: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(formattedPrice)
                         .font(DeliceTypography.displayBold(size: 16))
-                        .foregroundStyle(DeliceColors.brandPrimary)
+                        .foregroundStyle(DeliceColors.brandPrimaryText)
                         .monospacedDigit()
                     Spacer()
                     if let grams = product.weightGrams {
