@@ -33,26 +33,26 @@ public enum DeliceFonts {
 public enum DeliceTypography {
     public static func display(size: CGFloat) -> Font {
         DeliceFonts.registerOnce()
-        return Font.custom("PlayfairDisplay-Regular", size: size)
+        return Font.custom("PlayfairDisplay-Regular", size: size, relativeTo: .title)
     }
 
     public static func displayBold(size: CGFloat) -> Font {
         DeliceFonts.registerOnce()
-        return Font.custom("PlayfairDisplay-Bold", size: size)
+        return Font.custom("PlayfairDisplay-Bold", size: size, relativeTo: .title)
     }
 
     public static func body(size: CGFloat = 16) -> Font {
         DeliceFonts.registerOnce()
-        return Font.custom("Inter-Regular", size: size)
+        return Font.custom("Inter-Regular", size: size, relativeTo: .body)
     }
 
     public static func bodyMedium(size: CGFloat = 16) -> Font {
         DeliceFonts.registerOnce()
-        return Font.custom("Inter-Medium", size: size)
+        return Font.custom("Inter-Medium", size: size, relativeTo: .body)
     }
 
     public static func bodySemibold(size: CGFloat = 16) -> Font {
         DeliceFonts.registerOnce()
-        return Font.custom("Inter-SemiBold", size: size)
+        return Font.custom("Inter-SemiBold", size: size, relativeTo: .body)
     }
 }
