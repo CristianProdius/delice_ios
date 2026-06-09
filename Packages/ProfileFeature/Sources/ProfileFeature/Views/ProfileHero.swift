@@ -5,7 +5,6 @@ import Networking
 
 struct ProfileHero: View {
     let user: User?
-    var topInset: CGFloat = 0
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -48,16 +47,15 @@ struct ProfileHero: View {
                             .truncationMode(.middle)
                     }
                 }
-
-                Spacer(minLength: 0)
             }
             .padding(.horizontal, DeliceSpacing.xl)
-            .padding(.bottom, DeliceSpacing.xl)
-            .padding(.top, max(topInset + DeliceSpacing.lg, DeliceSpacing.xxl + DeliceSpacing.lg))
+            .padding(.vertical, DeliceSpacing.xxl)
         }
         .frame(maxWidth: .infinity)
-        .frame(height: 210 + topInset)
-        .clipped()
+        .background(
+            DeliceColors.brandPrimary
+                .ignoresSafeArea(edges: .top)
+        )
     }
 
     private var avatar: some View {

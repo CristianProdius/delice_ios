@@ -4,7 +4,6 @@ import DesignSystem
 struct CatalogHero: View {
     let courseCount: Int
     let lessonCount: Int
-    var topInset: CGFloat = 0
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -79,16 +78,15 @@ struct CatalogHero: View {
                     .background(Capsule().fill(.white.opacity(0.12)))
                     .overlay(Capsule().strokeBorder(.white.opacity(0.2), lineWidth: 1))
                 }
-
-                Spacer(minLength: 0)
             }
             .padding(.horizontal, DeliceSpacing.xl)
-            .padding(.bottom, DeliceSpacing.xxl)
-            .padding(.top, max(topInset + DeliceSpacing.lg, DeliceSpacing.xxl + DeliceSpacing.lg))
+            .padding(.vertical, DeliceSpacing.xxl)
         }
         .frame(maxWidth: .infinity)
-        .frame(height: 320 + topInset)
-        .clipped()
+        .background(
+            DeliceColors.brandPrimary
+                .ignoresSafeArea(edges: .top)
+        )
     }
 }
 

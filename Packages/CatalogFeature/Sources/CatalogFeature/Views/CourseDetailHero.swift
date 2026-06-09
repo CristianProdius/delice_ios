@@ -4,7 +4,6 @@ import Networking
 
 struct CourseDetailHero: View {
     let course: CourseDetail
-    var topInset: CGFloat = 0
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
@@ -27,7 +26,7 @@ struct CourseDetailHero: View {
                     DeliceColors.brandPrimary
                 }
             }
-            .frame(height: 360 + topInset)
+            .frame(height: 360)
             .frame(maxWidth: .infinity)
             .clipped()
 
@@ -42,7 +41,7 @@ struct CourseDetailHero: View {
                 startPoint: .bottom,
                 endPoint: .top
             )
-            .frame(height: 360 + topInset)
+            .frame(height: 360)
 
             // Eyebrow + title content
             VStack(alignment: .leading, spacing: DeliceSpacing.md) {
@@ -74,8 +73,13 @@ struct CourseDetailHero: View {
             .padding(.horizontal, DeliceSpacing.xl)
             .padding(.bottom, DeliceSpacing.xl)
         }
-        .frame(height: 360 + topInset)
+        .frame(height: 360)
+        .frame(maxWidth: .infinity)
         .clipped()
+        .background(
+            DeliceColors.brandPrimary
+                .ignoresSafeArea(edges: .top)
+        )
     }
 
     private var categoryEyebrow: String {

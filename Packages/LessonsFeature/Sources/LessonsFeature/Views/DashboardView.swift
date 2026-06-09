@@ -18,56 +18,50 @@ public struct DashboardView: View {
     }
 
     public var body: some View {
-        GeometryReader { proxy in
-            ScrollView {
-                VStack(spacing: 0) {
-                    DashboardHero(
-                        firstName: userFirstName,
-                        topInset: proxy.safeAreaInsets.top
-                    )
+        ScrollView {
+            VStack(spacing: 0) {
+                DashboardHero(firstName: userFirstName)
 
-                    VStack(spacing: DeliceSpacing.lg) {
-                        if viewModel.isLoading && viewModel.enrollments.isEmpty {
-                            loadingPlaceholders
-                        } else if let err = viewModel.errorMessage {
-                            errorState(err)
-                        } else if viewModel.enrollments.isEmpty {
-                            emptyState
-                        } else {
-                            if let cont = viewModel.continueCourse {
-                                ContinueLearningCard(item: cont) { onSelect(cont) }
-                            }
-                            DashboardStatsRow(
-                                enrolledCount: viewModel.enrolledCount,
-                                completedLessons: viewModel.completedLessons,
-                                totalLessons: viewModel.totalLessons,
-                                overallPercent: viewModel.overallPercent
-                            )
+                VStack(spacing: DeliceSpacing.lg) {
+                    if viewModel.isLoading && viewModel.enrollments.isEmpty {
+                        loadingPlaceholders
+                    } else if let err = viewModel.errorMessage {
+                        errorState(err)
+                    } else if viewModel.enrollments.isEmpty {
+                        emptyState
+                    } else {
+                        if let cont = viewModel.continueCourse {
+                            ContinueLearningCard(item: cont) { onSelect(cont) }
+                        }
+                        DashboardStatsRow(
+                            enrolledCount: viewModel.enrolledCount,
+                            completedLessons: viewModel.completedLessons,
+                            totalLessons: viewModel.totalLessons,
+                            overallPercent: viewModel.overallPercent
+                        )
 
-                            sectionHeader
+                        sectionHeader
 
-                            LazyVStack(spacing: DeliceSpacing.md) {
-                                ForEach(viewModel.enrollments) { item in
-                                    Button { onSelect(item) } label: {
-                                        EnrolledCourseRow(item: item)
-                                    }
-                                    .buttonStyle(.plain)
+                        LazyVStack(spacing: DeliceSpacing.md) {
+                            ForEach(viewModel.enrollments) { item in
+                                Button { onSelect(item) } label: {
+                                    EnrolledCourseRow(item: item)
                                 }
+                                .buttonStyle(.plain)
                             }
                         }
                     }
-                    .padding(.horizontal, DeliceSpacing.lg)
-                    .padding(.vertical, DeliceSpacing.lg)
                 }
+                .padding(.horizontal, DeliceSpacing.lg)
+                .padding(.vertical, DeliceSpacing.lg)
             }
-            .background(DeliceColors.background.ignoresSafeArea())
-            .ignoresSafeArea(edges: .top)
-            #if os(iOS)
-            .toolbar(.hidden, for: .navigationBar)
-            #endif
-            .refreshable { await viewModel.load() }
-            .task { if viewModel.enrollments.isEmpty { await viewModel.load() } }
         }
+        .background(DeliceColors.background.ignoresSafeArea())
+        #if os(iOS)
+        .toolbar(.hidden, for: .navigationBar)
+        #endif
+        .refreshable { await viewModel.load() }
+        .task { if viewModel.enrollments.isEmpty { await viewModel.load() } }
     }
 
     private var loadingPlaceholders: some View {

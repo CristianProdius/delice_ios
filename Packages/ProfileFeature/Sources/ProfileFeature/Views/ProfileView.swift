@@ -15,119 +15,116 @@ public struct ProfileView: View {
     }
 
     public var body: some View {
-        GeometryReader { proxy in
-            ScrollView {
-                VStack(spacing: 0) {
-                    ProfileHero(user: viewModel.user, topInset: proxy.safeAreaInsets.top)
+        ScrollView {
+            VStack(spacing: 0) {
+                ProfileHero(user: viewModel.user)
 
-                    VStack(spacing: DeliceSpacing.lg) {
-                        membershipCard
+                VStack(spacing: DeliceSpacing.lg) {
+                    membershipCard
 
-                        ProfileSettingsGroup(
-                            title: String(localized: "profile.section.preferences",
-                                          defaultValue: "Preferences")
-                        ) {
-                            VStack(alignment: .leading, spacing: 6) {
-                                HStack(spacing: DeliceSpacing.md) {
-                                    ZStack {
-                                        RoundedRectangle(cornerRadius: 8)
-                                            .fill(DeliceColors.brandAccent.opacity(0.18))
-                                            .frame(width: 32, height: 32)
-                                        Image(systemName: "globe")
-                                            .font(.system(size: 14))
-                                            .foregroundStyle(DeliceColors.brandPrimaryText)
-                                            .accessibilityHidden(true)
-                                    }
-                                    Text(String(localized: "profile.language",
-                                                defaultValue: "Language"))
-                                        .font(DeliceTypography.bodyMedium(size: 15))
-                                        .foregroundStyle(DeliceColors.foreground)
-                                    Spacer()
+                    ProfileSettingsGroup(
+                        title: String(localized: "profile.section.preferences",
+                                      defaultValue: "Preferences")
+                    ) {
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack(spacing: DeliceSpacing.md) {
+                                ZStack {
+                                    RoundedRectangle(cornerRadius: 8)
+                                        .fill(DeliceColors.brandAccent.opacity(0.18))
+                                        .frame(width: 32, height: 32)
+                                    Image(systemName: "globe")
+                                        .font(.system(size: 14))
+                                        .foregroundStyle(DeliceColors.brandPrimaryText)
+                                        .accessibilityHidden(true)
                                 }
-                                .padding(.top, 10).padding(.horizontal, DeliceSpacing.md)
-
-                                Picker("", selection: $viewModel.selectedLocale) {
-                                    ForEach(AppLocale.allCases) { l in
-                                        Text(l.displayName).tag(l)
-                                    }
-                                }
-                                .pickerStyle(.segmented)
-                                .padding(.horizontal, DeliceSpacing.md)
-                                .padding(.bottom, DeliceSpacing.md)
+                                Text(String(localized: "profile.language",
+                                            defaultValue: "Language"))
+                                    .font(DeliceTypography.bodyMedium(size: 15))
+                                    .foregroundStyle(DeliceColors.foreground)
+                                Spacer()
                             }
-                        }
+                            .padding(.top, 10).padding(.horizontal, DeliceSpacing.md)
 
-                        ProfileSettingsGroup(
-                            title: String(localized: "profile.section.about",
-                                          defaultValue: "About")
-                        ) {
-                            ProfileSettingsRow(
-                                icon: "info.circle.fill",
-                                title: String(localized: "profile.version",
-                                              defaultValue: "App version"),
-                                value: appVersion
-                            )
-                            Divider().padding(.leading, DeliceSpacing.xxl + DeliceSpacing.xs)
-                            ProfileSettingsRow(
-                                icon: "envelope.fill",
-                                title: String(localized: "profile.feedback",
-                                              defaultValue: "Send feedback"),
-                                action: { openFeedback() }
-                            )
-                            Divider().padding(.leading, DeliceSpacing.xxl + DeliceSpacing.xs)
-                            ProfileSettingsRow(
-                                icon: "lock.shield.fill",
-                                title: String(localized: "profile.privacy",
-                                              defaultValue: "Privacy policy"),
-                                action: { openURL("https://delice.academy/privacy") }
-                            )
-                            Divider().padding(.leading, DeliceSpacing.xxl + DeliceSpacing.xs)
-                            ProfileSettingsRow(
-                                icon: "doc.text.fill",
-                                title: String(localized: "profile.terms",
-                                              defaultValue: "Terms of service"),
-                                action: { openURL("https://delice.academy/terms") }
-                            )
+                            Picker("", selection: $viewModel.selectedLocale) {
+                                ForEach(AppLocale.allCases) { l in
+                                    Text(l.displayName).tag(l)
+                                }
+                            }
+                            .pickerStyle(.segmented)
+                            .padding(.horizontal, DeliceSpacing.md)
+                            .padding(.bottom, DeliceSpacing.md)
                         }
-
-                        Button(String(localized: "profile.signOut",
-                                      defaultValue: "Sign out")) {
-                            confirmSignOut = true
-                        }
-                        .buttonStyle(DeliceButtonStyle.destructive)
-
-                        footer
-                            .padding(.top, DeliceSpacing.md)
                     }
-                    .padding(DeliceSpacing.lg)
+
+                    ProfileSettingsGroup(
+                        title: String(localized: "profile.section.about",
+                                      defaultValue: "About")
+                    ) {
+                        ProfileSettingsRow(
+                            icon: "info.circle.fill",
+                            title: String(localized: "profile.version",
+                                          defaultValue: "App version"),
+                            value: appVersion
+                        )
+                        Divider().padding(.leading, DeliceSpacing.xxl + DeliceSpacing.xs)
+                        ProfileSettingsRow(
+                            icon: "envelope.fill",
+                            title: String(localized: "profile.feedback",
+                                          defaultValue: "Send feedback"),
+                            action: { openFeedback() }
+                        )
+                        Divider().padding(.leading, DeliceSpacing.xxl + DeliceSpacing.xs)
+                        ProfileSettingsRow(
+                            icon: "lock.shield.fill",
+                            title: String(localized: "profile.privacy",
+                                          defaultValue: "Privacy policy"),
+                            action: { openURL("https://delice.academy/privacy") }
+                        )
+                        Divider().padding(.leading, DeliceSpacing.xxl + DeliceSpacing.xs)
+                        ProfileSettingsRow(
+                            icon: "doc.text.fill",
+                            title: String(localized: "profile.terms",
+                                          defaultValue: "Terms of service"),
+                            action: { openURL("https://delice.academy/terms") }
+                        )
+                    }
+
+                    Button(String(localized: "profile.signOut",
+                                  defaultValue: "Sign out")) {
+                        confirmSignOut = true
+                    }
+                    .buttonStyle(DeliceButtonStyle.destructive)
+
+                    footer
+                        .padding(.top, DeliceSpacing.md)
                 }
+                .padding(DeliceSpacing.lg)
             }
-            .background(DeliceColors.background.ignoresSafeArea())
-            .ignoresSafeArea(edges: .top)
-            #if os(iOS)
-            .toolbar(.hidden, for: .navigationBar)
-            #endif
-            .confirmationDialog(
-                String(localized: "profile.signOutConfirm",
-                       defaultValue: "Sign out of your account?"),
-                isPresented: $confirmSignOut, titleVisibility: .visible
-            ) {
-                Button(String(localized: "profile.signOut", defaultValue: "Sign out"),
-                       role: .destructive) {
-                    Task { await viewModel.signOut() }
-                }
-                Button(String(localized: "common.cancel", defaultValue: "Cancel"),
-                       role: .cancel) {}
+        }
+        .background(DeliceColors.background.ignoresSafeArea())
+        #if os(iOS)
+        .toolbar(.hidden, for: .navigationBar)
+        #endif
+        .confirmationDialog(
+            String(localized: "profile.signOutConfirm",
+                   defaultValue: "Sign out of your account?"),
+            isPresented: $confirmSignOut, titleVisibility: .visible
+        ) {
+            Button(String(localized: "profile.signOut", defaultValue: "Sign out"),
+                   role: .destructive) {
+                Task { await viewModel.signOut() }
             }
-            .alert(
-                String(localized: "profile.feedback", defaultValue: "Send feedback"),
-                isPresented: $showFeedbackPlaceholder
-            ) {
-                Button("OK", role: .cancel) {}
-            } message: {
-                Text(String(localized: "profile.feedbackMessage",
-                            defaultValue: "Email us at hello@delice.academy"))
-            }
+            Button(String(localized: "common.cancel", defaultValue: "Cancel"),
+                   role: .cancel) {}
+        }
+        .alert(
+            String(localized: "profile.feedback", defaultValue: "Send feedback"),
+            isPresented: $showFeedbackPlaceholder
+        ) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(String(localized: "profile.feedbackMessage",
+                        defaultValue: "Email us at hello@delice.academy"))
         }
     }
 

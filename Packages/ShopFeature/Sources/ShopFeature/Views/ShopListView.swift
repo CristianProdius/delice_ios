@@ -12,39 +12,35 @@ public struct ShopListView: View {
     }
 
     public var body: some View {
-        GeometryReader { proxy in
-            ScrollView {
-                VStack(spacing: 0) {
-                    ShopHero(productCount: viewModel.products.count,
-                             topInset: proxy.safeAreaInsets.top)
+        ScrollView {
+            VStack(spacing: 0) {
+                ShopHero(productCount: viewModel.products.count)
 
-                    VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
-                        if viewModel.isLoading && viewModel.products.isEmpty {
-                            skeletonGrid
-                        } else if let err = viewModel.errorMessage {
-                            errorState(err)
-                        } else {
-                            LazyVGrid(columns: gridColumns, spacing: DeliceSpacing.md) {
-                                ForEach(viewModel.products) { product in
-                                    Button { onSelect(product) } label: {
-                                        ProductCardView(product: product)
-                                    }
-                                    .buttonStyle(.plain)
+                VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
+                    if viewModel.isLoading && viewModel.products.isEmpty {
+                        skeletonGrid
+                    } else if let err = viewModel.errorMessage {
+                        errorState(err)
+                    } else {
+                        LazyVGrid(columns: gridColumns, spacing: DeliceSpacing.md) {
+                            ForEach(viewModel.products) { product in
+                                Button { onSelect(product) } label: {
+                                    ProductCardView(product: product)
                                 }
+                                .buttonStyle(.plain)
                             }
                         }
                     }
-                    .padding(DeliceSpacing.lg)
                 }
+                .padding(DeliceSpacing.lg)
             }
-            .background(DeliceColors.background.ignoresSafeArea())
-            .ignoresSafeArea(edges: .top)
-            #if os(iOS)
-            .toolbar(.hidden, for: .navigationBar)
-            #endif
-            .refreshable { await viewModel.loadProducts() }
-            .task { if viewModel.products.isEmpty { await viewModel.loadProducts() } }
         }
+        .background(DeliceColors.background.ignoresSafeArea())
+        #if os(iOS)
+        .toolbar(.hidden, for: .navigationBar)
+        #endif
+        .refreshable { await viewModel.loadProducts() }
+        .task { if viewModel.products.isEmpty { await viewModel.loadProducts() } }
     }
 
     private var gridColumns: [GridItem] {

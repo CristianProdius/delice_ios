@@ -3,7 +3,6 @@ import DesignSystem
 
 struct DashboardHero: View {
     let firstName: String?
-    var topInset: CGFloat = 0
 
     var body: some View {
         ZStack(alignment: .topLeading) {
@@ -44,16 +43,15 @@ struct DashboardHero: View {
                     .font(DeliceTypography.body(size: 14))
                     .italic()
                     .foregroundStyle(.white.opacity(0.85))
-
-                Spacer(minLength: 0)
             }
             .padding(.horizontal, DeliceSpacing.xl)
-            .padding(.bottom, DeliceSpacing.xl)
-            .padding(.top, max(topInset + DeliceSpacing.lg, DeliceSpacing.xxl + DeliceSpacing.lg))
+            .padding(.vertical, DeliceSpacing.xxl)
         }
         .frame(maxWidth: .infinity)
-        .frame(height: 200 + topInset)
-        .clipped()
+        .background(
+            DeliceColors.brandPrimary
+                .ignoresSafeArea(edges: .top)
+        )
     }
 
     private var greeting: String {

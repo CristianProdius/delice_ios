@@ -12,59 +12,53 @@ public struct CourseDetailView: View {
     }
 
     public var body: some View {
-        GeometryReader { proxy in
-            ScrollView {
-                if let course = viewModel.course {
-                    VStack(spacing: 0) {
-                        CourseDetailHero(
-                            course: course,
-                            topInset: proxy.safeAreaInsets.top
-                        )
+        ScrollView {
+            if let course = viewModel.course {
+                VStack(spacing: 0) {
+                    CourseDetailHero(course: course)
 
-                        VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
-                            metadataRow(course: course)
+                    VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
+                        metadataRow(course: course)
 
-                            if !course.whatYouWillLearn.isEmpty {
-                                whatYoullLearn(course.whatYouWillLearn)
-                            }
-
-                            if let desc = course.description, !desc.isEmpty {
-                                descriptionBlock(desc)
-                            }
-
-                            curriculumHeader(course: course)
-
-                            ChapterAccordionView(
-                                chapters: course.chapters,
-                                isEnrolled: course.isEnrolled
-                            ) { _, lesson in
-                                onLessonSelected(course.id, lesson.id)
-                            }
-
-                            if !course.isEnrolled {
-                                enrollCTA(price: course.price)
-                            }
+                        if !course.whatYouWillLearn.isEmpty {
+                            whatYoullLearn(course.whatYouWillLearn)
                         }
-                        .padding(DeliceSpacing.lg)
+
+                        if let desc = course.description, !desc.isEmpty {
+                            descriptionBlock(desc)
+                        }
+
+                        curriculumHeader(course: course)
+
+                        ChapterAccordionView(
+                            chapters: course.chapters,
+                            isEnrolled: course.isEnrolled
+                        ) { _, lesson in
+                            onLessonSelected(course.id, lesson.id)
+                        }
+
+                        if !course.isEnrolled {
+                            enrollCTA(price: course.price)
+                        }
                     }
-                } else if viewModel.isLoading {
-                    loadingPlaceholder
-                        .padding(.top, max(proxy.safeAreaInsets.top + DeliceSpacing.lg, DeliceSpacing.xxl))
-                        .padding(DeliceSpacing.lg)
-                } else if let err = viewModel.errorMessage {
-                    errorState(err)
-                        .padding(.top, max(proxy.safeAreaInsets.top + DeliceSpacing.lg, DeliceSpacing.xxl))
-                        .padding(DeliceSpacing.lg)
+                    .padding(DeliceSpacing.lg)
                 }
+            } else if viewModel.isLoading {
+                loadingPlaceholder
+                    .padding(.top, DeliceSpacing.xxl)
+                    .padding(DeliceSpacing.lg)
+            } else if let err = viewModel.errorMessage {
+                errorState(err)
+                    .padding(.top, DeliceSpacing.xxl)
+                    .padding(DeliceSpacing.lg)
             }
-            .background(DeliceColors.background.ignoresSafeArea())
-            .ignoresSafeArea(edges: .top)
-            #if os(iOS)
-            .toolbarBackground(.hidden, for: .navigationBar)
-            .toolbarColorScheme(.dark, for: .navigationBar)
-            #endif
-            .task { await viewModel.load() }
         }
+        .background(DeliceColors.background.ignoresSafeArea())
+        #if os(iOS)
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .toolbarColorScheme(.dark, for: .navigationBar)
+        #endif
+        .task { await viewModel.load() }
     }
 
     // MARK: - Subviews
