@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "DesignSystem",
     defaultLocalization: "en",
-    platforms: [.iOS(.v17)],
+    platforms: [.iOS(.v17), .macOS(.v13)],
     products: [
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
     ],
