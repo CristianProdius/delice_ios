@@ -27,7 +27,7 @@ public enum DeliceColors {
     public static let amberGradientEnd   = Color(red: 0.961, green: 0.620, blue: 0.043)
 
     // Skill level signaling
-    public static let skillBeginner     = Color(red: 0.13, green: 0.65, blue: 0.34)
-    public static let skillIntermediate = Color(red: 0.95, green: 0.62, blue: 0.07)
-    public static let skillAdvanced     = Color(red: 0.83, green: 0.18, blue: 0.18)
+    public static let skillLevelBeginner     = Color(red: 0.13, green: 0.65, blue: 0.34)
+    public static let skillLevelIntermediate = Color(red: 0.95, green: 0.62, blue: 0.07)
+    public static let skillLevelAdvanced     = Color(red: 0.83, green: 0.18, blue: 0.18)
 }

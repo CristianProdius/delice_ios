@@ -1,6 +1,6 @@
 import SwiftUI
 
-public enum DeliceMotion {
+public enum DeliceMotion: Sendable {
     /// Standard interaction feedback (200ms cap per UI guidelines).
     public static let standard: Animation = .easeOut(duration: 0.2)
 
