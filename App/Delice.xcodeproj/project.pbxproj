@@ -15,7 +15,8 @@
 		49E1A3AA5C2A4A52BDA5DF72 /* LearningTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 861834F5DFE64AA681D84245 /* LearningTab.swift */; };
 		BCBAED5104274E729805C4E8 /* ProfileTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E9E08D9786F488CBEAACC5C /* ProfileTab.swift */; };
 		C266198150D8497A80BB47E6 /* ShopTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A2C330671744C28AE888A28 /* ShopTab.swift */; };
-		C58E091D21BE460AA0010C57 /* FloatingTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = E383A84DDE3C49188166865F /* FloatingTabBar.swift */; };
+		8237E83E540D408BAFE659F3 /* ChatTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C10A7FC0AD143CEA5A26662 /* ChatTab.swift */; };
+		39FC21DB5AF643EBBD8A2774 /* FlatTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B5A4802C6464B598DF25890 /* FlatTabBar.swift */; };
 		135BD9FB749F431CA8B7168F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 380C19D77AE740B590B37F88 /* Assets.xcassets */; };
 		D94C0C591AA14F68835F2ED6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 962799530E0949D1999E6F07 /* Localizable.xcstrings */; };
 		290368B938C34B1BB96D4A4E /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = DC5B0271B7444F3285BF5628 /* DesignSystem */; };
@@ -39,7 +40,8 @@
 		861834F5DFE64AA681D84245 /* LearningTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LearningTab.swift; sourceTree = "<group>"; };
 		3E9E08D9786F488CBEAACC5C /* ProfileTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileTab.swift; sourceTree = "<group>"; };
 		8A2C330671744C28AE888A28 /* ShopTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShopTab.swift; sourceTree = "<group>"; };
-		E383A84DDE3C49188166865F /* FloatingTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingTabBar.swift; sourceTree = "<group>"; };
+		9C10A7FC0AD143CEA5A26662 /* ChatTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatTab.swift; sourceTree = "<group>"; };
+		1B5A4802C6464B598DF25890 /* FlatTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlatTabBar.swift; sourceTree = "<group>"; };
 		380C19D77AE740B590B37F88 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		962799530E0949D1999E6F07 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		7F1711127739400986D50939 /* Delice.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Delice.entitlements; sourceTree = "<group>"; };
@@ -103,7 +105,8 @@
 				861834F5DFE64AA681D84245 /* LearningTab.swift */,
 				3E9E08D9786F488CBEAACC5C /* ProfileTab.swift */,
 				8A2C330671744C28AE888A28 /* ShopTab.swift */,
-				E383A84DDE3C49188166865F /* FloatingTabBar.swift */,
+				9C10A7FC0AD143CEA5A26662 /* ChatTab.swift */,
+				1B5A4802C6464B598DF25890 /* FlatTabBar.swift */,
 			);
 			path = Tabs;
 			sourceTree = "<group>";
@@ -210,7 +213,8 @@
 				49E1A3AA5C2A4A52BDA5DF72 /* LearningTab.swift in Sources */,
 				BCBAED5104274E729805C4E8 /* ProfileTab.swift in Sources */,
 				C266198150D8497A80BB47E6 /* ShopTab.swift in Sources */,
-				C58E091D21BE460AA0010C57 /* FloatingTabBar.swift in Sources */,
+				8237E83E540D408BAFE659F3 /* ChatTab.swift in Sources */,
+				39FC21DB5AF643EBBD8A2774 /* FlatTabBar.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

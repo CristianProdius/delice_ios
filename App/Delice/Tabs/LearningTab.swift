@@ -9,10 +9,10 @@ struct LearningTab: View {
     @Environment(LocaleStore.self) private var locale
     @State private var path = NavigationPath()
     var switchToCatalog: () -> Void
+    var switchToChat: () -> Void
 
     enum Destination: Hashable {
         case lesson(courseId: String, lessonId: String)
-        case aiChat
     }
 
     var body: some View {
@@ -30,7 +30,7 @@ struct LearningTab: View {
                 onBrowseCatalog: { switchToCatalog() },
                 aiCard: AnyView(
                     AIAssistantCard {
-                        path.append(Destination.aiChat)
+                        switchToChat()
                     }
                 )
             )
@@ -48,8 +48,6 @@ struct LearningTab: View {
                             path.append(Destination.lesson(courseId: cId, lessonId: nextId))
                         }
                     )
-                case .aiChat:
-                    AIChatView(viewModel: AIChatViewModel(service: MockAIService()))
                 }
             }
             .task { await Container.shared.progressOutbox.drain() }
