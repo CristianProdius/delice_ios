@@ -12,62 +12,78 @@ public struct CatalogListView: View {
     }
 
     public var body: some View {
-        ScrollView {
-            VStack(spacing: 0) {
-                CatalogHero(
-                    courseCount: viewModel.courses.count,
-                    lessonCount: viewModel.totalLessonCount
-                )
+        GeometryReader { proxy in
+            let availableWidth = proxy.size.width
+            let cardWidth = max(140, (availableWidth - DeliceSpacing.lg * 2 - DeliceSpacing.md) / 2)
 
-                Group {
-                    if viewModel.isLoading && viewModel.courses.isEmpty {
-                        LazyVGrid(columns: gridColumns, spacing: DeliceSpacing.md) {
-                            ForEach(0..<6, id: \.self) { _ in
-                                CourseCardSkeleton()
-                            }
-                        }
-                    } else if let error = viewModel.errorMessage {
-                        VStack(spacing: DeliceSpacing.md) {
-                            Image(systemName: "wifi.exclamationmark")
-                                .font(.system(size: 32))
-                                .foregroundStyle(DeliceColors.mutedFG)
-                                .accessibilityHidden(true)
-                            Text(error)
-                                .font(DeliceTypography.body())
-                                .foregroundStyle(DeliceColors.secondaryFG)
-                                .multilineTextAlignment(.center)
-                            Button(String(localized: "common.retry", defaultValue: "Retry")) {
-                                Task { await viewModel.loadCourses() }
-                            }
-                            .buttonStyle(DeliceButtonStyle.secondary)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, DeliceSpacing.xxl)
-                    } else {
-                        LazyVGrid(columns: gridColumns, spacing: DeliceSpacing.md) {
-                            ForEach(viewModel.courses) { course in
-                                Button { onSelect(course) } label: {
-                                    CourseCardView(course: course)
+            ScrollView {
+                VStack(spacing: 0) {
+                    CatalogHero(
+                        courseCount: viewModel.courses.count,
+                        lessonCount: viewModel.totalLessonCount
+                    )
+
+                    Group {
+                        if viewModel.isLoading && viewModel.courses.isEmpty {
+                            gridContent {
+                                ForEach(0..<6, id: \.self) { _ in
+                                    CourseCardSkeleton()
+                                        .frame(width: cardWidth)
                                 }
-                                .buttonStyle(.pressableCard)
+                            }
+                        } else if let error = viewModel.errorMessage {
+                            VStack(spacing: DeliceSpacing.md) {
+                                Image(systemName: "wifi.exclamationmark")
+                                    .font(.system(size: 32))
+                                    .foregroundStyle(DeliceColors.mutedFG)
+                                    .accessibilityHidden(true)
+                                Text(error)
+                                    .font(DeliceTypography.body())
+                                    .foregroundStyle(DeliceColors.secondaryFG)
+                                    .multilineTextAlignment(.center)
+                                Button(String(localized: "common.retry", defaultValue: "Retry")) {
+                                    Task { await viewModel.loadCourses() }
+                                }
+                                .buttonStyle(DeliceButtonStyle.secondary)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, DeliceSpacing.xxl)
+                        } else {
+                            gridContent {
+                                ForEach(viewModel.courses) { course in
+                                    Button { onSelect(course) } label: {
+                                        CourseCardView(course: course)
+                                            .frame(width: cardWidth)
+                                    }
+                                    .buttonStyle(.pressableCard)
+                                }
                             }
                         }
                     }
+                    .padding(.horizontal, DeliceSpacing.lg)
+                    .padding(.vertical, DeliceSpacing.lg)
+                    .frame(maxWidth: .infinity)
                 }
-                .padding(.horizontal, DeliceSpacing.lg)
-                .padding(.vertical, DeliceSpacing.lg)
             }
+            .background(DeliceColors.background.ignoresSafeArea())
+            #if os(iOS)
+            .toolbar(.hidden, for: .navigationBar)
+            #endif
+            .refreshable { await viewModel.loadCourses() }
+            .task { if viewModel.courses.isEmpty { await viewModel.loadCourses() } }
         }
-        .background(DeliceColors.background.ignoresSafeArea())
-        #if os(iOS)
-        .toolbar(.hidden, for: .navigationBar)
-        #endif
-        .refreshable { await viewModel.loadCourses() }
-        .task { if viewModel.courses.isEmpty { await viewModel.loadCourses() } }
     }
 
-    private var gridColumns: [GridItem] {
-        [GridItem(.flexible(minimum: 100), spacing: DeliceSpacing.md),
-         GridItem(.flexible(minimum: 100), spacing: DeliceSpacing.md)]
+    @ViewBuilder
+    private func gridContent<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        LazyVGrid(
+            columns: [
+                GridItem(.flexible(), spacing: DeliceSpacing.md),
+                GridItem(.flexible(), spacing: DeliceSpacing.md)
+            ],
+            spacing: DeliceSpacing.md
+        ) {
+            content()
+        }
     }
 }

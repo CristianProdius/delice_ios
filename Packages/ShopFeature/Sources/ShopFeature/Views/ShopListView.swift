@@ -12,48 +12,64 @@ public struct ShopListView: View {
     }
 
     public var body: some View {
-        ScrollView {
-            VStack(spacing: 0) {
-                ShopHero(productCount: viewModel.products.count)
+        GeometryReader { proxy in
+            let availableWidth = proxy.size.width
+            let cardWidth = max(140, (availableWidth - DeliceSpacing.lg * 2 - DeliceSpacing.md) / 2)
 
-                VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
-                    if viewModel.isLoading && viewModel.products.isEmpty {
-                        skeletonGrid
-                    } else if let err = viewModel.errorMessage {
-                        errorState(err)
-                    } else {
-                        LazyVGrid(columns: gridColumns, spacing: DeliceSpacing.md) {
-                            ForEach(viewModel.products) { product in
-                                Button { onSelect(product) } label: {
-                                    ProductCardView(product: product)
+            ScrollView {
+                VStack(spacing: 0) {
+                    ShopHero(productCount: viewModel.products.count)
+
+                    VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
+                        if viewModel.isLoading && viewModel.products.isEmpty {
+                            skeletonGrid(cardWidth: cardWidth)
+                        } else if let err = viewModel.errorMessage {
+                            errorState(err)
+                        } else {
+                            gridContent {
+                                ForEach(viewModel.products) { product in
+                                    Button { onSelect(product) } label: {
+                                        ProductCardView(product: product)
+                                            .frame(width: cardWidth)
+                                    }
+                                    .buttonStyle(.plain)
                                 }
-                                .buttonStyle(.plain)
                             }
                         }
                     }
+                    .padding(DeliceSpacing.lg)
+                    .frame(maxWidth: .infinity)
                 }
-                .padding(DeliceSpacing.lg)
             }
+            .background(DeliceColors.background.ignoresSafeArea())
+            #if os(iOS)
+            .toolbar(.hidden, for: .navigationBar)
+            #endif
+            .refreshable { await viewModel.loadProducts() }
+            .task { if viewModel.products.isEmpty { await viewModel.loadProducts() } }
         }
-        .background(DeliceColors.background.ignoresSafeArea())
-        #if os(iOS)
-        .toolbar(.hidden, for: .navigationBar)
-        #endif
-        .refreshable { await viewModel.loadProducts() }
-        .task { if viewModel.products.isEmpty { await viewModel.loadProducts() } }
     }
 
-    private var gridColumns: [GridItem] {
-        [GridItem(.flexible(), spacing: DeliceSpacing.md),
-         GridItem(.flexible(), spacing: DeliceSpacing.md)]
+    @ViewBuilder
+    private func gridContent<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        LazyVGrid(
+            columns: [
+                GridItem(.flexible(), spacing: DeliceSpacing.md),
+                GridItem(.flexible(), spacing: DeliceSpacing.md)
+            ],
+            spacing: DeliceSpacing.md
+        ) {
+            content()
+        }
     }
 
-    private var skeletonGrid: some View {
-        LazyVGrid(columns: gridColumns, spacing: DeliceSpacing.md) {
+    private func skeletonGrid(cardWidth: CGFloat) -> some View {
+        gridContent {
             ForEach(0..<6, id: \.self) { _ in
                 RoundedRectangle(cornerRadius: DeliceRadius.xl)
                     .fill(DeliceColors.cardSurface)
                     .aspectRatio(0.78, contentMode: .fit)
+                    .frame(width: cardWidth)
             }
         }
         .accessibilityHidden(true)
