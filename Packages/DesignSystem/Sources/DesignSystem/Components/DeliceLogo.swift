@@ -13,9 +13,7 @@ public struct DeliceLogo: View {
     }
 
     public var body: some View {
-        if let url = Bundle.module.url(forResource: "logo", withExtension: "png"),
-           let data = try? Data(contentsOf: url),
-           let img = loadImage(data: data) {
+        if let img = Self.cachedImage {
             img
                 .resizable()
                 .scaledToFit()
@@ -25,17 +23,19 @@ public struct DeliceLogo: View {
         }
     }
 
-    private func loadImage(data: Data) -> Image? {
+    private static let cachedImage: Image? = {
+        guard let url = Bundle.module.url(forResource: "logo", withExtension: "png"),
+              let data = try? Data(contentsOf: url) else { return nil }
         #if canImport(UIKit)
-        guard let uiImage = UIImage(data: data) else { return nil }
-        return Image(uiImage: uiImage)
+        guard let ui = UIImage(data: data) else { return nil }
+        return Image(uiImage: ui)
         #elseif canImport(AppKit)
-        guard let nsImage = NSImage(data: data) else { return nil }
-        return Image(nsImage: nsImage)
+        guard let ns = NSImage(data: data) else { return nil }
+        return Image(nsImage: ns)
         #else
         return nil
         #endif
-    }
+    }()
 
     @ViewBuilder
     private var fallback: some View {

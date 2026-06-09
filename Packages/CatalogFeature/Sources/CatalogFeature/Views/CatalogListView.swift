@@ -23,9 +23,11 @@ public struct CatalogListView: View {
 
                     VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
                         if viewModel.isLoading && viewModel.courses.isEmpty {
-                            ProgressView()
-                                .frame(maxWidth: .infinity)
-                                .padding(.top, DeliceSpacing.xxl)
+                            LazyVStack(spacing: DeliceSpacing.lg) {
+                                ForEach(0..<3, id: \.self) { _ in
+                                    CourseCardSkeleton()
+                                }
+                            }
                         } else if let error = viewModel.errorMessage {
                             VStack(spacing: DeliceSpacing.md) {
                                 Image(systemName: "wifi.exclamationmark")
@@ -48,7 +50,7 @@ public struct CatalogListView: View {
                                     Button { onSelect(course) } label: {
                                         CourseCardView(course: course)
                                     }
-                                    .buttonStyle(.plain)
+                                    .buttonStyle(.pressableCard)
                                 }
                             }
                         }
@@ -58,7 +60,9 @@ public struct CatalogListView: View {
             }
             .background(DeliceColors.background.ignoresSafeArea())
             .ignoresSafeArea(edges: .top)
+            #if os(iOS)
             .toolbar(.hidden, for: .navigationBar)
+            #endif
             .refreshable { await viewModel.loadCourses() }
             .task { if viewModel.courses.isEmpty { await viewModel.loadCourses() } }
         }

@@ -15,9 +15,7 @@ public struct GoogleGImage: View {
     }
 
     public var body: some View {
-        if let url = Bundle.module.url(forResource: "google-g", withExtension: "png"),
-           let data = try? Data(contentsOf: url),
-           let img = loadImage(data: data) {
+        if let img = Self.cachedImage {
             img
                 .resizable()
                 .scaledToFit()
@@ -31,7 +29,9 @@ public struct GoogleGImage: View {
         }
     }
 
-    private func loadImage(data: Data) -> Image? {
+    private static let cachedImage: Image? = {
+        guard let url = Bundle.module.url(forResource: "google-g", withExtension: "png"),
+              let data = try? Data(contentsOf: url) else { return nil }
         #if canImport(UIKit)
         guard let ui = UIImage(data: data) else { return nil }
         return Image(uiImage: ui)
@@ -41,5 +41,5 @@ public struct GoogleGImage: View {
         #else
         return nil
         #endif
-    }
+    }()
 }
