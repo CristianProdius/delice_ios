@@ -8,138 +8,112 @@ public struct CourseCardView: View {
     public init(course: CourseSummary) { self.course = course }
 
     public var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            // Full-bleed image
-            AsyncImage(url: course.imageURL, transaction: Transaction(animation: .easeOut(duration: 0.25))) { phase in
-                switch phase {
-                case .success(let image):
-                    image.resizable().scaledToFill()
-                case .empty, .failure:
-                    LinearGradient(
-                        colors: [DeliceColors.brandPrimary.opacity(0.6), DeliceColors.brandPrimary],
-                        startPoint: .topLeading, endPoint: .bottomTrailing
-                    )
-                    .overlay(
-                        Image(systemName: "leaf.fill")
-                            .font(.system(size: 60))
-                            .foregroundStyle(.white.opacity(0.18))
-                    )
-                @unknown default:
-                    DeliceColors.brandPrimary
-                }
-            }
-            .frame(maxWidth: .infinity)
-            .frame(height: 340)
-            .clipped()
-
-            // Dark gradient overlay — bottom-heavy with explicit stops for WCAG AA contrast
-            LinearGradient(
-                stops: [
-                    .init(color: Color.black.opacity(0.95), location: 0.0),
-                    .init(color: Color.black.opacity(0.80), location: 0.35),
-                    .init(color: Color.black.opacity(0.30), location: 0.70),
-                    .init(color: Color.clear,                location: 1.0)
-                ],
-                startPoint: .bottom,
-                endPoint: .top
-            )
-            .frame(height: 340)
-
-            // Top badges row
-            VStack {
-                HStack(alignment: .top) {
-                    HStack(spacing: 6) {
-                        HStack(spacing: 2) {
-                            ForEach(0..<3) { i in
-                                Circle()
-                                    .fill(i < skillLevelIndex ? skillColor : skillColor.opacity(0.22))
-                                    .frame(width: 5, height: 5)
-                            }
-                        }
-                        Text(skillLabel)
-                            .font(DeliceTypography.bodySemibold(size: 10))
-                            .foregroundStyle(DeliceColors.brandPrimary)
-                            .tracking(0.3)
-                    }
-                    .padding(.horizontal, 10).padding(.vertical, 6)
-                    .background(Capsule().fill(.white.opacity(0.95)))
-
-                    Spacer()
-
-                    Text(categoryLabel.uppercased())
-                        .font(DeliceTypography.bodySemibold(size: 10))
-                        .foregroundStyle(DeliceColors.brandPrimary)
-                        .tracking(0.5)
-                        .padding(.horizontal, 10).padding(.vertical, 6)
-                        .background(
-                            Capsule().fill(
-                                LinearGradient(
-                                    colors: [DeliceColors.amberGradientStart, DeliceColors.amberGradientEnd],
-                                    startPoint: .leading, endPoint: .trailing
-                                )
-                            )
+        VStack(alignment: .leading, spacing: 0) {
+            ZStack(alignment: .topLeading) {
+                AsyncImage(url: course.imageURL) { phase in
+                    switch phase {
+                    case .success(let img):
+                        img.resizable().scaledToFill()
+                    case .empty, .failure:
+                        LinearGradient(
+                            colors: [DeliceColors.brandPrimary.opacity(0.6), DeliceColors.brandPrimary],
+                            startPoint: .topLeading, endPoint: .bottomTrailing
                         )
+                        .overlay(
+                            Image(systemName: "leaf.fill")
+                                .font(.system(size: 32))
+                                .foregroundStyle(.white.opacity(0.22))
+                        )
+                    @unknown default: DeliceColors.cardSurface
+                    }
                 }
-                Spacer()
+                .aspectRatio(1, contentMode: .fill)
+                .frame(maxWidth: .infinity)
+                .clipped()
+
+                HStack(alignment: .top) {
+                    skillPill
+                    Spacer()
+                    categoryPill
+                }
+                .padding(8)
             }
-            .padding(DeliceSpacing.md)
 
-            // Bottom content over gradient
-            VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
-                Rectangle()
-                    .fill(DeliceColors.brandAccent)
-                    .frame(width: 32, height: 2)
-
+            VStack(alignment: .leading, spacing: 4) {
                 Text(course.title)
-                    .font(DeliceTypography.displayBold(size: 22))
-                    .foregroundStyle(.white)
+                    .font(DeliceTypography.displayBold(size: 14))
+                    .foregroundStyle(DeliceColors.foreground)
                     .lineLimit(2)
-                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
 
                 if let desc = course.shortDescription {
                     Text(desc)
-                        .font(DeliceTypography.body(size: 13))
-                        .foregroundStyle(.white.opacity(0.85))
-                        .lineLimit(2)
-                        .multilineTextAlignment(.leading)
+                        .font(DeliceTypography.body(size: 11))
+                        .foregroundStyle(DeliceColors.secondaryFG)
+                        .lineLimit(1)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
 
-                HStack(spacing: DeliceSpacing.md) {
-                    if let duration = course.duration {
-                        HStack(spacing: 4) {
-                            Image(systemName: "clock")
-                                .accessibilityHidden(true)
-                            Text(duration)
-                        }
-                        .font(DeliceTypography.body(size: 11))
-                    }
+                HStack(alignment: .firstTextBaseline) {
+                    Text(course.price.formatted(.currency(code: "EUR").precision(.fractionLength(0...2))))
+                        .font(DeliceTypography.displayBold(size: 16))
+                        .foregroundStyle(DeliceColors.brandPrimaryText)
+                        .monospacedDigit()
+                    Spacer()
                     HStack(spacing: 4) {
                         Image(systemName: "play.rectangle")
+                            .font(.system(size: 10))
                             .accessibilityHidden(true)
-                        Text("^[\(course.lessonCount) lesson](inflect: true)")
+                        Text("\(course.lessonCount)")
+                            .monospacedDigit()
                     }
                     .font(DeliceTypography.body(size: 11))
-
-                    Spacer()
-
-                    Text(course.price.formatted(.currency(code: "EUR").precision(.fractionLength(0...2))))
-                        .font(DeliceTypography.bodySemibold(size: 15))
-                        .foregroundStyle(DeliceColors.brandPrimary)
-                        .padding(.horizontal, 12).padding(.vertical, 5)
-                        .background(Capsule().fill(.white))
+                    .foregroundStyle(DeliceColors.mutedFG)
                 }
-                .foregroundStyle(.white.opacity(0.85))
                 .padding(.top, 2)
             }
-            .padding(DeliceSpacing.lg)
+            .padding(DeliceSpacing.md)
         }
-        .frame(height: 340)
-        .clipShape(RoundedRectangle(cornerRadius: 24))
+        .background(DeliceColors.cardSurface)
+        .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.xl))
         .overlay(
-            RoundedRectangle(cornerRadius: 24)
-                .strokeBorder(DeliceColors.brandAccent.opacity(0.18), lineWidth: 1)
+            RoundedRectangle(cornerRadius: DeliceRadius.xl)
+                .strokeBorder(DeliceColors.foreground.opacity(0.06), lineWidth: 1)
         )
-        .shadow(color: .black.opacity(0.18), radius: 14, x: 0, y: 8)
+        .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 4)
+    }
+
+    private var skillPill: some View {
+        HStack(spacing: 4) {
+            HStack(spacing: 2) {
+                ForEach(0..<3) { i in
+                    Circle()
+                        .fill(i < skillLevelIndex ? skillColor : skillColor.opacity(0.22))
+                        .frame(width: 4, height: 4)
+                }
+            }
+            Text(skillLabel)
+                .font(DeliceTypography.bodySemibold(size: 9))
+                .foregroundStyle(DeliceColors.brandPrimary)
+                .tracking(0.3)
+        }
+        .padding(.horizontal, 7).padding(.vertical, 4)
+        .background(Capsule().fill(.white.opacity(0.95)))
+    }
+
+    private var categoryPill: some View {
+        Text(categoryLabel.uppercased())
+            .font(DeliceTypography.bodySemibold(size: 9))
+            .foregroundStyle(DeliceColors.brandPrimary)
+            .tracking(0.4)
+            .padding(.horizontal, 7).padding(.vertical, 4)
+            .background(
+                Capsule().fill(LinearGradient(
+                    colors: [DeliceColors.amberGradientStart, DeliceColors.amberGradientEnd],
+                    startPoint: .leading, endPoint: .trailing
+                ))
+            )
     }
 
     private var skillColor: Color {
@@ -152,24 +126,24 @@ public struct CourseCardView: View {
 
     private var skillLevelIndex: Int {
         switch course.skillLevel {
-        case .beginner:     return 1
+        case .beginner: return 1
         case .intermediate: return 2
-        case .advanced:     return 3
+        case .advanced: return 3
         }
     }
 
     private var skillLabel: String {
         switch course.skillLevel {
-        case .beginner: "BEGINNER"
-        case .intermediate: "INTERMEDIATE"
-        case .advanced: "ADVANCED"
+        case .beginner: "BEG"
+        case .intermediate: "INT"
+        case .advanced: "ADV"
         }
     }
 
     private var categoryLabel: String {
         switch course.courseType {
         case .course: "Course"
-        case .masterclass: "Masterclass"
+        case .masterclass: "Master"
         case .event: "Event"
         case .workshop: "Workshop"
         }

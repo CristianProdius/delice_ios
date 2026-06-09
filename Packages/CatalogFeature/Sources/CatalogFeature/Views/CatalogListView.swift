@@ -23,8 +23,8 @@ public struct CatalogListView: View {
 
                     VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
                         if viewModel.isLoading && viewModel.courses.isEmpty {
-                            LazyVStack(spacing: DeliceSpacing.lg) {
-                                ForEach(0..<3, id: \.self) { _ in
+                            LazyVGrid(columns: gridColumns, spacing: DeliceSpacing.md) {
+                                ForEach(0..<6, id: \.self) { _ in
                                     CourseCardSkeleton()
                                 }
                             }
@@ -45,7 +45,7 @@ public struct CatalogListView: View {
                             .frame(maxWidth: .infinity)
                             .padding(.top, DeliceSpacing.xxl)
                         } else {
-                            LazyVStack(spacing: DeliceSpacing.lg) {
+                            LazyVGrid(columns: gridColumns, spacing: DeliceSpacing.md) {
                                 ForEach(viewModel.courses) { course in
                                     Button { onSelect(course) } label: {
                                         CourseCardView(course: course)
@@ -66,5 +66,10 @@ public struct CatalogListView: View {
             .refreshable { await viewModel.loadCourses() }
             .task { if viewModel.courses.isEmpty { await viewModel.loadCourses() } }
         }
+    }
+
+    private var gridColumns: [GridItem] {
+        [GridItem(.flexible(), spacing: DeliceSpacing.md),
+         GridItem(.flexible(), spacing: DeliceSpacing.md)]
     }
 }

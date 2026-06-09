@@ -6,66 +6,41 @@ struct CourseCardSkeleton: View {
     @State private var pulse: Bool = false
 
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
-            // Background placeholder
-            DeliceColors.cardSurface
+        VStack(alignment: .leading, spacing: 0) {
+            DeliceColors.foreground.opacity(0.08)
+                .aspectRatio(1, contentMode: .fill)
                 .frame(maxWidth: .infinity)
-                .frame(height: 340)
 
-            // Top badge placeholders
-            VStack {
-                HStack {
-                    Capsule()
-                        .fill(DeliceColors.foreground.opacity(0.08))
-                        .frame(width: 100, height: 22)
-                    Spacer()
-                    Capsule()
-                        .fill(DeliceColors.foreground.opacity(0.08))
-                        .frame(width: 80, height: 22)
-                }
-                Spacer()
-            }
-            .padding(DeliceSpacing.md)
-
-            // Bottom content placeholders
-            VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
-                Rectangle()
-                    .fill(DeliceColors.foreground.opacity(0.10))
-                    .frame(width: 32, height: 2)
-
+            VStack(alignment: .leading, spacing: 6) {
                 RoundedRectangle(cornerRadius: 4)
                     .fill(DeliceColors.foreground.opacity(0.12))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .frame(height: 22)
-                    .padding(.trailing, 60)
-
+                    .frame(height: 14)
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(DeliceColors.foreground.opacity(0.10))
+                    .frame(height: 14)
+                    .padding(.trailing, 40)
                 RoundedRectangle(cornerRadius: 4)
                     .fill(DeliceColors.foreground.opacity(0.08))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .frame(height: 14)
-                    .padding(.trailing, 100)
-
-                HStack(spacing: DeliceSpacing.md) {
-                    Capsule()
-                        .fill(DeliceColors.foreground.opacity(0.08))
-                        .frame(width: 60, height: 14)
-                    Capsule()
-                        .fill(DeliceColors.foreground.opacity(0.08))
-                        .frame(width: 80, height: 14)
-                    Spacer()
+                    .frame(height: 10)
+                    .padding(.trailing, 80)
+                HStack {
                     Capsule()
                         .fill(DeliceColors.foreground.opacity(0.10))
-                        .frame(width: 60, height: 24)
+                        .frame(width: 50, height: 14)
+                    Spacer()
+                    Capsule()
+                        .fill(DeliceColors.foreground.opacity(0.08))
+                        .frame(width: 30, height: 12)
                 }
                 .padding(.top, 2)
             }
-            .padding(DeliceSpacing.lg)
+            .padding(DeliceSpacing.md)
         }
-        .frame(height: 340)
-        .clipShape(RoundedRectangle(cornerRadius: 24))
+        .background(DeliceColors.cardSurface)
+        .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.xl))
         .overlay(
-            RoundedRectangle(cornerRadius: 24)
-                .strokeBorder(DeliceColors.foreground.opacity(0.08), lineWidth: 1)
+            RoundedRectangle(cornerRadius: DeliceRadius.xl)
+                .strokeBorder(DeliceColors.foreground.opacity(0.06), lineWidth: 1)
         )
         .opacity(pulse ? 0.55 : 1.0)
         .animation(
