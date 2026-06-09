@@ -44,6 +44,9 @@ public struct CourseCardView: View {
                     .font(DeliceTypography.displayBold(size: 14))
                     .foregroundStyle(DeliceColors.foreground)
                     .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                    .truncationMode(.tail)
+                    .minimumScaleFactor(0.7)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .fixedSize(horizontal: false, vertical: true)
 

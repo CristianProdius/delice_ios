@@ -19,7 +19,7 @@ public struct CatalogListView: View {
                     lessonCount: viewModel.totalLessonCount
                 )
 
-                VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
+                Group {
                     if viewModel.isLoading && viewModel.courses.isEmpty {
                         LazyVGrid(columns: gridColumns, spacing: DeliceSpacing.md) {
                             ForEach(0..<6, id: \.self) { _ in
@@ -54,7 +54,8 @@ public struct CatalogListView: View {
                         }
                     }
                 }
-                .padding(DeliceSpacing.lg)
+                .padding(.horizontal, DeliceSpacing.lg)
+                .padding(.vertical, DeliceSpacing.lg)
             }
         }
         .background(DeliceColors.background.ignoresSafeArea())
@@ -66,7 +67,7 @@ public struct CatalogListView: View {
     }
 
     private var gridColumns: [GridItem] {
-        [GridItem(.flexible(), spacing: DeliceSpacing.md),
-         GridItem(.flexible(), spacing: DeliceSpacing.md)]
+        [GridItem(.flexible(minimum: 100), spacing: DeliceSpacing.md),
+         GridItem(.flexible(minimum: 100), spacing: DeliceSpacing.md)]
     }
 }
