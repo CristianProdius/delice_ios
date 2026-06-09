@@ -12,52 +12,55 @@ public struct CatalogListView: View {
     }
 
     public var body: some View {
-        ScrollView {
-            VStack(spacing: 0) {
-                CatalogHero(
-                    courseCount: viewModel.courses.count,
-                    lessonCount: viewModel.courses.reduce(0) { $0 + $1.lessonCount }
-                )
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: 0) {
+                    CatalogHero(
+                        courseCount: viewModel.courses.count,
+                        lessonCount: viewModel.totalLessonCount,
+                        topInset: proxy.safeAreaInsets.top
+                    )
 
-                VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
-                    if viewModel.isLoading && viewModel.courses.isEmpty {
-                        ProgressView()
+                    VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
+                        if viewModel.isLoading && viewModel.courses.isEmpty {
+                            ProgressView()
+                                .frame(maxWidth: .infinity)
+                                .padding(.top, DeliceSpacing.xxl)
+                        } else if let error = viewModel.errorMessage {
+                            VStack(spacing: DeliceSpacing.md) {
+                                Image(systemName: "wifi.exclamationmark")
+                                    .font(.system(size: 32))
+                                    .foregroundStyle(DeliceColors.mutedFG)
+                                Text(error)
+                                    .font(DeliceTypography.body())
+                                    .foregroundStyle(DeliceColors.secondaryFG)
+                                    .multilineTextAlignment(.center)
+                                Button(String(localized: "common.retry", defaultValue: "Retry")) {
+                                    Task { await viewModel.loadCourses() }
+                                }
+                                .buttonStyle(DeliceButtonStyle.secondary)
+                            }
                             .frame(maxWidth: .infinity)
                             .padding(.top, DeliceSpacing.xxl)
-                    } else if let error = viewModel.errorMessage {
-                        VStack(spacing: DeliceSpacing.md) {
-                            Image(systemName: "wifi.exclamationmark")
-                                .font(.system(size: 32))
-                                .foregroundStyle(DeliceColors.mutedFG)
-                            Text(error)
-                                .font(DeliceTypography.body())
-                                .foregroundStyle(DeliceColors.secondaryFG)
-                                .multilineTextAlignment(.center)
-                            Button(String(localized: "common.retry", defaultValue: "Retry")) {
-                                Task { await viewModel.loadCourses() }
-                            }
-                            .buttonStyle(DeliceButtonStyle.secondary)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding(.top, DeliceSpacing.xxl)
-                    } else {
-                        LazyVStack(spacing: DeliceSpacing.lg) {
-                            ForEach(viewModel.courses) { course in
-                                Button { onSelect(course) } label: {
-                                    CourseCardView(course: course)
+                        } else {
+                            LazyVStack(spacing: DeliceSpacing.lg) {
+                                ForEach(viewModel.courses) { course in
+                                    Button { onSelect(course) } label: {
+                                        CourseCardView(course: course)
+                                    }
+                                    .buttonStyle(.plain)
                                 }
-                                .buttonStyle(.plain)
                             }
                         }
                     }
+                    .padding(DeliceSpacing.lg)
                 }
-                .padding(DeliceSpacing.lg)
             }
+            .background(DeliceColors.background.ignoresSafeArea())
+            .ignoresSafeArea(edges: .top)
+            .toolbar(.hidden, for: .navigationBar)
+            .refreshable { await viewModel.loadCourses() }
+            .task { if viewModel.courses.isEmpty { await viewModel.loadCourses() } }
         }
-        .background(DeliceColors.background.ignoresSafeArea())
-        .ignoresSafeArea(edges: .top)
-        .toolbar(.hidden, for: .navigationBar)
-        .refreshable { await viewModel.loadCourses() }
-        .task { if viewModel.courses.isEmpty { await viewModel.loadCourses() } }
     }
 }

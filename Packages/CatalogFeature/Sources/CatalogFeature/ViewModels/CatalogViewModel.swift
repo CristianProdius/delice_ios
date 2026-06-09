@@ -16,6 +16,10 @@ public final class CatalogViewModel {
         self.service = service; self.locale = locale
     }
 
+    public var totalLessonCount: Int {
+        courses.reduce(0) { $0 + $1.lessonCount }
+    }
+
     public func loadCourses() async {
         isLoading = true; errorMessage = nil
         defer { isLoading = false }

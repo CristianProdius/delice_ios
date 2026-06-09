@@ -32,13 +32,13 @@ public struct CourseCardView: View {
             .frame(height: 340)
             .clipped()
 
-            // Dark gradient overlay — bottom-heavy
+            // Dark gradient overlay — bottom-heavy with explicit stops for WCAG AA contrast
             LinearGradient(
-                colors: [
-                    Color.black.opacity(0.85),
-                    Color.black.opacity(0.55),
-                    Color.black.opacity(0.15),
-                    Color.clear
+                stops: [
+                    .init(color: Color.black.opacity(0.95), location: 0.0),
+                    .init(color: Color.black.opacity(0.80), location: 0.35),
+                    .init(color: Color.black.opacity(0.30), location: 0.70),
+                    .init(color: Color.clear,                location: 1.0)
                 ],
                 startPoint: .bottom,
                 endPoint: .top
@@ -49,7 +49,13 @@ public struct CourseCardView: View {
             VStack {
                 HStack(alignment: .top) {
                     HStack(spacing: 6) {
-                        Circle().fill(skillColor).frame(width: 6, height: 6)
+                        HStack(spacing: 2) {
+                            ForEach(0..<3) { i in
+                                Circle()
+                                    .fill(i < skillLevelIndex ? skillColor : skillColor.opacity(0.22))
+                                    .frame(width: 5, height: 5)
+                            }
+                        }
                         Text(skillLabel)
                             .font(DeliceTypography.bodySemibold(size: 10))
                             .foregroundStyle(DeliceColors.brandPrimary)
@@ -68,10 +74,7 @@ public struct CourseCardView: View {
                         .background(
                             Capsule().fill(
                                 LinearGradient(
-                                    colors: [
-                                        Color(red: 0.984, green: 0.749, blue: 0.141),
-                                        Color(red: 0.961, green: 0.620, blue: 0.043)
-                                    ],
+                                    colors: [DeliceColors.amberGradientStart, DeliceColors.amberGradientEnd],
                                     startPoint: .leading, endPoint: .trailing
                                 )
                             )
@@ -103,15 +106,23 @@ public struct CourseCardView: View {
 
                 HStack(spacing: DeliceSpacing.md) {
                     if let duration = course.duration {
-                        Label(duration, systemImage: "clock")
-                            .font(DeliceTypography.body(size: 11))
-                    }
-                    Label("\(course.lessonCount) lessons", systemImage: "play.rectangle")
+                        HStack(spacing: 4) {
+                            Image(systemName: "clock")
+                                .accessibilityHidden(true)
+                            Text(duration)
+                        }
                         .font(DeliceTypography.body(size: 11))
+                    }
+                    HStack(spacing: 4) {
+                        Image(systemName: "play.rectangle")
+                            .accessibilityHidden(true)
+                        Text("^[\(course.lessonCount) lesson](inflect: true)")
+                    }
+                    .font(DeliceTypography.body(size: 11))
 
                     Spacer()
 
-                    Text("€\(Int(course.price))")
+                    Text(course.price.formatted(.currency(code: "EUR").precision(.fractionLength(0...2))))
                         .font(DeliceTypography.bodySemibold(size: 15))
                         .foregroundStyle(DeliceColors.brandPrimary)
                         .padding(.horizontal, 12).padding(.vertical, 5)
@@ -133,9 +144,17 @@ public struct CourseCardView: View {
 
     private var skillColor: Color {
         switch course.skillLevel {
-        case .beginner: return Color(red: 0.13, green: 0.65, blue: 0.34)
-        case .intermediate: return Color(red: 0.95, green: 0.62, blue: 0.07)
-        case .advanced: return Color(red: 0.83, green: 0.18, blue: 0.18)
+        case .beginner:     return DeliceColors.skillLevelBeginner
+        case .intermediate: return DeliceColors.skillLevelIntermediate
+        case .advanced:     return DeliceColors.skillLevelAdvanced
+        }
+    }
+
+    private var skillLevelIndex: Int {
+        switch course.skillLevel {
+        case .beginner:     return 1
+        case .intermediate: return 2
+        case .advanced:     return 3
         }
     }
 

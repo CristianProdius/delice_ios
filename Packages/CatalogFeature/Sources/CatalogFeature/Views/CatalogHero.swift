@@ -4,9 +4,10 @@ import DesignSystem
 struct CatalogHero: View {
     let courseCount: Int
     let lessonCount: Int
+    var topInset: CGFloat = 0
 
     var body: some View {
-        ZStack(alignment: .bottomLeading) {
+        ZStack(alignment: .topLeading) {
             DeliceColors.brandPrimary
 
             // Amber radial glow from upper-right
@@ -59,14 +60,16 @@ struct CatalogHero: View {
                         HStack(spacing: 6) {
                             Image(systemName: "book.fill")
                                 .font(.system(size: 11))
-                            Text("\(courseCount) " + (courseCount == 1 ? "course" : "courses"))
+                                .accessibilityHidden(true)
+                            Text("^[\(courseCount) course](inflect: true)")
                                 .font(DeliceTypography.bodySemibold(size: 12))
                         }
                         Circle().fill(.white.opacity(0.3)).frame(width: 3, height: 3)
                         HStack(spacing: 6) {
                             Image(systemName: "play.rectangle.fill")
                                 .font(.system(size: 11))
-                            Text("\(lessonCount) lessons")
+                                .accessibilityHidden(true)
+                            Text("^[\(lessonCount) lesson](inflect: true)")
                                 .font(DeliceTypography.bodySemibold(size: 12))
                         }
                     }
@@ -76,13 +79,15 @@ struct CatalogHero: View {
                     .background(Capsule().fill(.white.opacity(0.12)))
                     .overlay(Capsule().strokeBorder(.white.opacity(0.2), lineWidth: 1))
                 }
+
+                Spacer(minLength: 0)
             }
             .padding(.horizontal, DeliceSpacing.xl)
             .padding(.bottom, DeliceSpacing.xxl)
-            .padding(.top, DeliceSpacing.xxl + DeliceSpacing.lg)
+            .padding(.top, max(topInset + DeliceSpacing.lg, DeliceSpacing.xxl + DeliceSpacing.lg))
         }
         .frame(maxWidth: .infinity)
-        .frame(height: 320)
+        .frame(height: 320 + topInset)
         .clipped()
     }
 }
