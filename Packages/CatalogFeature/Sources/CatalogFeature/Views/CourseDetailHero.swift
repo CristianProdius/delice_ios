@@ -4,33 +4,39 @@ import Networking
 
 struct CourseDetailHero: View {
     let course: CourseDetail
+    let width: CGFloat?
+
+    init(course: CourseDetail, width: CGFloat? = nil) {
+        self.course = course
+        self.width = width
+    }
 
     var body: some View {
         ZStack(alignment: .bottomLeading) {
-            // Backdrop image
+            // Backdrop image — explicit width pins layout bounds.
             AsyncImage(url: course.imageURL) { phase in
-                switch phase {
-                case .success(let img):
-                    img.resizable().scaledToFill()
-                case .empty, .failure:
-                    LinearGradient(
-                        colors: [DeliceColors.brandPrimary.opacity(0.6), DeliceColors.brandPrimary],
-                        startPoint: .topLeading, endPoint: .bottomTrailing
-                    )
-                    .overlay(
-                        Image(systemName: "leaf.fill")
-                            .font(.system(size: 60))
-                            .foregroundStyle(.white.opacity(0.18))
-                    )
-                @unknown default:
-                    DeliceColors.brandPrimary
+                Group {
+                    switch phase {
+                    case .success(let img):
+                        img.resizable().scaledToFill()
+                    case .empty, .failure:
+                        LinearGradient(
+                            colors: [DeliceColors.brandPrimary.opacity(0.6), DeliceColors.brandPrimary],
+                            startPoint: .topLeading, endPoint: .bottomTrailing
+                        )
+                        .overlay(
+                            Image(systemName: "leaf.fill")
+                                .font(.system(size: 60))
+                                .foregroundStyle(.white.opacity(0.18))
+                        )
+                    @unknown default:
+                        DeliceColors.brandPrimary
+                    }
                 }
             }
-            .frame(height: 360)
-            .frame(maxWidth: .infinity)
+            .frame(width: width, height: 360)
             .clipped()
 
-            // Brown-tinted dark gradient — fades image into brand on the bottom 60%
             LinearGradient(
                 stops: [
                     .init(color: DeliceColors.brandPrimary.opacity(0.95), location: 0.0),
@@ -41,9 +47,8 @@ struct CourseDetailHero: View {
                 startPoint: .bottom,
                 endPoint: .top
             )
-            .frame(height: 360)
+            .frame(width: width, height: 360)
 
-            // Eyebrow + title content
             VStack(alignment: .leading, spacing: DeliceSpacing.md) {
                 HStack(spacing: 8) {
                     Rectangle()
@@ -72,9 +77,9 @@ struct CourseDetailHero: View {
             }
             .padding(.horizontal, DeliceSpacing.xl)
             .padding(.bottom, DeliceSpacing.xl)
+            .frame(width: width, alignment: .leading)
         }
-        .frame(height: 360)
-        .frame(maxWidth: .infinity)
+        .frame(width: width, height: 360)
         .clipped()
         .background(
             DeliceColors.brandPrimary
