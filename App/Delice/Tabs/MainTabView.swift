@@ -4,7 +4,7 @@ import DesignSystem
 struct MainTabView: View {
     @State private var selectedTab: Tab = .learning
 
-    enum Tab: Hashable { case learning, catalog, profile }
+    enum Tab: Hashable { case learning, shop, catalog, profile }
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -12,6 +12,11 @@ struct MainTabView: View {
                 .tabItem { Label(String(localized: "tab.learning", defaultValue: "Learning"),
                                  systemImage: "graduationcap") }
                 .tag(Tab.learning)
+
+            ShopTab()
+                .tabItem { Label(String(localized: "tab.shop", defaultValue: "Shop"),
+                                 systemImage: "bag") }
+                .tag(Tab.shop)
 
             CatalogTab()
                 .tabItem { Label(String(localized: "tab.catalog", defaultValue: "School"),

@@ -1,0 +1,85 @@
+import SwiftUI
+import DesignSystem
+import Networking
+
+public struct ShopListView: View {
+    @Bindable var viewModel: ShopViewModel
+    public var onSelect: (ProductSummary) -> Void
+
+    public init(viewModel: ShopViewModel, onSelect: @escaping (ProductSummary) -> Void) {
+        self.viewModel = viewModel
+        self.onSelect = onSelect
+    }
+
+    public var body: some View {
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: 0) {
+                    ShopHero(productCount: viewModel.products.count,
+                             topInset: proxy.safeAreaInsets.top)
+
+                    VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
+                        if viewModel.isLoading && viewModel.products.isEmpty {
+                            skeletonGrid
+                        } else if let err = viewModel.errorMessage {
+                            errorState(err)
+                        } else {
+                            LazyVGrid(columns: gridColumns, spacing: DeliceSpacing.md) {
+                                ForEach(viewModel.products) { product in
+                                    Button { onSelect(product) } label: {
+                                        ProductCardView(product: product)
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                            }
+                        }
+                    }
+                    .padding(DeliceSpacing.lg)
+                }
+            }
+            .background(DeliceColors.background.ignoresSafeArea())
+            .ignoresSafeArea(edges: .top)
+            #if os(iOS)
+            .toolbar(.hidden, for: .navigationBar)
+            #endif
+            .refreshable { await viewModel.loadProducts() }
+            .task { if viewModel.products.isEmpty { await viewModel.loadProducts() } }
+        }
+    }
+
+    private var gridColumns: [GridItem] {
+        [GridItem(.flexible(), spacing: DeliceSpacing.md),
+         GridItem(.flexible(), spacing: DeliceSpacing.md)]
+    }
+
+    private var skeletonGrid: some View {
+        LazyVGrid(columns: gridColumns, spacing: DeliceSpacing.md) {
+            ForEach(0..<6, id: \.self) { _ in
+                RoundedRectangle(cornerRadius: DeliceRadius.xl)
+                    .fill(DeliceColors.cardSurface)
+                    .aspectRatio(0.78, contentMode: .fit)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private func errorState(_ err: String) -> some View {
+        VStack(spacing: DeliceSpacing.md) {
+            Image(systemName: "wifi.exclamationmark")
+                .font(.system(size: 32))
+                .foregroundStyle(DeliceColors.mutedFG)
+                .accessibilityHidden(true)
+            Text(err)
+                .font(DeliceTypography.body())
+                .foregroundStyle(DeliceColors.secondaryFG)
+                .multilineTextAlignment(.center)
+            Button(String(localized: "common.retry", defaultValue: "Retry")) {
+                Task { await viewModel.loadProducts() }
+            }
+            .buttonStyle(DeliceButtonStyle.secondary)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, DeliceSpacing.xxl)
+    }
+}

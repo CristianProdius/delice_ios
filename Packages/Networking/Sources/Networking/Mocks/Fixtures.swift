@@ -93,4 +93,61 @@ public enum Fixtures {
         EnrolledCourse(enrollmentId: "e2", course: courseSummaries[1], progressPercent: 0,
                        completedLessons: 0, totalLessons: 9, nextLessonId: "l1")
     ]
+
+    public static let productSummaries: [ProductSummary] = [
+        .init(id: "p1", name: "Dark Origin Bar 75% — Madagascar", slug: "dark-madagascar-75",
+              shortDescription: "Single-origin cocoa, slow conched 72 hours.",
+              price: 12, currency: "EUR", category: "bars",
+              featured: true, availability: .inStock,
+              imageURL: URL(string: "https://picsum.photos/seed/p1/600/600"),
+              weightGrams: 70),
+        .init(id: "p2", name: "Milk Hazelnut Praline Bar", slug: "milk-hazelnut-praline",
+              shortDescription: "Piedmont hazelnuts, creamy 38% milk chocolate.",
+              price: 10, currency: "EUR", category: "bars",
+              featured: false, availability: .inStock,
+              imageURL: URL(string: "https://picsum.photos/seed/p2/600/600"),
+              weightGrams: 70),
+        .init(id: "p3", name: "Berries & Dark — Tasting Box", slug: "berries-dark-tasting-box",
+              shortDescription: "Six bonbons paired with freeze-dried Moldovan berries.",
+              price: 28, currency: "EUR", category: "gift_boxes",
+              featured: true, availability: .lowStock,
+              imageURL: URL(string: "https://picsum.photos/seed/p3/600/600"),
+              weightGrams: 180),
+        .init(id: "p4", name: "Hot Chocolate Pearls", slug: "hot-chocolate-pearls",
+              shortDescription: "Drop into warm milk — instant ganache.",
+              price: 16, currency: "EUR", category: "drinking",
+              featured: false, availability: .inStock,
+              imageURL: URL(string: "https://picsum.photos/seed/p4/600/600"),
+              weightGrams: 200),
+        .init(id: "p5", name: "Salted Caramel Bonbons (12pc)", slug: "salted-caramel-bonbons-12",
+              shortDescription: "Hand-piped caramel, fleur de sel finish.",
+              price: 22, currency: "EUR", category: "bonbons",
+              featured: false, availability: .outOfStock,
+              imageURL: URL(string: "https://picsum.photos/seed/p5/600/600"),
+              weightGrams: 120),
+        .init(id: "p6", name: "Vintage Truffle Box", slug: "vintage-truffle-box",
+              shortDescription: "Single-vineyard cocoa, dusted in raw cocoa.",
+              price: 34, currency: "EUR", category: "gift_boxes",
+              featured: true, availability: .preorder,
+              imageURL: URL(string: "https://picsum.photos/seed/p6/600/600"),
+              weightGrams: 200)
+    ]
+
+    public static func productDetail(slug: String) -> ProductDetail {
+        let summary = productSummaries.first(where: { $0.slug == slug }) ?? productSummaries[0]
+        return ProductDetail(
+            id: summary.id, name: summary.name, slug: summary.slug,
+            description: "A long-form description suited to a luxury chocolatier — origin notes, tasting profile, pairing recommendations, and craft story.",
+            shortDescription: summary.shortDescription,
+            price: summary.price, currency: summary.currency,
+            category: summary.category, featured: summary.featured,
+            availability: summary.availability, imageURL: summary.imageURL,
+            galleryImageURLs: [
+                URL(string: "https://picsum.photos/seed/\(summary.slug)-a/800/800"),
+                URL(string: "https://picsum.photos/seed/\(summary.slug)-b/800/800")
+            ].compactMap { $0 },
+            weightGrams: summary.weightGrams,
+            allergens: ["milk", "soy"]
+        )
+    }
 }
