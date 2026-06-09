@@ -15,10 +15,14 @@ public final class AuthViewModel {
 
     private let service: AuthServicing
     private let session: SessionStore
+    private let googleClientID: String?
 
-    public init(service: AuthServicing, session: SessionStore) {
+    public var isGoogleConfigured: Bool { googleClientID != nil }
+
+    public init(service: AuthServicing, session: SessionStore, googleClientID: String? = nil) {
         self.service = service
         self.session = session
+        self.googleClientID = googleClientID
     }
 
     public func submitLogin() async {
@@ -55,6 +59,31 @@ public final class AuthViewModel {
             await session.setSession(s)
         } catch {
             errorMessage = (error as? LocalizedError)?.errorDescription ?? "Apple Sign In failed."
+        }
+    }
+
+    public func submitGoogle() async {
+        guard let clientID = googleClientID else {
+            errorMessage = "Google sign-in isn't configured yet."
+            return
+        }
+        isSubmitting = true; errorMessage = nil
+        defer { isSubmitting = false }
+        do {
+            let client = GoogleOAuthClient(clientID: clientID)
+            let result = try await client.signIn()
+            let s = try await service.googleSignIn(
+                GoogleLoginRequest(
+                    authCode: result.authCode,
+                    codeVerifier: result.codeVerifier,
+                    redirectURI: result.redirectURI
+                )
+            )
+            await session.setSession(s)
+        } catch GoogleAuthError.userCancelled {
+            // user closed sheet — silent
+        } catch {
+            errorMessage = (error as? LocalizedError)?.errorDescription ?? "Google Sign In failed."
         }
     }
 

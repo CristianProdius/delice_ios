@@ -12,7 +12,8 @@ public final class MockAPIClient: APIClientProtocol, @unchecked Sendable {
         switch (endpoint.path, endpoint.method) {
         case ("/api/mobile/auth/login", .post),
              ("/api/mobile/auth/register", .post),
-             ("/api/mobile/auth/apple", .post):
+             ("/api/mobile/auth/apple", .post),
+             ("/api/mobile/auth/google", .post):
             value = Fixtures.session
         case ("/api/mobile/auth/me", _):
             value = Fixtures.user

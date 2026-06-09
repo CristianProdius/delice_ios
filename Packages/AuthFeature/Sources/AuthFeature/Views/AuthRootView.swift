@@ -8,8 +8,12 @@ public struct AuthRootView: View {
 
     enum Mode { case login, register }
 
-    public init(api: APIClientProtocol, session: SessionStore) {
-        _viewModel = State(initialValue: AuthViewModel(service: AuthService(api: api), session: session))
+    public init(api: APIClientProtocol, session: SessionStore, googleClientID: String? = nil) {
+        _viewModel = State(initialValue: AuthViewModel(
+            service: AuthService(api: api),
+            session: session,
+            googleClientID: googleClientID
+        ))
     }
 
     public var body: some View {

@@ -10,7 +10,11 @@ struct AppRoot: View {
             if session.isAuthenticated {
                 MainTabView()
             } else {
-                AuthRootView(api: Container.shared.app.api, session: session)
+                AuthRootView(
+                    api: Container.shared.app.api,
+                    session: session,
+                    googleClientID: Container.shared.app.environment.googleOAuthClientID
+                )
             }
         }
         .animation(.easeOut(duration: 0.25), value: session.isAuthenticated)

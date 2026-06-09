@@ -4,15 +4,21 @@ import Networking
 public struct AppEnvironment: Sendable {
     public let apiBaseURL: URL
     public let useMockAPI: Bool
+    /// Google OAuth 2.0 iOS Client ID, e.g. "1234567890-xyz.apps.googleusercontent.com".
+    /// Get one at https://console.cloud.google.com/apis/credentials (App type: iOS, Bundle ID: com.prodius.delice).
+    /// When nil, the Google sign-in button shows a "Coming soon" alert.
+    public let googleOAuthClientID: String?
 
     public static let local = AppEnvironment(
         apiBaseURL: URL(string: "https://api.delice.academy")!,
-        useMockAPI: true
+        useMockAPI: true,
+        googleOAuthClientID: nil
     )
 
-    public init(apiBaseURL: URL, useMockAPI: Bool) {
+    public init(apiBaseURL: URL, useMockAPI: Bool, googleOAuthClientID: String? = nil) {
         self.apiBaseURL = apiBaseURL
         self.useMockAPI = useMockAPI
+        self.googleOAuthClientID = googleOAuthClientID
     }
 }
 

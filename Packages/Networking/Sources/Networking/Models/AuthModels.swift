@@ -68,6 +68,18 @@ public struct AppleLoginRequest: Codable, Sendable {
     }
 }
 
+public struct GoogleLoginRequest: Codable, Sendable {
+    public let authCode: String
+    public let codeVerifier: String
+    public let redirectURI: String
+
+    public init(authCode: String, codeVerifier: String, redirectURI: String) {
+        self.authCode = authCode
+        self.codeVerifier = codeVerifier
+        self.redirectURI = redirectURI
+    }
+}
+
 public struct RegisterRequest: Codable, Sendable {
     public let email: String
     public let password: String

@@ -23,12 +23,19 @@ public struct LoginView: View {
                     headline
                         .padding(.top, DeliceSpacing.xxl)
 
-                    VStack(spacing: DeliceSpacing.sm) {
-                        GoogleSignInButton { showOAuthPlaceholder = true }
+                    HStack(spacing: 12) {
+                        GoogleSignInButton(variant: .compact) {
+                            if viewModel.isGoogleConfigured {
+                                Task { await viewModel.submitGoogle() }
+                            } else {
+                                showOAuthPlaceholder = true
+                            }
+                        }
 
                         AppleSignInButtonView { payload in
                             await viewModel.submitApple(payload: payload)
                         }
+                        .frame(maxWidth: .infinity)
                     }
                     .padding(.top, DeliceSpacing.lg)
 

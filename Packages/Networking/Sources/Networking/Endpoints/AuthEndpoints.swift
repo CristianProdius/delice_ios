@@ -16,6 +16,11 @@ public enum AuthEndpoints {
                     body: try JSONEncoder().encode(body), requiresAuth: false)
     }
 
+    public static func googleSignIn(_ body: GoogleLoginRequest) throws -> APIEndpoint {
+        APIEndpoint(path: "/api/mobile/auth/google", method: .post,
+                    body: try JSONEncoder().encode(body), requiresAuth: false)
+    }
+
     public static func refresh(refreshToken: String) throws -> APIEndpoint {
         struct R: Encodable { let refreshToken: String }
         return APIEndpoint(path: "/api/mobile/auth/refresh", method: .post,

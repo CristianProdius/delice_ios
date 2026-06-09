@@ -5,6 +5,7 @@ public protocol AuthServicing: Sendable {
     func login(email: String, password: String) async throws -> AuthSession
     func register(email: String, password: String, firstName: String?, lastName: String?) async throws -> AuthSession
     func appleSignIn(_ payload: AppleLoginRequest) async throws -> AuthSession
+    func googleSignIn(_ payload: GoogleLoginRequest) async throws -> AuthSession
     func me() async throws -> User
     func logout() async throws
 }
@@ -26,6 +27,11 @@ public struct AuthService: AuthServicing {
 
     public func appleSignIn(_ payload: AppleLoginRequest) async throws -> AuthSession {
         let endpoint = try AuthEndpoints.appleSignIn(payload)
+        return try await api.send(endpoint)
+    }
+
+    public func googleSignIn(_ payload: GoogleLoginRequest) async throws -> AuthSession {
+        let endpoint = try AuthEndpoints.googleSignIn(payload)
         return try await api.send(endpoint)
     }
 
