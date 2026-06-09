@@ -3,12 +3,18 @@ import PackageDescription
 
 let package = Package(
     name: "CatalogFeature",
-    platforms: [.iOS(.v17), .macOS(.v13)],
+    defaultLocalization: "en",
+    platforms: [.iOS(.v17), .macOS(.v14)],
     products: [
         .library(name: "CatalogFeature", targets: ["CatalogFeature"]),
     ],
+    dependencies: [
+        .package(path: "../DesignSystem"),
+        .package(path: "../Networking"),
+        .package(path: "../AppCore"),
+    ],
     targets: [
-        .target(name: "CatalogFeature"),
-        .testTarget(name: "CatalogFeatureTests", dependencies: ["CatalogFeature"], path: "Tests/CatalogFeatureTests"),
+        .target(name: "CatalogFeature", dependencies: ["DesignSystem", "Networking", "AppCore"]),
+        .testTarget(name: "CatalogFeatureTests", dependencies: ["CatalogFeature"]),
     ]
 )
