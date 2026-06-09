@@ -4,31 +4,36 @@ import Networking
 
 public struct CourseCardView: View {
     let course: CourseSummary
+    let width: CGFloat?
 
-    public init(course: CourseSummary) { self.course = course }
+    public init(course: CourseSummary, width: CGFloat? = nil) {
+        self.course = course
+        self.width = width
+    }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             ZStack(alignment: .topLeading) {
                 AsyncImage(url: course.imageURL) { phase in
-                    switch phase {
-                    case .success(let img):
-                        img.resizable().scaledToFill()
-                    case .empty, .failure:
-                        LinearGradient(
-                            colors: [DeliceColors.brandPrimary.opacity(0.6), DeliceColors.brandPrimary],
-                            startPoint: .topLeading, endPoint: .bottomTrailing
-                        )
-                        .overlay(
-                            Image(systemName: "leaf.fill")
-                                .font(.system(size: 32))
-                                .foregroundStyle(.white.opacity(0.22))
-                        )
-                    @unknown default: DeliceColors.cardSurface
+                    Group {
+                        switch phase {
+                        case .success(let img):
+                            img.resizable().scaledToFill()
+                        case .empty, .failure:
+                            LinearGradient(
+                                colors: [DeliceColors.brandPrimary.opacity(0.6), DeliceColors.brandPrimary],
+                                startPoint: .topLeading, endPoint: .bottomTrailing
+                            )
+                            .overlay(
+                                Image(systemName: "leaf.fill")
+                                    .font(.system(size: 32))
+                                    .foregroundStyle(.white.opacity(0.22))
+                            )
+                        @unknown default: DeliceColors.cardSurface
+                        }
                     }
                 }
-                .aspectRatio(1, contentMode: .fill)
-                .frame(maxWidth: .infinity)
+                .frame(width: imageDimension, height: imageDimension)
                 .clipped()
 
                 HStack(alignment: .top) {
@@ -85,6 +90,13 @@ public struct CourseCardView: View {
                 .strokeBorder(DeliceColors.foreground.opacity(0.06), lineWidth: 1)
         )
         .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 4)
+        .frame(width: width)
+    }
+
+    private var imageDimension: CGFloat? {
+        // When an explicit width is supplied (from the grid), use it as the square image side.
+        // When unset (preview / standalone), fall back to nil so the image sizes to its parent.
+        width
     }
 
     private var skillPill: some View {

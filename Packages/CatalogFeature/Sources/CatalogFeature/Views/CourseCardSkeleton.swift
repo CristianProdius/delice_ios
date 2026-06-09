@@ -2,14 +2,18 @@ import SwiftUI
 import DesignSystem
 
 struct CourseCardSkeleton: View {
+    let width: CGFloat?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var pulse: Bool = false
+
+    init(width: CGFloat? = nil) {
+        self.width = width
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             DeliceColors.foreground.opacity(0.08)
-                .aspectRatio(1, contentMode: .fill)
-                .frame(maxWidth: .infinity)
+                .frame(width: width, height: width)
 
             VStack(alignment: .leading, spacing: 6) {
                 RoundedRectangle(cornerRadius: 4)
@@ -49,6 +53,7 @@ struct CourseCardSkeleton: View {
         )
         .onAppear { pulse = true }
         .accessibilityHidden(true)
+        .frame(width: width)
     }
 }
 

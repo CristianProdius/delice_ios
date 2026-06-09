@@ -27,8 +27,7 @@ public struct CatalogListView: View {
                         if viewModel.isLoading && viewModel.courses.isEmpty {
                             gridContent {
                                 ForEach(0..<6, id: \.self) { _ in
-                                    CourseCardSkeleton()
-                                        .frame(width: cardWidth)
+                                    CourseCardSkeleton(width: cardWidth)
                                 }
                             }
                         } else if let error = viewModel.errorMessage {
@@ -52,8 +51,7 @@ public struct CatalogListView: View {
                             gridContent {
                                 ForEach(viewModel.courses) { course in
                                     Button { onSelect(course) } label: {
-                                        CourseCardView(course: course)
-                                            .frame(width: cardWidth)
+                                        CourseCardView(course: course, width: cardWidth)
                                     }
                                     .buttonStyle(.pressableCard)
                                 }

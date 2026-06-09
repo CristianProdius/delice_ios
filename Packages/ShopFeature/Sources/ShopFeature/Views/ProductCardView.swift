@@ -4,31 +4,36 @@ import Networking
 
 public struct ProductCardView: View {
     let product: ProductSummary
+    let width: CGFloat?
 
-    public init(product: ProductSummary) { self.product = product }
+    public init(product: ProductSummary, width: CGFloat? = nil) {
+        self.product = product
+        self.width = width
+    }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             ZStack(alignment: .topLeading) {
                 AsyncImage(url: product.imageURL) { phase in
-                    switch phase {
-                    case .success(let img):
-                        img.resizable().scaledToFill()
-                    case .empty, .failure:
-                        LinearGradient(
-                            colors: [DeliceColors.brandPrimary.opacity(0.6), DeliceColors.brandPrimary],
-                            startPoint: .topLeading, endPoint: .bottomTrailing
-                        )
-                        .overlay(
-                            Image(systemName: "bag.fill")
-                                .font(.system(size: 32))
-                                .foregroundStyle(.white.opacity(0.22))
-                        )
-                    @unknown default: DeliceColors.cardSurface
+                    Group {
+                        switch phase {
+                        case .success(let img):
+                            img.resizable().scaledToFill()
+                        case .empty, .failure:
+                            LinearGradient(
+                                colors: [DeliceColors.brandPrimary.opacity(0.6), DeliceColors.brandPrimary],
+                                startPoint: .topLeading, endPoint: .bottomTrailing
+                            )
+                            .overlay(
+                                Image(systemName: "bag.fill")
+                                    .font(.system(size: 32))
+                                    .foregroundStyle(.white.opacity(0.22))
+                            )
+                        @unknown default: DeliceColors.cardSurface
+                        }
                     }
                 }
-                .aspectRatio(1, contentMode: .fill)
-                .frame(maxWidth: .infinity)
+                .frame(width: imageDimension, height: imageDimension)
                 .clipped()
 
                 HStack {
@@ -90,6 +95,13 @@ public struct ProductCardView: View {
                 .strokeBorder(DeliceColors.foreground.opacity(0.06), lineWidth: 1)
         )
         .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 4)
+        .frame(width: width)
+    }
+
+    private var imageDimension: CGFloat? {
+        // When an explicit width is supplied (from the grid), use it as the square image side.
+        // When unset (preview / standalone), fall back to nil so the image sizes to its parent.
+        width
     }
 
     private var formattedPrice: String {

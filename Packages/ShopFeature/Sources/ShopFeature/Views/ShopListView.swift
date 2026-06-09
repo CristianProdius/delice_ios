@@ -29,8 +29,7 @@ public struct ShopListView: View {
                             gridContent {
                                 ForEach(viewModel.products) { product in
                                     Button { onSelect(product) } label: {
-                                        ProductCardView(product: product)
-                                            .frame(width: cardWidth)
+                                        ProductCardView(product: product, width: cardWidth)
                                     }
                                     .buttonStyle(.plain)
                                 }
