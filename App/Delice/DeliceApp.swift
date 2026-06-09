@@ -8,10 +8,26 @@ struct DeliceApp: App {
 
     var body: some Scene {
         WindowGroup {
-            AppRoot()
-                .environment(container.app.session)
-                .environment(container.app.locale)
-                .modelContainer(container.modelContainer)
+            RootView(container: container)
         }
+    }
+}
+
+private struct RootView: View {
+    let container: Container
+    @State private var appearance: AppearanceStore
+
+    init(container: Container) {
+        self.container = container
+        _appearance = State(initialValue: container.app.appearance)
+    }
+
+    var body: some View {
+        AppRoot()
+            .environment(container.app.session)
+            .environment(container.app.locale)
+            .environment(appearance)
+            .modelContainer(container.modelContainer)
+            .preferredColorScheme(appearance.current.colorScheme)
     }
 }

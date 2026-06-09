@@ -52,6 +52,34 @@ public struct ProfileView: View {
                             }
                             .pickerStyle(.segmented)
                             .padding(.horizontal, DeliceSpacing.md)
+
+                            Divider().padding(.leading, DeliceSpacing.xxl + DeliceSpacing.xs)
+
+                            HStack(spacing: DeliceSpacing.md) {
+                                ZStack {
+                                    RoundedRectangle(cornerRadius: 8)
+                                        .fill(DeliceColors.brandAccent.opacity(0.18))
+                                        .frame(width: 32, height: 32)
+                                    Image(systemName: appearanceIcon)
+                                        .font(.system(size: 14))
+                                        .foregroundStyle(DeliceColors.brandPrimaryText)
+                                        .accessibilityHidden(true)
+                                }
+                                Text(String(localized: "profile.theme",
+                                            defaultValue: "Theme"))
+                                    .font(DeliceTypography.bodyMedium(size: 15))
+                                    .foregroundStyle(DeliceColors.foreground)
+                                Spacer()
+                            }
+                            .padding(.top, 6).padding(.horizontal, DeliceSpacing.md)
+
+                            Picker("", selection: $viewModel.selectedAppearance) {
+                                ForEach(AppAppearance.allCases) { a in
+                                    Text(a.displayName).tag(a)
+                                }
+                            }
+                            .pickerStyle(.segmented)
+                            .padding(.horizontal, DeliceSpacing.md)
                             .padding(.bottom, DeliceSpacing.md)
                         }
                     }
@@ -164,6 +192,14 @@ public struct ProfileView: View {
                 .foregroundStyle(DeliceColors.mutedFG)
         }
         .frame(maxWidth: .infinity)
+    }
+
+    private var appearanceIcon: String {
+        switch viewModel.selectedAppearance {
+        case .light:  "sun.max.fill"
+        case .dark:   "moon.fill"
+        case .system: "circle.lefthalf.filled"
+        }
     }
 
     private var appVersion: String {
