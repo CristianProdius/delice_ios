@@ -3,12 +3,18 @@ import PackageDescription
 
 let package = Package(
     name: "AuthFeature",
-    platforms: [.iOS(.v17), .macOS(.v13)],
+    defaultLocalization: "en",
+    platforms: [.iOS(.v17), .macOS(.v14)],
     products: [
         .library(name: "AuthFeature", targets: ["AuthFeature"]),
     ],
+    dependencies: [
+        .package(path: "../DesignSystem"),
+        .package(path: "../Networking"),
+        .package(path: "../AppCore"),
+    ],
     targets: [
-        .target(name: "AuthFeature"),
-        .testTarget(name: "AuthFeatureTests", dependencies: ["AuthFeature"], path: "Tests/AuthFeatureTests"),
+        .target(name: "AuthFeature", dependencies: ["DesignSystem", "Networking", "AppCore"]),
+        .testTarget(name: "AuthFeatureTests", dependencies: ["AuthFeature"]),
     ]
 )
