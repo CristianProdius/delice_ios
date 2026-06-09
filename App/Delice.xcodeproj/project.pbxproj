@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		9B9980B257194B7FAA88D446 /* DeliceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1321B83015AC447580479238 /* DeliceApp.swift */; };
 		D7790944CBA04709A06BFA3A /* AppRoot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44C8FB08FDC04BE7B186FF9E /* AppRoot.swift */; };
+		A6C34DAB74D14A649740A4E2 /* Container.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7524BA9C6B7443DE92099A41 /* Container.swift */; };
 		135BD9FB749F431CA8B7168F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 380C19D77AE740B590B37F88 /* Assets.xcassets */; };
 		D94C0C591AA14F68835F2ED6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 962799530E0949D1999E6F07 /* Localizable.xcstrings */; };
 		290368B938C34B1BB96D4A4E /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = DC5B0271B7444F3285BF5628 /* DesignSystem */; };
@@ -24,6 +25,7 @@
 		3E5BE81E9A3540F19C8A2E09 /* Delice.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Delice.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		1321B83015AC447580479238 /* DeliceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeliceApp.swift; sourceTree = "<group>"; };
 		44C8FB08FDC04BE7B186FF9E /* AppRoot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRoot.swift; sourceTree = "<group>"; };
+		7524BA9C6B7443DE92099A41 /* Container.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Container.swift; sourceTree = "<group>"; };
 		380C19D77AE740B590B37F88 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		962799530E0949D1999E6F07 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		7F1711127739400986D50939 /* Delice.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Delice.entitlements; sourceTree = "<group>"; };
@@ -68,6 +70,7 @@
 			children = (
 				1321B83015AC447580479238 /* DeliceApp.swift */,
 				44C8FB08FDC04BE7B186FF9E /* AppRoot.swift */,
+				7524BA9C6B7443DE92099A41 /* Container.swift */,
 				380C19D77AE740B590B37F88 /* Assets.xcassets */,
 				962799530E0949D1999E6F07 /* Localizable.xcstrings */,
 				7F1711127739400986D50939 /* Delice.entitlements */,
@@ -167,6 +170,7 @@
 			files = (
 				9B9980B257194B7FAA88D446 /* DeliceApp.swift in Sources */,
 				D7790944CBA04709A06BFA3A /* AppRoot.swift in Sources */,
+				A6C34DAB74D14A649740A4E2 /* Container.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
