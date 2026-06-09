@@ -12,68 +12,106 @@ public struct LoginView: View {
 
     public var body: some View {
         ScrollView {
-            VStack(spacing: DeliceSpacing.xl) {
-                AuthBrandHeader(subtitle: String(localized: "auth.welcomeBack", defaultValue: "Welcome back to your chocolate journey."))
-                    .padding(.top, DeliceSpacing.xxl)
+            VStack(spacing: 0) {
+                AuthBrandHero(
+                    tagline: String(localized: "auth.tagline",
+                                    defaultValue: "Chocolate & Berries")
+                )
 
-                VStack(spacing: DeliceSpacing.md) {
-                    TextField("Email", text: $viewModel.email)
-                        #if os(iOS)
-                        .textInputAutocapitalization(.never)
-                        .keyboardType(.emailAddress)
-                        .textContentType(.emailAddress)
-                        #endif
-                        .font(DeliceTypography.body())
-                        .padding(DeliceSpacing.md)
-                        .background(DeliceColors.cardSurface)
-                        .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.md))
+                VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
+                    VStack(alignment: .leading, spacing: DeliceSpacing.xs) {
+                        Text(String(localized: "auth.welcomeBackHeading",
+                                    defaultValue: "Welcome back"))
+                            .font(DeliceTypography.displayBold(size: 28))
+                            .foregroundStyle(DeliceColors.brandPrimary)
 
-                    SecureField("Password", text: $viewModel.password)
-                        #if os(iOS)
-                        .textContentType(.password)
-                        #endif
-                        .font(DeliceTypography.body())
-                        .padding(DeliceSpacing.md)
-                        .background(DeliceColors.cardSurface)
-                        .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.md))
+                        Text(String(localized: "auth.welcomeBackSub",
+                                    defaultValue: "Sign in to continue your chocolate journey."))
+                            .font(DeliceTypography.body(size: 14))
+                            .foregroundStyle(DeliceColors.secondaryFG)
+                    }
 
-                    if let error = viewModel.errorMessage {
-                        Text(error)
-                            .font(DeliceTypography.body(size: 13))
-                            .foregroundStyle(DeliceColors.destructive)
+                    VStack(spacing: DeliceSpacing.md) {
+                        AuthFormField(
+                            String(localized: "auth.email", defaultValue: "Email"),
+                            placeholder: "you@example.com",
+                            text: $viewModel.email,
+                            kind: .email
+                        )
+
+                        AuthFormField(
+                            String(localized: "auth.password", defaultValue: "Password"),
+                            placeholder: "••••••••",
+                            text: $viewModel.password,
+                            kind: .password
+                        )
+
+                        if let error = viewModel.errorMessage {
+                            HStack(alignment: .top, spacing: 6) {
+                                Image(systemName: "exclamationmark.circle.fill")
+                                    .foregroundStyle(DeliceColors.destructive)
+                                    .font(.system(size: 13))
+                                Text(error)
+                                    .font(DeliceTypography.body(size: 13))
+                                    .foregroundStyle(DeliceColors.destructive)
+                            }
                             .frame(maxWidth: .infinity, alignment: .leading)
+                            .transition(.opacity)
+                        }
+
+                        Button {
+                            Task { await viewModel.submitLogin() }
+                        } label: {
+                            if viewModel.isSubmitting {
+                                ProgressView().tint(.white)
+                            } else {
+                                Text(String(localized: "auth.signIn", defaultValue: "Sign in"))
+                            }
+                        }
+                        .buttonStyle(DeliceButtonStyle.primary)
+                        .disabled(viewModel.isSubmitting)
+                        .padding(.top, DeliceSpacing.xs)
                     }
 
-                    Button {
-                        Task { await viewModel.submitLogin() }
-                    } label: {
-                        if viewModel.isSubmitting { ProgressView().tint(.white) }
-                        else { Text(String(localized: "auth.signIn", defaultValue: "Sign in")) }
+                    HStack(spacing: DeliceSpacing.sm) {
+                        Rectangle().fill(DeliceColors.foreground.opacity(0.08)).frame(height: 1)
+                        Text(String(localized: "auth.or", defaultValue: "or continue with"))
+                            .font(DeliceTypography.body(size: 12))
+                            .foregroundStyle(DeliceColors.mutedFG)
+                            .fixedSize()
+                        Rectangle().fill(DeliceColors.foreground.opacity(0.08)).frame(height: 1)
                     }
-                    .buttonStyle(DeliceButtonStyle.primary)
-                    .disabled(viewModel.isSubmitting)
-                }
 
-                HStack {
-                    Rectangle().fill(DeliceColors.separator).frame(height: 1)
-                    Text(String(localized: "auth.or", defaultValue: "or"))
-                        .font(DeliceTypography.body(size: 13))
-                        .foregroundStyle(DeliceColors.mutedFG)
-                    Rectangle().fill(DeliceColors.separator).frame(height: 1)
-                }
+                    AppleSignInButtonView { payload in
+                        await viewModel.submitApple(payload: payload)
+                    }
 
-                AppleSignInButtonView { payload in
-                    await viewModel.submitApple(payload: payload)
-                }
+                    AuthPillars()
+                        .padding(.top, DeliceSpacing.sm)
 
-                Button(action: onSignUpTap) {
-                    Text(String(localized: "auth.noAccountCTA", defaultValue: "Don't have an account? Sign up"))
-                        .font(DeliceTypography.bodyMedium(size: 14))
-                        .foregroundStyle(DeliceColors.brandPrimary)
+                    HStack(spacing: 4) {
+                        Spacer()
+                        Text(String(localized: "auth.noAccountQ",
+                                    defaultValue: "New to Délice?"))
+                            .font(DeliceTypography.body(size: 14))
+                            .foregroundStyle(DeliceColors.secondaryFG)
+                        Button(action: onSignUpTap) {
+                            Text(String(localized: "auth.signUp",
+                                        defaultValue: "Create account"))
+                                .font(DeliceTypography.bodySemibold(size: 14))
+                                .foregroundStyle(DeliceColors.brandPrimary)
+                        }
+                        Spacer()
+                    }
+                    .padding(.top, DeliceSpacing.xs)
                 }
+                .padding(.horizontal, DeliceSpacing.lg)
+                .padding(.top, DeliceSpacing.xl)
+                .padding(.bottom, DeliceSpacing.xxl)
             }
-            .padding(DeliceSpacing.lg)
         }
-        .background(DeliceColors.background)
+        .background(DeliceColors.background.ignoresSafeArea())
+        .ignoresSafeArea(edges: .top)
+        .animation(.easeOut(duration: 0.2), value: viewModel.errorMessage)
     }
 }
