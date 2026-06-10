@@ -31,6 +31,8 @@ public final class MockAPIClient: APIClientProtocol, @unchecked Sendable {
             value = Fixtures.user
         case ("/api/mobile/dashboard/courses", _):
             value = Fixtures.enrolledCourses
+        case ("/api/mobile/blog/latest", _):
+            value = Fixtures.blogPosts
         case let (path, _) where path == "/api/mobile/courses":
             value = Fixtures.courseSummaries
         case let (path, _) where path.hasPrefix("/api/mobile/courses/") && path.split(separator: "/").count == 4:

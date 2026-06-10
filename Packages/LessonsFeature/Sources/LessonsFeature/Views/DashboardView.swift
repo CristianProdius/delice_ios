@@ -7,27 +7,47 @@ public struct DashboardView: View {
     var userFirstName: String?
     public var onSelect: (EnrolledCourse) -> Void
     public var onBrowseCatalog: () -> Void
+    public var onBlogTap: (BlogPostSummary) -> Void
+    public var onNotificationTap: () -> Void
     /// Optional slot for a feature card injected from the app target (e.g. AI assistant).
     /// Kept as `AnyView?` to avoid coupling LessonsFeature to higher-level feature modules.
     public var aiCard: AnyView?
 
-    public init(viewModel: DashboardViewModel, userFirstName: String?,
+    public init(viewModel: DashboardViewModel,
+                userFirstName: String?,
                 onSelect: @escaping (EnrolledCourse) -> Void,
                 onBrowseCatalog: @escaping () -> Void,
+                onBlogTap: @escaping (BlogPostSummary) -> Void = { _ in },
+                onNotificationTap: @escaping () -> Void = {},
                 aiCard: AnyView? = nil) {
         self.viewModel = viewModel
         self.userFirstName = userFirstName
         self.onSelect = onSelect
         self.onBrowseCatalog = onBrowseCatalog
+        self.onBlogTap = onBlogTap
+        self.onNotificationTap = onNotificationTap
         self.aiCard = aiCard
     }
 
     public var body: some View {
-        ScrollView {
-            VStack(spacing: 0) {
-                DashboardHero(firstName: userFirstName)
+        GeometryReader { proxy in
+            let width = proxy.size.width
+            let cardWidth = max(width - DeliceSpacing.lg * 2, 0)
 
-                VStack(spacing: DeliceSpacing.lg) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
+                    DashboardHeader(
+                        firstName: userFirstName,
+                        onNotificationTap: onNotificationTap
+                    )
+                    .padding(.top, DeliceSpacing.md)
+
+                    if let blog = viewModel.featuredBlog {
+                        FeaturedBlogCard(post: blog, width: cardWidth) {
+                            onBlogTap(blog)
+                        }
+                    }
+
                     if viewModel.isLoading && viewModel.enrollments.isEmpty {
                         loadingPlaceholders
                     } else if let err = viewModel.errorMessage {
@@ -38,9 +58,11 @@ public struct DashboardView: View {
                         if let cont = viewModel.continueCourse {
                             ContinueLearningCard(item: cont) { onSelect(cont) }
                         }
+
                         if let aiCard {
                             aiCard
                         }
+
                         DashboardStatsRow(
                             enrolledCount: viewModel.enrolledCount,
                             completedLessons: viewModel.completedLessons,
@@ -61,15 +83,16 @@ public struct DashboardView: View {
                     }
                 }
                 .padding(.horizontal, DeliceSpacing.lg)
-                .padding(.vertical, DeliceSpacing.lg)
+                .padding(.bottom, DeliceSpacing.lg)
+                .frame(width: width, alignment: .leading)
             }
+            .background(DeliceColors.background.ignoresSafeArea())
+            #if os(iOS)
+            .toolbar(.hidden, for: .navigationBar)
+            #endif
+            .refreshable { await viewModel.load() }
+            .task { if viewModel.enrollments.isEmpty { await viewModel.load() } }
         }
-        .background(DeliceColors.background.ignoresSafeArea())
-        #if os(iOS)
-        .toolbar(.hidden, for: .navigationBar)
-        #endif
-        .refreshable { await viewModel.load() }
-        .task { if viewModel.enrollments.isEmpty { await viewModel.load() } }
     }
 
     private var loadingPlaceholders: some View {

@@ -8,6 +8,7 @@ struct LearningTab: View {
     @Environment(SessionStore.self) private var session
     @Environment(LocaleStore.self) private var locale
     @State private var path = NavigationPath()
+    @State private var blogToShow: BlogPostSummary?
     var switchToCatalog: () -> Void
     var switchToChat: () -> Void
 
@@ -20,6 +21,7 @@ struct LearningTab: View {
             DashboardView(
                 viewModel: DashboardViewModel(
                     service: DashboardService(api: Container.shared.app.api),
+                    api: Container.shared.app.api,
                     locale: locale.current.rawValue
                 ),
                 userFirstName: session.user?.firstName,
@@ -28,6 +30,10 @@ struct LearningTab: View {
                     path.append(Destination.lesson(courseId: enrollment.course.id, lessonId: next))
                 },
                 onBrowseCatalog: { switchToCatalog() },
+                onBlogTap: { blog in
+                    blogToShow = blog
+                },
+                onNotificationTap: { /* notifications surface coming soon */ },
                 aiCard: AnyView(
                     AIAssistantCard {
                         switchToChat()
@@ -48,6 +54,11 @@ struct LearningTab: View {
                             path.append(Destination.lesson(courseId: cId, lessonId: nextId))
                         }
                     )
+                }
+            }
+            .sheet(item: $blogToShow) { blog in
+                if let url = URL(string: "https://delice.academy/blog/\(blog.slug)") {
+                    BlogSafariView(url: url)
                 }
             }
             .task { await Container.shared.progressOutbox.drain() }

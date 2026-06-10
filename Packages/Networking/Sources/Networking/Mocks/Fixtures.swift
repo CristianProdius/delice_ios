@@ -133,6 +133,27 @@ public enum Fixtures {
               weightGrams: 200)
     ]
 
+    public static let blogPosts: [BlogPostSummary] = [
+        BlogPostSummary(
+            id: "blog-1",
+            title: "Single-origin Madagascar — what makes it taste like sunshine",
+            excerpt: "From volcanic soil to citrus-bright fermentation: the Sambirano valley produces some of the brightest cocoa on the planet.",
+            slug: "single-origin-madagascar",
+            imageURL: URL(string: "https://picsum.photos/seed/blog1/1200/675"),
+            publishedAt: Date().addingTimeInterval(-86400 * 5),
+            readingMinutes: 6
+        ),
+        BlogPostSummary(
+            id: "blog-2",
+            title: "Tempering by hand: a quick guide for home chocolatiers",
+            excerpt: "You don't need a tempering machine. Two bowls, a marble slab, and a thermometer will get you to that glossy snap.",
+            slug: "tempering-by-hand",
+            imageURL: URL(string: "https://picsum.photos/seed/blog2/1200/675"),
+            publishedAt: Date().addingTimeInterval(-86400 * 12),
+            readingMinutes: 4
+        )
+    ]
+
     public static func productDetail(slug: String) -> ProductDetail {
         let summary = productSummaries.first(where: { $0.slug == slug }) ?? productSummaries[0]
         return ProductDetail(
