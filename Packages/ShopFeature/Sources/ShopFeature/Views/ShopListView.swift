@@ -1,14 +1,21 @@
 import SwiftUI
 import DesignSystem
 import Networking
+import AppCore
 
 public struct ShopListView: View {
     @Bindable var viewModel: ShopViewModel
     public var onSelect: (ProductSummary) -> Void
+    public var onCartTap: () -> Void
 
-    public init(viewModel: ShopViewModel, onSelect: @escaping (ProductSummary) -> Void) {
+    @Environment(CartStore.self) private var cart
+
+    public init(viewModel: ShopViewModel,
+                onSelect: @escaping (ProductSummary) -> Void,
+                onCartTap: @escaping () -> Void = {}) {
         self.viewModel = viewModel
         self.onSelect = onSelect
+        self.onCartTap = onCartTap
     }
 
     public var body: some View {
@@ -24,9 +31,11 @@ public struct ShopListView: View {
                                           defaultValue: "Crafted in small batches")
                     ) {
                         HeaderIconButton(
-                            systemName: "magnifyingglass",
-                            accessibilityLabel: String(localized: "common.search", defaultValue: "Search"),
-                            action: { /* TODO Batch 2 */ }
+                            systemName: "bag.fill",
+                            badgeCount: cart.totalQuantity,
+                            accessibilityLabel: String(localized: "shop.cart",
+                                                       defaultValue: "Cart"),
+                            action: onCartTap
                         )
                     }
                     .padding(.top, DeliceSpacing.md)

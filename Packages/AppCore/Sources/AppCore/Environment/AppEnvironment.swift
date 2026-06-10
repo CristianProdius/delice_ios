@@ -29,6 +29,7 @@ public final class AppContainer: @unchecked Sendable {
     public let session: SessionStore
     public let locale: LocaleStore
     public let appearance: AppearanceStore
+    public let cart: CartStore
 
     public init(environment: AppEnvironment = .local) {
         self.environment = environment
@@ -42,5 +43,6 @@ public final class AppContainer: @unchecked Sendable {
         self.session = SessionStore(tokenStore: keychain)
         self.locale = LocaleStore()
         self.appearance = AppearanceStore()
+        self.cart = CartStore()
     }
 }

@@ -1,10 +1,12 @@
 import SwiftUI
 import DesignSystem
 import Networking
+import AppCore
 
 public struct ProductDetailView: View {
     @Bindable var viewModel: ProductDetailViewModel
-    @State private var showSafari: Bool = false
+    @Environment(CartStore.self) private var cart
+    @State private var showAdded: Bool = false
 
     public init(viewModel: ProductDetailViewModel) {
         self.viewModel = viewModel
@@ -82,29 +84,28 @@ public struct ProductDetailView: View {
                     }
 
                     Button {
-                        showSafari = true
+                        addCurrentToCart(product)
                     } label: {
                         HStack(spacing: 6) {
-                            Image(systemName: "safari")
+                            Image(systemName: "bag.badge.plus")
                                 .accessibilityHidden(true)
-                            Text(String(localized: "shop.orderCTA",
-                                        defaultValue: "Order on delice.academy"))
+                            Text(String(localized: "shop.addToCart",
+                                        defaultValue: "Add to cart"))
                         }
                     }
                     .buttonStyle(DeliceButtonStyle.primary)
                     .disabled(product.availability == .outOfStock)
-                    .sheet(isPresented: $showSafari) {
-                        if let url = productPageURL {
-                            SafariView(url: url)
-                        }
-                    }
 
-                    Text(String(localized: "shop.orderCTAHint",
-                                defaultValue: "Opens delice.academy in an in-app browser."))
-                        .font(DeliceTypography.body(size: 11))
-                        .foregroundStyle(DeliceColors.mutedFG)
-                        .frame(maxWidth: .infinity, alignment: .center)
-                        .padding(.top, 4)
+                    if showAdded {
+                        Text(String(localized: "shop.addedToast",
+                                    defaultValue: "Added to cart"))
+                            .font(DeliceTypography.bodySemibold(size: 12))
+                            .foregroundStyle(DeliceColors.brandPrimaryText)
+                            .padding(.horizontal, 12).padding(.vertical, 6)
+                            .background(Capsule().fill(DeliceColors.brandAccent.opacity(0.25)))
+                            .transition(.opacity)
+                            .frame(maxWidth: .infinity, alignment: .center)
+                    }
                 }
                 .padding(DeliceSpacing.lg)
             } else if viewModel.isLoading {
@@ -117,8 +118,27 @@ public struct ProductDetailView: View {
         .task { await viewModel.load() }
     }
 
-    private var productPageURL: URL? {
-        guard let product = viewModel.product else { return nil }
-        return URL(string: "https://delice.academy/shop/\(product.slug)")
+    /// Adapts the full `ProductDetail` into a `ProductSummary` so the same
+    /// add-to-cart API used by ProductCardView calls (when wired) works here.
+    private func addCurrentToCart(_ product: ProductDetail) {
+        let summary = ProductSummary(
+            id: product.id,
+            name: product.name,
+            slug: product.slug,
+            shortDescription: product.shortDescription,
+            price: product.price,
+            currency: product.currency,
+            category: product.category,
+            featured: product.featured,
+            availability: product.availability,
+            imageURL: product.imageURL,
+            weightGrams: product.weightGrams
+        )
+        cart.add(summary)
+        withAnimation { showAdded = true }
+        Task {
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            withAnimation { showAdded = false }
+        }
     }
 }

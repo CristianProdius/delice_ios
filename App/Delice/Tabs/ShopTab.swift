@@ -5,6 +5,7 @@ import ShopFeature
 struct ShopTab: View {
     @Environment(LocaleStore.self) private var locale
     @State private var path = NavigationPath()
+    @State private var showCart = false
 
     enum Destination: Hashable {
         case productDetail(slug: String)
@@ -16,10 +17,12 @@ struct ShopTab: View {
                 viewModel: ShopViewModel(
                     service: ShopService(api: Container.shared.app.api),
                     locale: locale.current.rawValue
-                )
-            ) { product in
-                path.append(Destination.productDetail(slug: product.slug))
-            }
+                ),
+                onSelect: { product in
+                    path.append(Destination.productDetail(slug: product.slug))
+                },
+                onCartTap: { showCart = true }
+            )
             .navigationDestination(for: Destination.self) { dest in
                 switch dest {
                 case .productDetail(let slug):
@@ -28,6 +31,11 @@ struct ShopTab: View {
                         slug: slug, locale: locale.current.rawValue
                     ))
                 }
+            }
+        }
+        .sheet(isPresented: $showCart) {
+            CartView(cart: Container.shared.app.cart) {
+                showCart = false
             }
         }
     }

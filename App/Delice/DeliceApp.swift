@@ -27,6 +27,7 @@ private struct RootView: View {
             .environment(container.app.session)
             .environment(container.app.locale)
             .environment(appearance)
+            .environment(container.app.cart)
             .modelContainer(container.modelContainer)
             .preferredColorScheme(appearance.current.colorScheme)
     }
