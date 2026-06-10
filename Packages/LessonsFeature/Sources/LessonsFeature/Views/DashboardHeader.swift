@@ -6,17 +6,17 @@ struct DashboardHeader: View {
     var onNotificationTap: () -> Void = {}
 
     var body: some View {
-        HStack(spacing: DeliceSpacing.md) {
+        HStack(spacing: DeliceSpacing.sm + 2) {
             avatar
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 1) {
                 Text(greeting)
-                    .font(DeliceTypography.displayBold(size: 22))
+                    .font(DeliceTypography.displayBold(size: 17))
                     .foregroundStyle(DeliceColors.brandPrimaryText)
                     .lineLimit(1)
                 Text(String(localized: "dashboard.subPrompt",
                             defaultValue: "What would you like to learn today?"))
-                    .font(DeliceTypography.body(size: 13))
+                    .font(DeliceTypography.body(size: 11))
                     .foregroundStyle(DeliceColors.secondaryFG)
                     .lineLimit(1)
             }
@@ -25,9 +25,9 @@ struct DashboardHeader: View {
 
             Button(action: onNotificationTap) {
                 Image(systemName: "bell.fill")
-                    .font(.system(size: 16, weight: .medium))
+                    .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(DeliceColors.brandPrimaryText)
-                    .frame(width: 40, height: 40)
+                    .frame(width: 34, height: 34)
                     .background(Circle().fill(DeliceColors.cardSurface))
                     .overlay(
                         Circle().strokeBorder(DeliceColors.brandAccent.opacity(0.18), lineWidth: 1)
@@ -40,15 +40,17 @@ struct DashboardHeader: View {
     }
 
     private var avatar: some View {
+        // Délice cocoa-pod brand mark cropped to circle as default avatar.
+        // When session.user.image is wired, swap for AsyncImage with this as the fallback.
         ZStack {
             Circle()
-                .fill(DeliceColors.brandAccent.opacity(0.25))
-            Image(systemName: "person.fill")
-                .font(.system(size: 16, weight: .medium))
-                .foregroundStyle(DeliceColors.brandPrimaryText.opacity(0.85))
-                .accessibilityHidden(true)
+                .fill(DeliceColors.brandAccent.opacity(0.18))
+            DeliceLogo(height: 52)
+                .scaleEffect(1.4, anchor: .top)
+                .offset(y: 3)
         }
-        .frame(width: 36, height: 36)
+        .frame(width: 34, height: 34)
+        .clipShape(Circle())
         .overlay(
             Circle().strokeBorder(DeliceColors.brandAccent.opacity(0.45), lineWidth: 1)
         )
