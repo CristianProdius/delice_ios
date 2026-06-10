@@ -16,7 +16,7 @@ public struct AppEnvironment: Sendable {
     )
 
     public static let production = AppEnvironment(
-        apiBaseURL: URL(string: "https://api.delice.academy")!,
+        apiBaseURL: URL(string: "https://delice.academy")!,
         useMockAPI: false,
         googleOAuthClientID: nil  // wire when client ID lands
     )
