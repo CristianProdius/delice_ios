@@ -8,6 +8,7 @@ public protocol AuthServicing: Sendable {
     func googleSignIn(_ payload: GoogleLoginRequest) async throws -> AuthSession
     func me() async throws -> User
     func logout() async throws
+    func refresh(refreshToken: String) async throws -> AuthTokens
 }
 
 public struct AuthService: AuthServicing {
@@ -41,5 +42,10 @@ public struct AuthService: AuthServicing {
 
     public func logout() async throws {
         try await api.sendVoid(AuthEndpoints.logout())
+    }
+
+    public func refresh(refreshToken: String) async throws -> AuthTokens {
+        let endpoint = try AuthEndpoints.refresh(refreshToken: refreshToken)
+        return try await api.send(endpoint)
     }
 }

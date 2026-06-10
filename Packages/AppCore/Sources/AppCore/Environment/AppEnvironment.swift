@@ -15,6 +15,12 @@ public struct AppEnvironment: Sendable {
         googleOAuthClientID: nil
     )
 
+    public static let production = AppEnvironment(
+        apiBaseURL: URL(string: "https://api.delice.academy")!,
+        useMockAPI: false,
+        googleOAuthClientID: nil  // wire when client ID lands
+    )
+
     public init(apiBaseURL: URL, useMockAPI: Bool, googleOAuthClientID: String? = nil) {
         self.apiBaseURL = apiBaseURL
         self.useMockAPI = useMockAPI
@@ -31,14 +37,19 @@ public final class AppContainer: @unchecked Sendable {
     public let appearance: AppearanceStore
     public let cart: CartStore
 
-    public init(environment: AppEnvironment = .local) {
+    public init(environment: AppEnvironment = .production) {
         self.environment = environment
         let keychain = KeychainTokenStore()
         self.tokenStore = keychain
         if environment.useMockAPI {
             self.api = MockAPIClient()
         } else {
-            self.api = APIClient(baseURL: environment.apiBaseURL, tokenStore: keychain)
+            let refresher = TokenRefresher(baseURL: environment.apiBaseURL, tokenStore: keychain)
+            self.api = APIClient(
+                baseURL: environment.apiBaseURL,
+                tokenStore: keychain,
+                tokenRefresher: refresher
+            )
         }
         self.session = SessionStore(tokenStore: keychain)
         self.locale = LocaleStore()

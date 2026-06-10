@@ -13,7 +13,15 @@ final class Container {
     let progressOutbox: ProgressOutbox
 
     private init() {
-        let app = AppContainer(environment: .local)
+        #if DEBUG
+        // In DEBUG builds you can flip to `.local` to use the in-memory MockAPIClient
+        // for fast iteration (no network, deterministic fixtures). Default is
+        // `.production` so previews/screenshots match the real backend.
+        let env = AppEnvironment.production
+        #else
+        let env = AppEnvironment.production
+        #endif
+        let app = AppContainer(environment: env)
         self.app = app
         let model = try! ModelContainer(for: ProgressPendingItem.self)
         self.modelContainer = model

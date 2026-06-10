@@ -20,7 +20,9 @@ public struct LessonScreen: View {
     public var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                if let lesson = viewModel.lesson {
+                if viewModel.notEnrolled {
+                    notEnrolledState
+                } else if let lesson = viewModel.lesson {
                     contentBody(lesson: lesson)
                 } else if viewModel.isLoading {
                     loadingPlaceholder
@@ -36,6 +38,39 @@ public struct LessonScreen: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .task { await viewModel.load() }
+    }
+
+    private var notEnrolledState: some View {
+        VStack(spacing: DeliceSpacing.md) {
+            Image(systemName: "lock.fill")
+                .font(.system(size: 32))
+                .foregroundStyle(DeliceColors.brandAccent)
+                .accessibilityHidden(true)
+            Text(String(localized: "lesson.notEnrolledTitle",
+                        defaultValue: "Enrollment required"))
+                .font(DeliceTypography.bodySemibold(size: 18))
+                .foregroundStyle(DeliceColors.foreground)
+            Text(viewModel.errorMessage ?? String(
+                localized: "lesson.notEnrolled",
+                defaultValue: "This lesson is only available to enrolled students."
+            ))
+                .font(DeliceTypography.body())
+                .foregroundStyle(DeliceColors.secondaryFG)
+                .multilineTextAlignment(.center)
+            Button(String(localized: "lesson.enrollCTA",
+                          defaultValue: "Enroll in this course")) {
+                // CTA wiring lands when the enrollment flow is in place.
+            }
+            .buttonStyle(DeliceButtonStyle.primary)
+            .padding(.top, DeliceSpacing.sm)
+        }
+        .padding(DeliceSpacing.lg)
+        .frame(maxWidth: .infinity)
+        .background(
+            RoundedRectangle(cornerRadius: DeliceRadius.lg)
+                .fill(DeliceColors.cardSurface)
+        )
+        .padding(.top, DeliceSpacing.xxl)
     }
 
     @ViewBuilder
