@@ -17,11 +17,19 @@ public struct CatalogListView: View {
             let cardWidth = max(140, (availableWidth - DeliceSpacing.lg * 2 - DeliceSpacing.md) / 2)
 
             ScrollView {
-                VStack(spacing: 0) {
-                    CatalogHero(
-                        courseCount: viewModel.courses.count,
-                        lessonCount: viewModel.totalLessonCount
-                    )
+                VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
+                    PageHeader(
+                        title: String(localized: "tab.catalog", defaultValue: "School"),
+                        subtitle: String(localized: "catalog.headerSubtitle",
+                                          defaultValue: "Master the craft of chocolate")
+                    ) {
+                        HeaderIconButton(
+                            systemName: "magnifyingglass",
+                            accessibilityLabel: String(localized: "common.search", defaultValue: "Search"),
+                            action: { /* TODO Batch 2 */ }
+                        )
+                    }
+                    .padding(.top, DeliceSpacing.md)
 
                     Group {
                         if viewModel.isLoading && viewModel.courses.isEmpty {
@@ -58,10 +66,10 @@ public struct CatalogListView: View {
                             }
                         }
                     }
-                    .padding(.horizontal, DeliceSpacing.lg)
-                    .padding(.vertical, DeliceSpacing.lg)
                     .frame(maxWidth: .infinity)
                 }
+                .padding(.horizontal, DeliceSpacing.lg)
+                .padding(.bottom, DeliceSpacing.lg)
             }
             .background(DeliceColors.background.ignoresSafeArea())
             #if os(iOS)

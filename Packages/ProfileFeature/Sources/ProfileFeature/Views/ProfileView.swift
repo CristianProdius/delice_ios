@@ -16,8 +16,12 @@ public struct ProfileView: View {
 
     public var body: some View {
         ScrollView {
-            VStack(spacing: 0) {
-                ProfileHero(user: viewModel.user)
+            VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
+                PageHeader(
+                    title: headerTitle,
+                    subtitle: headerSubtitle
+                )
+                .padding(.top, DeliceSpacing.md)
 
                 VStack(spacing: DeliceSpacing.lg) {
                     membershipCard
@@ -126,8 +130,10 @@ public struct ProfileView: View {
                     footer
                         .padding(.top, DeliceSpacing.md)
                 }
-                .padding(DeliceSpacing.lg)
             }
+            .padding(.horizontal, DeliceSpacing.lg)
+            .padding(.bottom, DeliceSpacing.lg)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .background(DeliceColors.background.ignoresSafeArea())
         #if os(iOS)
@@ -206,6 +212,18 @@ public struct ProfileView: View {
         let v = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.1.0"
         let b = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
         return "\(v) (\(b))"
+    }
+
+    private var headerTitle: String {
+        let first = viewModel.user?.firstName?.trimmingCharacters(in: .whitespaces) ?? ""
+        if !first.isEmpty { return first }
+        return String(localized: "tab.profile", defaultValue: "Profile")
+    }
+
+    private var headerSubtitle: String {
+        if let email = viewModel.user?.email, !email.isEmpty { return email }
+        return String(localized: "profile.headerSubtitleFallback",
+                      defaultValue: "Your account")
     }
 
     private func openFeedback() {

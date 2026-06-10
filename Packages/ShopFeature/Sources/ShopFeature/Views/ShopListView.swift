@@ -17,28 +17,38 @@ public struct ShopListView: View {
             let cardWidth = max(140, (availableWidth - DeliceSpacing.lg * 2 - DeliceSpacing.md) / 2)
 
             ScrollView {
-                VStack(spacing: 0) {
-                    ShopHero(productCount: viewModel.products.count)
+                VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
+                    PageHeader(
+                        title: String(localized: "tab.shop", defaultValue: "Shop"),
+                        subtitle: String(localized: "shop.headerSubtitle",
+                                          defaultValue: "Crafted in small batches")
+                    ) {
+                        HeaderIconButton(
+                            systemName: "magnifyingglass",
+                            accessibilityLabel: String(localized: "common.search", defaultValue: "Search"),
+                            action: { /* TODO Batch 2 */ }
+                        )
+                    }
+                    .padding(.top, DeliceSpacing.md)
 
-                    VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
-                        if viewModel.isLoading && viewModel.products.isEmpty {
-                            skeletonGrid(cardWidth: cardWidth)
-                        } else if let err = viewModel.errorMessage {
-                            errorState(err)
-                        } else {
-                            gridContent {
-                                ForEach(viewModel.products) { product in
-                                    Button { onSelect(product) } label: {
-                                        ProductCardView(product: product, width: cardWidth)
-                                    }
-                                    .buttonStyle(.plain)
+                    if viewModel.isLoading && viewModel.products.isEmpty {
+                        skeletonGrid(cardWidth: cardWidth)
+                    } else if let err = viewModel.errorMessage {
+                        errorState(err)
+                    } else {
+                        gridContent {
+                            ForEach(viewModel.products) { product in
+                                Button { onSelect(product) } label: {
+                                    ProductCardView(product: product, width: cardWidth)
                                 }
+                                .buttonStyle(.plain)
                             }
                         }
                     }
-                    .padding(DeliceSpacing.lg)
-                    .frame(maxWidth: .infinity)
                 }
+                .padding(.horizontal, DeliceSpacing.lg)
+                .padding(.bottom, DeliceSpacing.lg)
+                .frame(maxWidth: .infinity)
             }
             .background(DeliceColors.background.ignoresSafeArea())
             #if os(iOS)
