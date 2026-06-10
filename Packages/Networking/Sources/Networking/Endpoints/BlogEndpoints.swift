@@ -12,4 +12,13 @@ public enum BlogEndpoints {
             requiresAuth: false
         )
     }
+
+    public static func detail(slug: String, locale: String) -> APIEndpoint {
+        APIEndpoint(
+            path: "/api/mobile/blog/\(slug)",
+            method: .get,
+            query: [URLQueryItem(name: "locale", value: locale)],
+            requiresAuth: false
+        )
+    }
 }

@@ -8,12 +8,13 @@ struct LearningTab: View {
     @Environment(SessionStore.self) private var session
     @Environment(LocaleStore.self) private var locale
     @State private var path = NavigationPath()
-    @State private var blogToShow: BlogPostSummary?
+    @State private var showNotifications = false
     var switchToCatalog: () -> Void
     var switchToChat: () -> Void
 
     enum Destination: Hashable {
         case lesson(courseId: String, lessonId: String)
+        case blogPost(slug: String)
     }
 
     var body: some View {
@@ -31,9 +32,9 @@ struct LearningTab: View {
                 },
                 onBrowseCatalog: { switchToCatalog() },
                 onBlogTap: { blog in
-                    blogToShow = blog
+                    path.append(Destination.blogPost(slug: blog.slug))
                 },
-                onNotificationTap: { /* notifications surface coming soon */ },
+                onNotificationTap: { showNotifications = true },
                 aiCard: AnyView(
                     AIAssistantCard {
                         switchToChat()
@@ -54,12 +55,18 @@ struct LearningTab: View {
                             path.append(Destination.lesson(courseId: cId, lessonId: nextId))
                         }
                     )
+                case .blogPost(let slug):
+                    BlogPostView(
+                        viewModel: BlogPostViewModel(
+                            api: Container.shared.app.api,
+                            slug: slug,
+                            locale: locale.current.rawValue
+                        )
+                    )
                 }
             }
-            .sheet(item: $blogToShow) { blog in
-                if let url = URL(string: "https://delice.academy/blog/\(blog.slug)") {
-                    BlogSafariView(url: url)
-                }
+            .sheet(isPresented: $showNotifications) {
+                NotificationsView()
             }
             .task { await Container.shared.progressOutbox.drain() }
         }
