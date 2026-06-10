@@ -22,14 +22,10 @@ public struct CatalogListView: View {
                         title: String(localized: "tab.catalog", defaultValue: "School"),
                         subtitle: String(localized: "catalog.headerSubtitle",
                                           defaultValue: "Master the craft of chocolate")
-                    ) {
-                        HeaderIconButton(
-                            systemName: "magnifyingglass",
-                            accessibilityLabel: String(localized: "common.search", defaultValue: "Search"),
-                            action: { /* TODO Batch 2 */ }
-                        )
-                    }
+                    )
                     .padding(.top, DeliceSpacing.md)
+
+                    CatalogFiltersView(viewModel: viewModel)
 
                     Group {
                         if viewModel.isLoading && viewModel.courses.isEmpty {
@@ -55,9 +51,27 @@ public struct CatalogListView: View {
                             }
                             .frame(maxWidth: .infinity)
                             .padding(.top, DeliceSpacing.xxl)
+                        } else if viewModel.filteredCourses.isEmpty {
+                            VStack(spacing: DeliceSpacing.md) {
+                                Image(systemName: "magnifyingglass")
+                                    .font(.system(size: 32))
+                                    .foregroundStyle(DeliceColors.mutedFG)
+                                    .accessibilityHidden(true)
+                                Text(String(localized: "catalog.noMatches",
+                                            defaultValue: "No courses match your filters."))
+                                    .font(DeliceTypography.body())
+                                    .foregroundStyle(DeliceColors.secondaryFG)
+                                    .multilineTextAlignment(.center)
+                                Button(String(localized: "catalog.clearFilters", defaultValue: "Clear filters")) {
+                                    withAnimation(.easeOut(duration: 0.18)) { viewModel.clearFilters() }
+                                }
+                                .buttonStyle(DeliceButtonStyle.secondary)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .padding(.top, DeliceSpacing.xxl)
                         } else {
                             gridContent {
-                                ForEach(viewModel.courses) { course in
+                                ForEach(viewModel.filteredCourses) { course in
                                     Button { onSelect(course) } label: {
                                         CourseCardView(course: course, width: cardWidth)
                                     }

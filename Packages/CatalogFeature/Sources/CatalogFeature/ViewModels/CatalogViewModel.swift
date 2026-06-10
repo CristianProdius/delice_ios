@@ -9,6 +9,10 @@ public final class CatalogViewModel {
     public private(set) var isLoading: Bool = false
     public var errorMessage: String?
 
+    public var searchText: String = ""
+    public var selectedCategories: Set<CourseType> = []
+    public var selectedSkillLevels: Set<SkillLevel> = []
+
     private let service: CatalogServicing
     private let locale: String
 
@@ -18,6 +22,37 @@ public final class CatalogViewModel {
 
     public var totalLessonCount: Int {
         courses.reduce(0) { $0 + $1.lessonCount }
+    }
+
+    public var filteredCourses: [CourseSummary] {
+        courses.filter { course in
+            let matchesSearch = searchText.isEmpty
+                || course.title.localizedCaseInsensitiveContains(searchText)
+                || (course.shortDescription ?? "").localizedCaseInsensitiveContains(searchText)
+            let matchesCategory = selectedCategories.isEmpty || selectedCategories.contains(course.courseType)
+            let matchesSkill = selectedSkillLevels.isEmpty || selectedSkillLevels.contains(course.skillLevel)
+            return matchesSearch && matchesCategory && matchesSkill
+        }
+    }
+
+    public var hasActiveFilters: Bool {
+        !searchText.isEmpty || !selectedCategories.isEmpty || !selectedSkillLevels.isEmpty
+    }
+
+    public func clearFilters() {
+        searchText = ""
+        selectedCategories = []
+        selectedSkillLevels = []
+    }
+
+    public func toggleCategory(_ type: CourseType) {
+        if selectedCategories.contains(type) { selectedCategories.remove(type) }
+        else { selectedCategories.insert(type) }
+    }
+
+    public func toggleSkillLevel(_ level: SkillLevel) {
+        if selectedSkillLevels.contains(level) { selectedSkillLevels.remove(level) }
+        else { selectedSkillLevels.insert(level) }
     }
 
     public func loadCourses() async {

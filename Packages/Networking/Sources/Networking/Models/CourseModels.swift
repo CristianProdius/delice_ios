@@ -1,10 +1,10 @@
 import Foundation
 
-public enum CourseType: String, Codable, Sendable {
+public enum CourseType: String, Codable, Sendable, CaseIterable {
     case course, masterclass, event, workshop
 }
 
-public enum SkillLevel: String, Codable, Sendable {
+public enum SkillLevel: String, Codable, Sendable, CaseIterable {
     case beginner, intermediate, advanced
 }
 
