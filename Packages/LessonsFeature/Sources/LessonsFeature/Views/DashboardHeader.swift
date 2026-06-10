@@ -40,22 +40,11 @@ struct DashboardHeader: View {
     }
 
     private var avatar: some View {
-        // Délice cocoa-pod brand mark cropped to circle as default avatar.
-        // When session.user.image is wired, swap for AsyncImage with this as the fallback.
-        ZStack {
-            Circle()
-                .fill(DeliceColors.brandAccent.opacity(0.18))
-            DeliceLogo(height: 52)
-                .scaleEffect(1.4, anchor: .top)
-                .offset(y: 3)
-        }
-        .frame(width: 34, height: 34)
-        .clipShape(Circle())
-        .overlay(
-            Circle().strokeBorder(DeliceColors.brandAccent.opacity(0.45), lineWidth: 1)
-        )
-        .accessibilityLabel(Text(String(localized: "dashboard.avatar",
-                                         defaultValue: "Your profile")))
+        // Default placeholder portrait. Swap for AsyncImage(session.user.image)
+        // with this as the fallback when real user avatar URLs land.
+        DefaultAvatar(size: 34)
+            .accessibilityLabel(Text(String(localized: "dashboard.avatar",
+                                             defaultValue: "Your profile")))
     }
 
     private var greeting: String {
