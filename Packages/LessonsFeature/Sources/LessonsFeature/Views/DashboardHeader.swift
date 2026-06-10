@@ -40,17 +40,20 @@ struct DashboardHeader: View {
     }
 
     private var avatar: some View {
-        Circle()
-            .fill(DeliceColors.brandAccent.opacity(0.4))
-            .frame(width: 48, height: 48)
-            .overlay(
-                Text(initials)
-                    .font(DeliceTypography.displayBold(size: 16))
-                    .foregroundStyle(DeliceColors.brandPrimaryText)
-            )
-            .overlay(
-                Circle().strokeBorder(DeliceColors.brandAccent.opacity(0.5), lineWidth: 1)
-            )
+        ZStack {
+            Circle()
+                .fill(DeliceColors.brandAccent.opacity(0.25))
+            Image(systemName: "person.fill")
+                .font(.system(size: 16, weight: .medium))
+                .foregroundStyle(DeliceColors.brandPrimaryText.opacity(0.85))
+                .accessibilityHidden(true)
+        }
+        .frame(width: 36, height: 36)
+        .overlay(
+            Circle().strokeBorder(DeliceColors.brandAccent.opacity(0.45), lineWidth: 1)
+        )
+        .accessibilityLabel(Text(String(localized: "dashboard.avatar",
+                                         defaultValue: "Your profile")))
     }
 
     private var greeting: String {
