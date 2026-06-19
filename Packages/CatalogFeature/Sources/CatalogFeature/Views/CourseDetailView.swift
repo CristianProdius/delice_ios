@@ -14,49 +14,52 @@ public struct CourseDetailView: View {
     public var body: some View {
         GeometryReader { proxy in
             let width = proxy.size.width
-            ScrollView {
-                if let course = viewModel.course {
-                    VStack(spacing: 0) {
-                        CourseDetailHero(course: course, width: width)
+            VStack(spacing: 0) {
+                ScrollView {
+                    if let course = viewModel.course {
+                        VStack(spacing: 0) {
+                            CourseDetailHero(course: course, width: width)
 
-                        VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
-                            metadataRow(course: course)
+                            VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
+                                metadataRow(course: course)
 
-                            if !course.whatYouWillLearn.isEmpty {
-                                whatYoullLearn(course.whatYouWillLearn)
+                                if !course.whatYouWillLearn.isEmpty {
+                                    whatYoullLearn(course.whatYouWillLearn)
+                                }
+
+                                if let desc = course.description, !desc.isEmpty {
+                                    descriptionBlock(desc)
+                                }
+
+                                curriculumHeader(course: course)
+
+                                ChapterAccordionView(
+                                    chapters: course.chapters,
+                                    isEnrolled: course.isEnrolled
+                                ) { _, lesson in
+                                    onLessonSelected(course.id, lesson.id)
+                                }
                             }
-
-                            if let desc = course.description, !desc.isEmpty {
-                                descriptionBlock(desc)
-                            }
-
-                            curriculumHeader(course: course)
-
-                            ChapterAccordionView(
-                                chapters: course.chapters,
-                                isEnrolled: course.isEnrolled
-                            ) { _, lesson in
-                                onLessonSelected(course.id, lesson.id)
-                            }
-
-                            if !course.isEnrolled {
-                                enrollCTA(price: course.price)
-                            }
+                            .padding(DeliceSpacing.lg)
+                            .frame(width: width, alignment: .leading)
                         }
-                        .padding(DeliceSpacing.lg)
-                        .frame(width: width, alignment: .leading)
+                        .frame(width: width)
+                    } else if viewModel.isLoading {
+                        loadingPlaceholder
+                            .padding(.top, DeliceSpacing.xxl)
+                            .padding(DeliceSpacing.lg)
+                            .frame(width: width)
+                    } else if let err = viewModel.errorMessage {
+                        errorState(err)
+                            .padding(.top, DeliceSpacing.xxl)
+                            .padding(DeliceSpacing.lg)
+                            .frame(width: width)
                     }
-                    .frame(width: width)
-                } else if viewModel.isLoading {
-                    loadingPlaceholder
-                        .padding(.top, DeliceSpacing.xxl)
-                        .padding(DeliceSpacing.lg)
-                        .frame(width: width)
-                } else if let err = viewModel.errorMessage {
-                    errorState(err)
-                        .padding(.top, DeliceSpacing.xxl)
-                        .padding(DeliceSpacing.lg)
-                        .frame(width: width)
+                }
+
+                if Self.isCourseEnrollmentAvailable, let course = viewModel.course, !course.isEnrolled {
+                    stickyEnrollBar(price: course.price)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
             .background(DeliceColors.background.ignoresSafeArea())
@@ -65,6 +68,49 @@ public struct CourseDetailView: View {
             .toolbarColorScheme(.dark, for: .navigationBar)
             #endif
             .task { await viewModel.load() }
+        }
+    }
+
+    // MARK: - Sticky enroll bar
+
+    /// The paid "Enroll" CTA is hidden until course purchase is wired to StoreKit IAP
+    /// (the `// Phase 2 — StoreKit IAP` button below). Showing a priced CTA that does
+    /// nothing on tap is an App Review rejection (non-functional feature, Guideline 2.1),
+    /// and digital course access must go through IAP — never an external/web checkout.
+    /// Flip to `true` once the in-app purchase + entitlement flow is implemented.
+    static let isCourseEnrollmentAvailable = false
+
+    @ViewBuilder
+    private func stickyEnrollBar(price: Double) -> some View {
+        VStack(spacing: 0) {
+            Divider().opacity(0.4)
+            HStack(spacing: DeliceSpacing.md) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(String(localized: "course.priceLabel", defaultValue: "Lifetime access"))
+                        .font(DeliceTypography.body(size: 10))
+                        .tracking(1.5)
+                        .foregroundStyle(DeliceColors.mutedFG)
+                    Text(price.formatted(.currency(code: "EUR").precision(.fractionLength(0...2))))
+                        .font(DeliceTypography.displayBold(size: 20))
+                        .foregroundStyle(DeliceColors.brandPrimaryText)
+                        .monospacedDigit()
+                }
+
+                Spacer(minLength: DeliceSpacing.md)
+
+                Button {
+                    // Phase 2 — StoreKit IAP
+                } label: {
+                    Text(String(localized: "course.enrollCTA.short",
+                                defaultValue: "Enroll"))
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(DeliceButtonStyle.primary)
+                .frame(minWidth: 160)
+            }
+            .padding(.horizontal, DeliceSpacing.lg)
+            .padding(.vertical, DeliceSpacing.md)
+            .background(.ultraThinMaterial)
         }
     }
 
@@ -184,30 +230,6 @@ public struct CourseDetailView: View {
                     .foregroundStyle(DeliceColors.mutedFG)
             }
         }
-    }
-
-    @ViewBuilder
-    private func enrollCTA(price: Double) -> some View {
-        VStack(spacing: 6) {
-            Button {
-                // Phase 2 — StoreKit IAP
-            } label: {
-                HStack(spacing: 6) {
-                    Text(String(localized: "course.enrollCTA",
-                                defaultValue: "Enroll —"))
-                    Text(price.formatted(.currency(code: "EUR").precision(.fractionLength(0...2))))
-                        .monospacedDigit()
-                }
-            }
-            .buttonStyle(DeliceButtonStyle.primary)
-
-            Text(String(localized: "course.enrollHint",
-                        defaultValue: "Lifetime access. Apple in-app purchase."))
-                .font(DeliceTypography.body(size: 11))
-                .foregroundStyle(DeliceColors.mutedFG)
-                .frame(maxWidth: .infinity, alignment: .center)
-        }
-        .padding(.top, DeliceSpacing.md)
     }
 
     @ViewBuilder

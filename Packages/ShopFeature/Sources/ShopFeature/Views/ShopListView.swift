@@ -9,6 +9,7 @@ public struct ShopListView: View {
     public var onCartTap: () -> Void
 
     @Environment(CartStore.self) private var cart
+    @Environment(SessionStore.self) private var session
 
     public init(viewModel: ShopViewModel,
                 onSelect: @escaping (ProductSummary) -> Void,
@@ -28,7 +29,9 @@ public struct ShopListView: View {
                     PageHeader(
                         title: String(localized: "tab.shop", defaultValue: "Shop"),
                         subtitle: String(localized: "shop.headerSubtitle",
-                                          defaultValue: "Crafted in small batches")
+                                          defaultValue: "Crafted in small batches"),
+                        avatarInitials: session.user?.initials,
+                        avatarImageURL: session.user?.imageURL
                     ) {
                         HeaderIconButton(
                             systemName: "bag.fill",
@@ -40,10 +43,12 @@ public struct ShopListView: View {
                     }
                     .padding(.top, DeliceSpacing.md)
 
-                    if viewModel.isLoading && viewModel.products.isEmpty {
-                        skeletonGrid(cardWidth: cardWidth)
-                    } else if let err = viewModel.errorMessage {
+                    if let err = viewModel.errorMessage, viewModel.products.isEmpty {
                         errorState(err)
+                    } else if viewModel.products.isEmpty {
+                        // Skeletons render immediately on first appear — don't wait for
+                        // isLoading to flip, so the empty frame between init and task is hidden.
+                        skeletonGrid(cardWidth: cardWidth)
                     } else {
                         gridContent {
                             ForEach(viewModel.products) { product in

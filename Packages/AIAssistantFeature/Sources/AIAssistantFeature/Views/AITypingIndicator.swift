@@ -2,6 +2,7 @@ import SwiftUI
 import DesignSystem
 
 struct AITypingIndicator: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var phase: Double = 0
 
     var body: some View {
@@ -19,7 +20,8 @@ struct AITypingIndicator: View {
                         .frame(width: 6, height: 6)
                         .scaleEffect(scale(for: i))
                         .animation(
-                            .easeInOut(duration: 0.6)
+                            reduceMotion ? nil :
+                                .easeInOut(duration: 0.6)
                                 .repeatForever(autoreverses: true)
                                 .delay(Double(i) * 0.18),
                             value: phase

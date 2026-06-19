@@ -40,7 +40,7 @@ struct FeaturedBlogCard: View {
     }
 
     private var thumbnail: some View {
-        AsyncImage(url: post.imageURL) { phase in
+        AsyncImage(url: post.coverImageURL) { phase in
             Group {
                 switch phase {
                 case .success(let img): img.resizable().scaledToFill()
@@ -68,7 +68,7 @@ struct FeaturedBlogCard: View {
                     .font(DeliceTypography.bodySemibold(size: 9))
                     .tracking(1.5)
                     .foregroundStyle(DeliceColors.brandAccent)
-                if let mins = post.readingMinutes {
+                if let mins = post.estimatedReadingMinutes {
                     Text("·")
                         .font(DeliceTypography.body(size: 9))
                         .foregroundStyle(DeliceColors.mutedFG)

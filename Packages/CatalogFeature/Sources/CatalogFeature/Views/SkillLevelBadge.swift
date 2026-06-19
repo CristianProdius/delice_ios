@@ -21,9 +21,9 @@ struct SkillLevelBadge: View {
     }
     private var color: Color {
         switch level {
-        case .beginner: Color.green.opacity(0.85)
-        case .intermediate: Color.orange.opacity(0.85)
-        case .advanced: Color.red.opacity(0.85)
+        case .beginner: DeliceColors.skillLevelBeginner
+        case .intermediate: DeliceColors.skillLevelIntermediate
+        case .advanced: DeliceColors.skillLevelAdvanced
         }
     }
 }

@@ -51,6 +51,8 @@ struct CatalogFiltersView: View {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 13))
                         .foregroundStyle(DeliceColors.mutedFG)
+                        .frame(minWidth: 44, minHeight: 44)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel(Text(String(localized: "common.clear", defaultValue: "Clear")))

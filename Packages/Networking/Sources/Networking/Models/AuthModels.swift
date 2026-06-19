@@ -20,6 +20,37 @@ public struct User: Codable, Equatable, Identifiable, Sendable {
         self.role = role
         self.locale = locale
     }
+
+    /// 1–2 uppercase initials derived from available name fields (or email as last resort).
+    /// Apple Sign in returns `firstName`/`lastName` on first login; subsequent logins return them as nil,
+    /// so we cache via the persisted session.
+    public var initials: String? {
+        let f = (firstName ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        let l = (lastName ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+        if !f.isEmpty || !l.isEmpty {
+            let a = f.first.map { String($0) } ?? ""
+            let b = l.first.map { String($0) } ?? ""
+            let combined = (a + b).uppercased()
+            return combined.isEmpty ? nil : combined
+        }
+        if let n = name?.trimmingCharacters(in: .whitespacesAndNewlines), !n.isEmpty {
+            let parts = n.split(whereSeparator: { $0.isWhitespace })
+            let a = parts.first?.first.map { String($0) } ?? ""
+            let b = parts.count > 1 ? (parts.last?.first.map { String($0) } ?? "") : ""
+            let combined = (a + b).uppercased()
+            return combined.isEmpty ? nil : combined
+        }
+        if let prefix = email.split(separator: "@").first, let first = prefix.first {
+            return String(first).uppercased()
+        }
+        return nil
+    }
+
+    /// Returns the `image` field as a `URL` if non-empty and parseable.
+    public var imageURL: URL? {
+        guard let s = image?.trimmingCharacters(in: .whitespacesAndNewlines), !s.isEmpty else { return nil }
+        return URL(string: s)
+    }
 }
 
 public struct AuthTokens: Codable, Equatable, Sendable {

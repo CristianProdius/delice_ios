@@ -1,10 +1,12 @@
 import SwiftUI
 import DesignSystem
 import Networking
+import AppCore
 
 public struct CatalogListView: View {
     @Bindable var viewModel: CatalogViewModel
     public var onSelect: (CourseSummary) -> Void
+    @Environment(SessionStore.self) private var session
 
     public init(viewModel: CatalogViewModel, onSelect: @escaping (CourseSummary) -> Void) {
         self.viewModel = viewModel
@@ -21,20 +23,16 @@ public struct CatalogListView: View {
                     PageHeader(
                         title: String(localized: "tab.catalog", defaultValue: "School"),
                         subtitle: String(localized: "catalog.headerSubtitle",
-                                          defaultValue: "Master the craft of chocolate")
+                                          defaultValue: "Master the craft of chocolate"),
+                        avatarInitials: session.user?.initials,
+                        avatarImageURL: session.user?.imageURL
                     )
                     .padding(.top, DeliceSpacing.md)
 
                     CatalogFiltersView(viewModel: viewModel)
 
                     Group {
-                        if viewModel.isLoading && viewModel.courses.isEmpty {
-                            gridContent {
-                                ForEach(0..<6, id: \.self) { _ in
-                                    CourseCardSkeleton(width: cardWidth)
-                                }
-                            }
-                        } else if let error = viewModel.errorMessage {
+                        if let error = viewModel.errorMessage, viewModel.courses.isEmpty {
                             VStack(spacing: DeliceSpacing.md) {
                                 Image(systemName: "wifi.exclamationmark")
                                     .font(.system(size: 32))
@@ -51,6 +49,14 @@ public struct CatalogListView: View {
                             }
                             .frame(maxWidth: .infinity)
                             .padding(.top, DeliceSpacing.xxl)
+                        } else if viewModel.courses.isEmpty {
+                            // Render skeletons immediately on first appear so there's no empty
+                            // frame between init and the loading task.
+                            gridContent {
+                                ForEach(0..<6, id: \.self) { _ in
+                                    CourseCardSkeleton(width: cardWidth)
+                                }
+                            }
                         } else if viewModel.filteredCourses.isEmpty {
                             VStack(spacing: DeliceSpacing.md) {
                                 Image(systemName: "magnifyingglass")

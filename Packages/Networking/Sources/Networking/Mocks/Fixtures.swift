@@ -137,60 +137,78 @@ public enum Fixtures {
         BlogPostSummary(
             id: "blog-1",
             title: "Single-origin Madagascar — what makes it taste like sunshine",
-            excerpt: "From volcanic soil to citrus-bright fermentation: the Sambirano valley produces some of the brightest cocoa on the planet.",
             slug: "single-origin-madagascar",
-            imageURL: URL(string: "https://picsum.photos/seed/blog1/1200/675"),
+            excerpt: "From volcanic soil to citrus-bright fermentation: the Sambirano valley produces some of the brightest cocoa on the planet.",
+            author: "Délice Editorial",
+            category: .techniques,
+            tags: ["origin", "madagascar"],
+            featured: true,
+            coverImageURL: URL(string: "https://picsum.photos/seed/blog1/1200/675"),
             publishedAt: Date().addingTimeInterval(-86400 * 5),
-            readingMinutes: 6
+            updatedAt: Date().addingTimeInterval(-86400 * 5)
         ),
         BlogPostSummary(
             id: "blog-2",
             title: "Tempering by hand: a quick guide for home chocolatiers",
-            excerpt: "You don't need a tempering machine. Two bowls, a marble slab, and a thermometer will get you to that glossy snap.",
             slug: "tempering-by-hand",
-            imageURL: URL(string: "https://picsum.photos/seed/blog2/1200/675"),
+            excerpt: "You don't need a tempering machine. Two bowls, a marble slab, and a thermometer will get you to that glossy snap.",
+            author: "Délice Editorial",
+            category: .techniques,
+            tags: ["tempering", "beginner"],
+            featured: false,
+            coverImageURL: URL(string: "https://picsum.photos/seed/blog2/1200/675"),
             publishedAt: Date().addingTimeInterval(-86400 * 12),
-            readingMinutes: 4
+            updatedAt: Date().addingTimeInterval(-86400 * 12)
         )
     ]
 
     public static func blogDetail(slug: String) -> BlogPostDetail {
         let summary = blogPosts.first(where: { $0.slug == slug }) ?? blogPosts[0]
-        let body: [String]
+        let body: String
         switch summary.slug {
         case "single-origin-madagascar":
-            body = [
-                "The Sambirano valley in northwest Madagascar sits between mountains and the Indian Ocean, with mineral-rich volcanic soil that gives cocoa beans their distinctive bright, fruit-forward character. When you taste a chocolate bar that hums with red berry and citrus notes, there's a strong chance the cocoa came from here.",
-                "Fermentation is where the magic happens. Harvested pods are cracked open, the beans are scooped into wooden boxes, and over the next five to seven days yeasts and bacteria break down the pulp and develop the precursor compounds that will become flavor. Madagascar fermentation runs hotter and faster than most origins — a signature of the region's microbiology.",
-                "After fermentation, beans are dried on raised wooden tables for 8–10 days. Slow drying preserves the bright acidity. Rush this step and you lose the fruit notes that make Madagascar so special.",
-                "When you next pick up a Madagascar 70%, take a moment before the first bite: warm the chocolate against your palate, breathe through your nose, and let the bright citrus and dried raspberry unfold. That's the Sambirano valley you're tasting."
-            ]
+            body = """
+            The Sambirano valley in northwest Madagascar sits between mountains and the Indian Ocean, with mineral-rich volcanic soil that gives cocoa beans their distinctive bright, fruit-forward character. When you taste a chocolate bar that hums with red berry and citrus notes, there's a strong chance the cocoa came from here.
+
+            Fermentation is where the magic happens. Harvested pods are cracked open, the beans are scooped into wooden boxes, and over the next five to seven days yeasts and bacteria break down the pulp and develop the precursor compounds that will become flavor. Madagascar fermentation runs hotter and faster than most origins — a signature of the region's microbiology.
+
+            After fermentation, beans are dried on raised wooden tables for 8–10 days. Slow drying preserves the bright acidity. Rush this step and you lose the fruit notes that make Madagascar so special.
+
+            When you next pick up a Madagascar 70%, take a moment before the first bite: warm the chocolate against your palate, breathe through your nose, and let the bright citrus and dried raspberry unfold. That's the Sambirano valley you're tasting.
+            """
         case "tempering-by-hand":
-            body = [
-                "Tempering is what gives chocolate its glossy snap and stable shelf life. The cocoa butter inside the chocolate has six possible crystal forms; only one — Form V — produces the texture and appearance you want. The whole point of tempering is to coax the cocoa butter into Form V and away from the others.",
-                "You don't need a tempering machine to do this at home. The two-bowl seeding method is reliable and gentle, and only needs a digital probe thermometer plus a heatproof spatula.",
-                "Start by melting 70% of your chocolate to 45°C in a bowl over warm water (the water should be no hotter than 50°C). Take it off the heat, drop in the remaining 30% — chopped fine, ideally couverture buttons — and stir slowly until everything has melted and the temperature has fallen to 31–32°C.",
-                "Test it: dip the corner of a piece of parchment, leave it at room temperature for three minutes. If it sets glossy and snaps cleanly, you're tempered. If it sets dull or streaky, the temperature dropped too low; re-warm gently to 31–32°C and test again.",
-                "Once you've tempered, work quickly. Pour, mold, dip, or enrobe — keep the chocolate moving at 31–32°C with a heat gun or a brief stint over the warm-water bath. With practice you'll be tempering kilo batches by feel."
-            ]
+            body = """
+            Tempering is what gives chocolate its glossy snap and stable shelf life. The cocoa butter inside the chocolate has six possible crystal forms; only one — Form V — produces the texture and appearance you want. The whole point of tempering is to coax the cocoa butter into Form V and away from the others.
+
+            You don't need a tempering machine to do this at home. The two-bowl seeding method is reliable and gentle, and only needs a digital probe thermometer plus a heatproof spatula.
+
+            Start by melting 70% of your chocolate to 45°C in a bowl over warm water (the water should be no hotter than 50°C). Take it off the heat, drop in the remaining 30% — chopped fine, ideally couverture buttons — and stir slowly until everything has melted and the temperature has fallen to 31–32°C.
+
+            Test it: dip the corner of a piece of parchment, leave it at room temperature for three minutes. If it sets glossy and snaps cleanly, you're tempered. If it sets dull or streaky, the temperature dropped too low; re-warm gently to 31–32°C and test again.
+
+            Once you've tempered, work quickly. Pour, mold, dip, or enrobe — keep the chocolate moving at 31–32°C with a heat gun or a brief stint over the warm-water bath. With practice you'll be tempering kilo batches by feel.
+            """
         default:
-            body = [
-                "This is a sample blog post body. The real backend will replace these mock paragraphs with the published article content.",
-                "Délice publishes weekly notes on chocolate, courses, and the craft. Stay tuned for tasting guides, technique deep-dives, and origin stories."
-            ]
+            body = """
+            This is a sample blog post body. The real backend will replace these mock paragraphs with the published article content.
+
+            Délice publishes weekly notes on chocolate, courses, and the craft. Stay tuned for tasting guides, technique deep-dives, and origin stories.
+            """
         }
 
         return BlogPostDetail(
             id: summary.id,
             title: summary.title,
-            excerpt: summary.excerpt,
             slug: summary.slug,
-            imageURL: summary.imageURL,
+            excerpt: summary.excerpt,
+            author: summary.author,
+            category: summary.category,
+            tags: summary.tags,
+            featured: summary.featured,
+            coverImageURL: summary.coverImageURL,
             publishedAt: summary.publishedAt,
-            readingMinutes: summary.readingMinutes,
-            authorName: "Délice Editorial",
-            authorAvatarURL: nil,
-            bodyParagraphs: body
+            updatedAt: summary.updatedAt,
+            content: body
         )
     }
 

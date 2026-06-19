@@ -7,6 +7,8 @@ import Networking
 public final class DashboardViewModel {
     public private(set) var enrollments: [EnrolledCourse] = []
     public private(set) var featuredBlog: BlogPostSummary?
+    public private(set) var recentBlogs: [BlogPostSummary] = []
+    public private(set) var discoverCourses: [CourseSummary] = []
     public private(set) var isLoading: Bool = false
     public var errorMessage: String?
 
@@ -24,11 +26,12 @@ public final class DashboardViewModel {
         isLoading = true; errorMessage = nil
         defer { isLoading = false }
 
-        // Run enrollments + featured blog concurrently. The blog is best-effort —
+        // Run enrollments + blog + discover concurrently. Blog and discover are best-effort —
         // a failure there must not impact the dashboard's primary content.
         async let coursesTask: Void = loadCourses()
         async let blogTask: Void = loadBlog()
-        _ = await (coursesTask, blogTask)
+        async let discoverTask: Void = loadDiscover()
+        _ = await (coursesTask, blogTask, discoverTask)
     }
 
     private func loadCourses() async {
@@ -41,12 +44,24 @@ public final class DashboardViewModel {
 
     public func loadBlog() async {
         do {
-            let endpoint = BlogEndpoints.latest(locale: locale, limit: 1)
-            let posts: [BlogPostSummary] = try await api.send(endpoint)
-            featuredBlog = posts.first
+            let posts: [BlogPostSummary] = try await api.send(BlogEndpoints.list(locale: locale))
+            // Prefer a `featured` post; otherwise the most recent.
+            featuredBlog = posts.first(where: { $0.featured }) ?? posts.first
+            // Stash a small list (excluding the featured one) for the empty-state read list.
+            recentBlogs = Array(posts.filter { $0.id != featuredBlog?.id }.prefix(3))
         } catch {
-            // Silent — featured blog is optional.
             featuredBlog = nil
+            recentBlogs = []
+        }
+    }
+
+    /// Pulled lazily so the empty Learning tab still has something to browse.
+    public func loadDiscover() async {
+        do {
+            let all: [CourseSummary] = try await api.send(CatalogEndpoints.courses(locale: locale))
+            discoverCourses = Array(all.prefix(4))
+        } catch {
+            discoverCourses = []
         }
     }
 
