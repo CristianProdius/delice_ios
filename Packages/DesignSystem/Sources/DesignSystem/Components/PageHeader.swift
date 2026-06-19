@@ -7,19 +7,25 @@ import SwiftUI
 public struct PageHeader<Trailing: View>: View {
     public let title: String
     public let subtitle: String
+    public let avatarInitials: String?
+    public let avatarImageURL: URL?
     public let trailing: Trailing
 
     public init(title: String,
                 subtitle: String,
+                avatarInitials: String? = nil,
+                avatarImageURL: URL? = nil,
                 @ViewBuilder trailing: () -> Trailing) {
         self.title = title
         self.subtitle = subtitle
+        self.avatarInitials = avatarInitials
+        self.avatarImageURL = avatarImageURL
         self.trailing = trailing()
     }
 
     public var body: some View {
         HStack(spacing: DeliceSpacing.sm + 2) {
-            DefaultAvatar(size: 34)
+            DefaultAvatar(size: 34, imageURL: avatarImageURL, initials: avatarInitials)
                 .accessibilityLabel(Text(String(localized: "header.avatar",
                                                   defaultValue: "Your profile")))
 
@@ -44,8 +50,14 @@ public struct PageHeader<Trailing: View>: View {
 }
 
 public extension PageHeader where Trailing == EmptyView {
-    init(title: String, subtitle: String) {
-        self.init(title: title, subtitle: subtitle) { EmptyView() }
+    init(title: String,
+         subtitle: String,
+         avatarInitials: String? = nil,
+         avatarImageURL: URL? = nil) {
+        self.init(title: title,
+                  subtitle: subtitle,
+                  avatarInitials: avatarInitials,
+                  avatarImageURL: avatarImageURL) { EmptyView() }
     }
 }
 
@@ -89,6 +101,8 @@ public struct HeaderIconButton: View {
             }
         }
         .buttonStyle(.plain)
+        .frame(minWidth: 44, minHeight: 44)   // 44pt HIG touch target; glyph stays 34pt
+        .contentShape(Rectangle())
         .accessibilityLabel(Text(accessibilityLabel))
     }
 }

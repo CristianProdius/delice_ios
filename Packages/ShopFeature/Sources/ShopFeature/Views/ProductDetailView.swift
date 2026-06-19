@@ -7,115 +7,247 @@ public struct ProductDetailView: View {
     @Bindable var viewModel: ProductDetailViewModel
     @Environment(CartStore.self) private var cart
     @State private var showAdded: Bool = false
+    @State private var selectedImageIndex: Int = 0
 
     public init(viewModel: ProductDetailViewModel) {
         self.viewModel = viewModel
     }
 
     public var body: some View {
-        ScrollView {
-            if let product = viewModel.product {
-                VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
-                    AsyncImage(url: product.imageURL) { phase in
-                        if let img = phase.image { img.resizable().scaledToFill() }
-                        else { Rectangle().fill(DeliceColors.cardSurface) }
-                    }
-                    .aspectRatio(1, contentMode: .fill)
-                    .frame(maxWidth: .infinity)
-                    .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.xl))
-
-                    VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
-                        Text(product.category.uppercased())
-                            .font(DeliceTypography.bodySemibold(size: 11))
-                            .tracking(2)
-                            .foregroundStyle(DeliceColors.brandAccent)
-
-                        Text(product.name)
-                            .font(DeliceTypography.displayBold(size: 28))
-                            .foregroundStyle(DeliceColors.brandPrimaryText)
-
-                        if let s = product.shortDescription {
-                            Text(s)
-                                .font(DeliceTypography.body(size: 16))
-                                .italic()
-                                .foregroundStyle(DeliceColors.secondaryFG)
+        GeometryReader { proxy in
+            let width = proxy.size.width
+            VStack(spacing: 0) {
+                ScrollView {
+                    if let product = viewModel.product {
+                        VStack(spacing: 0) {
+                            hero(product: product, width: width)
+                            details(product: product)
                         }
-
-                        HStack(spacing: DeliceSpacing.md) {
-                            Text(product.price.formatted(.currency(code: product.currency).precision(.fractionLength(0...2))))
-                                .font(DeliceTypography.displayBold(size: 26))
-                                .foregroundStyle(DeliceColors.brandPrimaryText)
-                                .monospacedDigit()
-                            if let g = product.weightGrams {
-                                Text("· \(g)g")
-                                    .font(DeliceTypography.body(size: 14))
-                                    .foregroundStyle(DeliceColors.mutedFG)
-                            }
-                            Spacer()
-                        }
-                        .padding(.top, DeliceSpacing.xs)
-                    }
-
-                    if let desc = product.description {
-                        Text(desc)
-                            .font(DeliceTypography.body(size: 15))
-                            .foregroundStyle(DeliceColors.foreground)
-                    }
-
-                    if !product.allergens.isEmpty {
-                        VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
-                            Text(String(localized: "shop.allergens",
-                                        defaultValue: "Allergens"))
-                                .font(DeliceTypography.bodySemibold(size: 13))
-                                .tracking(0.5)
-                                .foregroundStyle(DeliceColors.brandPrimaryText)
-                            HStack(spacing: 6) {
-                                ForEach(product.allergens, id: \.self) { allergen in
-                                    Text(allergen.capitalized)
-                                        .font(DeliceTypography.body(size: 12))
-                                        .padding(.horizontal, 10).padding(.vertical, 5)
-                                        .background(Capsule().fill(DeliceColors.brandAccent.opacity(0.18)))
-                                }
-                            }
-                        }
-                        .padding(DeliceSpacing.md)
-                        .background(DeliceColors.cardSurface)
-                        .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.lg))
-                    }
-
-                    Button {
-                        addCurrentToCart(product)
-                    } label: {
-                        HStack(spacing: 6) {
-                            Image(systemName: "bag.badge.plus")
-                                .accessibilityHidden(true)
-                            Text(String(localized: "shop.addToCart",
-                                        defaultValue: "Add to cart"))
-                        }
-                    }
-                    .buttonStyle(DeliceButtonStyle.primary)
-                    .disabled(product.availability == .outOfStock)
-
-                    if showAdded {
-                        Text(String(localized: "shop.addedToast",
-                                    defaultValue: "Added to cart"))
-                            .font(DeliceTypography.bodySemibold(size: 12))
-                            .foregroundStyle(DeliceColors.brandPrimaryText)
-                            .padding(.horizontal, 12).padding(.vertical, 6)
-                            .background(Capsule().fill(DeliceColors.brandAccent.opacity(0.25)))
-                            .transition(.opacity)
-                            .frame(maxWidth: .infinity, alignment: .center)
+                        .frame(width: width)
+                    } else if viewModel.isLoading {
+                        loadingState
+                            .frame(width: width)
+                            .padding(.top, DeliceSpacing.xxl)
+                    } else if let err = viewModel.errorMessage {
+                        Text(err)
+                            .foregroundStyle(DeliceColors.destructive)
+                            .padding(DeliceSpacing.lg)
+                            .frame(width: width)
                     }
                 }
-                .padding(DeliceSpacing.lg)
-            } else if viewModel.isLoading {
-                ProgressView().padding(.top, DeliceSpacing.xxl)
-            } else if let err = viewModel.errorMessage {
-                Text(err).foregroundStyle(DeliceColors.destructive).padding(DeliceSpacing.lg)
+
+                if let product = viewModel.product {
+                    stickyCTA(product: product)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+            .background(DeliceColors.background.ignoresSafeArea())
+            #if os(iOS)
+            .toolbarBackground(.hidden, for: .navigationBar)
+            .toolbarColorScheme(.dark, for: .navigationBar)
+            #endif
+            .task { await viewModel.load() }
+        }
+    }
+
+    // MARK: - Hero
+
+    @ViewBuilder
+    private func hero(product: ProductDetail, width: CGFloat) -> some View {
+        let images: [URL?] = {
+            var arr: [URL?] = [product.imageURL]
+            arr.append(contentsOf: product.galleryImageURLs.map { Optional($0) })
+            return arr.isEmpty ? [nil] : arr
+        }()
+
+        ZStack(alignment: .bottomLeading) {
+            TabView(selection: $selectedImageIndex) {
+                ForEach(Array(images.enumerated()), id: \.offset) { idx, url in
+                    AsyncImage(url: url) { phase in
+                        Group {
+                            switch phase {
+                            case .success(let img):
+                                img.resizable().scaledToFill()
+                            case .empty, .failure:
+                                LinearGradient(
+                                    colors: [DeliceColors.cardSurface, DeliceColors.brandAccent.opacity(0.18)],
+                                    startPoint: .topLeading, endPoint: .bottomTrailing
+                                )
+                            @unknown default:
+                                DeliceColors.cardSurface
+                            }
+                        }
+                    }
+                    .frame(width: width, height: width)
+                    .clipped()
+                    .tag(idx)
+                }
+            }
+            #if os(iOS)
+            .tabViewStyle(.page(indexDisplayMode: images.count > 1 ? .always : .never))
+            #endif
+            .frame(width: width, height: width)
+
+            LinearGradient(
+                colors: [.black.opacity(0.55), .black.opacity(0)],
+                startPoint: .bottom, endPoint: .top
+            )
+            .frame(height: 140)
+            .allowsHitTesting(false)
+
+            VStack(alignment: .leading, spacing: 6) {
+                HStack(spacing: 8) {
+                    if let category = product.category, !category.isEmpty {
+                        Text(category.uppercased())
+                            .font(DeliceTypography.bodySemibold(size: 11))
+                            .tracking(2)
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 10).padding(.vertical, 5)
+                            .background(Capsule().fill(DeliceColors.brandAccent.opacity(0.92)))
+                    }
+
+                    availabilityBadge(product.availability)
+                }
+                Text(product.name)
+                    .font(DeliceTypography.displayBold(size: 28))
+                    .foregroundStyle(.white)
+                    .shadow(color: .black.opacity(0.35), radius: 6, y: 1)
+                    .lineLimit(3)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.horizontal, DeliceSpacing.lg)
+            .padding(.bottom, DeliceSpacing.lg)
+        }
+        .frame(width: width, height: width)
+    }
+
+    @ViewBuilder
+    private func availabilityBadge(_ availability: ProductAvailability) -> some View {
+        let (text, color): (String, Color) = {
+            switch availability {
+            case .inStock:    return ("In stock", DeliceColors.skillLevelBeginner)
+            case .lowStock:   return ("Low stock", DeliceColors.skillLevelIntermediate)
+            case .preorder:   return ("Pre-order", DeliceColors.brandAccent)
+            case .outOfStock: return ("Sold out", DeliceColors.destructive)
+            }
+        }()
+        HStack(spacing: 5) {
+            Circle().fill(color).frame(width: 6, height: 6)
+            Text(text.uppercased())
+                .font(DeliceTypography.bodySemibold(size: 10))
+                .tracking(1.5)
+                .foregroundStyle(.white)
+        }
+        .padding(.horizontal, 9).padding(.vertical, 5)
+        .background(Capsule().fill(.black.opacity(0.42)))
+        .overlay(Capsule().strokeBorder(.white.opacity(0.25), lineWidth: 0.5))
+    }
+
+    // MARK: - Details
+
+    @ViewBuilder
+    private func details(product: ProductDetail) -> some View {
+        VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
+            // Price row
+            HStack(alignment: .firstTextBaseline, spacing: DeliceSpacing.sm) {
+                Text(product.price.formatted(.currency(code: product.currency).precision(.fractionLength(0...2))))
+                    .font(DeliceTypography.displayBold(size: 30))
+                    .foregroundStyle(DeliceColors.brandPrimaryText)
+                    .monospacedDigit()
+                if let g = product.weightGrams {
+                    Text("· \(g)g")
+                        .font(DeliceTypography.body(size: 14))
+                        .foregroundStyle(DeliceColors.mutedFG)
+                }
+                Spacer()
+            }
+
+            if let s = product.shortDescription, !s.isEmpty {
+                Text(s)
+                    .font(DeliceTypography.body(size: 16))
+                    .italic()
+                    .foregroundStyle(DeliceColors.secondaryFG)
+            }
+
+            if let desc = product.description, !desc.isEmpty {
+                VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
+                    sectionEyebrow(String(localized: "shop.aboutEyebrow",
+                                          defaultValue: "ABOUT"))
+                    Text(desc)
+                        .font(DeliceTypography.body(size: 15))
+                        .foregroundStyle(DeliceColors.foreground)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+
+            if !product.allergens.isEmpty {
+                VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
+                    sectionEyebrow(String(localized: "shop.allergens",
+                                          defaultValue: "ALLERGENS"))
+                    FlowChips(values: product.allergens.map { $0.capitalized })
+                }
+                .padding(DeliceSpacing.md)
+                .background(DeliceColors.cardSurface)
+                .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.lg))
             }
         }
-        .background(DeliceColors.background)
-        .task { await viewModel.load() }
+        .padding(DeliceSpacing.lg)
+        .padding(.bottom, DeliceSpacing.md)
+    }
+
+    @ViewBuilder
+    private func sectionEyebrow(_ text: String) -> some View {
+        HStack(spacing: 8) {
+            Rectangle()
+                .fill(DeliceColors.brandAccent)
+                .frame(width: 18, height: 1.5)
+            Text(text)
+                .font(DeliceTypography.bodySemibold(size: 11))
+                .foregroundStyle(DeliceColors.brandAccent)
+                .tracking(2.5)
+        }
+    }
+
+    // MARK: - Sticky CTA
+
+    @ViewBuilder
+    private func stickyCTA(product: ProductDetail) -> some View {
+        VStack(spacing: 0) {
+            Divider().opacity(0.4)
+            HStack(spacing: DeliceSpacing.md) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(String(localized: "shop.priceLabel", defaultValue: "Price"))
+                        .font(DeliceTypography.body(size: 10))
+                        .tracking(1.5)
+                        .foregroundStyle(DeliceColors.mutedFG)
+                    Text(product.price.formatted(.currency(code: product.currency).precision(.fractionLength(0...2))))
+                        .font(DeliceTypography.displayBold(size: 20))
+                        .foregroundStyle(DeliceColors.brandPrimaryText)
+                        .monospacedDigit()
+                }
+
+                Spacer(minLength: DeliceSpacing.md)
+
+                Button {
+                    addCurrentToCart(product)
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: showAdded ? "checkmark" : "bag.badge.plus")
+                            .accessibilityHidden(true)
+                        Text(showAdded
+                             ? String(localized: "shop.addedToast", defaultValue: "Added")
+                             : String(localized: "shop.addToCart", defaultValue: "Add to cart"))
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(DeliceButtonStyle.primary)
+                .frame(minWidth: 160)
+                .disabled(product.availability == .outOfStock)
+            }
+            .padding(.horizontal, DeliceSpacing.lg)
+            .padding(.vertical, DeliceSpacing.md)
+            .background(.ultraThinMaterial)
+        }
     }
 
     /// Adapts the full `ProductDetail` into a `ProductSummary` so the same
@@ -135,10 +267,53 @@ public struct ProductDetailView: View {
             weightGrams: product.weightGrams
         )
         cart.add(summary)
-        withAnimation { showAdded = true }
+        withAnimation(.easeOut(duration: 0.2)) { showAdded = true }
         Task {
             try? await Task.sleep(nanoseconds: 1_500_000_000)
-            withAnimation { showAdded = false }
+            withAnimation(.easeOut(duration: 0.2)) { showAdded = false }
+        }
+    }
+
+    // MARK: - Loading skeleton
+
+    @ViewBuilder
+    private var loadingState: some View {
+        VStack(spacing: DeliceSpacing.lg) {
+            Rectangle()
+                .fill(DeliceColors.cardSurface)
+                .aspectRatio(1, contentMode: .fit)
+            VStack(alignment: .leading, spacing: 10) {
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(DeliceColors.foreground.opacity(0.12))
+                    .frame(height: 28)
+                    .padding(.trailing, 80)
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(DeliceColors.foreground.opacity(0.08))
+                    .frame(height: 14)
+                    .padding(.trailing, 120)
+                RoundedRectangle(cornerRadius: 4)
+                    .fill(DeliceColors.foreground.opacity(0.08))
+                    .frame(height: 14)
+                    .padding(.trailing, 40)
+            }
+            .padding(.horizontal, DeliceSpacing.lg)
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// Simple horizontal-wrapping chip row. Lightweight version — no need for the
+/// generic FlowLayout machinery for a small allergen list.
+private struct FlowChips: View {
+    let values: [String]
+    var body: some View {
+        HStack(spacing: 6) {
+            ForEach(values, id: \.self) { value in
+                Text(value)
+                    .font(DeliceTypography.body(size: 12))
+                    .padding(.horizontal, 10).padding(.vertical, 5)
+                    .background(Capsule().fill(DeliceColors.brandAccent.opacity(0.18)))
+            }
         }
     }
 }

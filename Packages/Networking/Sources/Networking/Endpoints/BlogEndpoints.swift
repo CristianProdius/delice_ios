@@ -1,21 +1,20 @@
 import Foundation
 
 public enum BlogEndpoints {
-    public static func latest(locale: String, limit: Int = 1) -> APIEndpoint {
+    /// `GET /api/mobile/posts?locale={locale}` — up to 50 most recent posts, sorted by createdAt desc.
+    public static func list(locale: String) -> APIEndpoint {
         APIEndpoint(
-            path: "/api/mobile/blog/latest",
+            path: "/api/mobile/posts",
             method: .get,
-            query: [
-                URLQueryItem(name: "locale", value: locale),
-                URLQueryItem(name: "limit", value: String(limit))
-            ],
+            query: [URLQueryItem(name: "locale", value: locale)],
             requiresAuth: false
         )
     }
 
+    /// `GET /api/mobile/posts/{slug}?locale={locale}`
     public static func detail(slug: String, locale: String) -> APIEndpoint {
         APIEndpoint(
-            path: "/api/mobile/blog/\(slug)",
+            path: "/api/mobile/posts/\(slug)",
             method: .get,
             query: [URLQueryItem(name: "locale", value: locale)],
             requiresAuth: false

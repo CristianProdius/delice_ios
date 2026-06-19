@@ -19,6 +19,12 @@ public final class AuthViewModel {
 
     public var isGoogleConfigured: Bool { googleClientID != nil }
 
+    /// Google Sign-In is hidden until the backend exposes `POST /api/mobile/auth/google`.
+    /// The delice backend currently ships only Apple + email auth, so showing the
+    /// button would route users to a 404. Flip this to `isGoogleConfigured` once the
+    /// mobile Google OAuth route lands.
+    public var isGoogleSignInAvailable: Bool { false }
+
     public init(service: AuthServicing, session: SessionStore, googleClientID: String? = nil) {
         self.service = service
         self.session = session

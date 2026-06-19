@@ -19,6 +19,7 @@
 		39FC21DB5AF643EBBD8A2774 /* FlatTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B5A4802C6464B598DF25890 /* FlatTabBar.swift */; };
 		135BD9FB749F431CA8B7168F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 380C19D77AE740B590B37F88 /* Assets.xcassets */; };
 		D94C0C591AA14F68835F2ED6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 962799530E0949D1999E6F07 /* Localizable.xcstrings */; };
+		A1B2C3D4E5F60718293A4B5C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = F1E2D3C4B5A69788796A5B4C /* PrivacyInfo.xcprivacy */; };
 		290368B938C34B1BB96D4A4E /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = DC5B0271B7444F3285BF5628 /* DesignSystem */; };
 		F6732A3AA3454E119D84E5B2 /* Networking in Frameworks */ = {isa = PBXBuildFile; productRef = 5C056D7FB3584C4AA9B2C436 /* Networking */; };
 		93A4E33AE31B4C1D8E78F30D /* AppCore in Frameworks */ = {isa = PBXBuildFile; productRef = 0862E13671C04C67B4CB9F8F /* AppCore */; };
@@ -44,6 +45,7 @@
 		1B5A4802C6464B598DF25890 /* FlatTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlatTabBar.swift; sourceTree = "<group>"; };
 		380C19D77AE740B590B37F88 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		962799530E0949D1999E6F07 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		F1E2D3C4B5A69788796A5B4C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		7F1711127739400986D50939 /* Delice.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Delice.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -92,6 +94,7 @@
 				A9E337B6C49F42A8A14D3B09 /* Tabs */,
 				380C19D77AE740B590B37F88 /* Assets.xcassets */,
 				962799530E0949D1999E6F07 /* Localizable.xcstrings */,
+				F1E2D3C4B5A69788796A5B4C /* PrivacyInfo.xcprivacy */,
 				7F1711127739400986D50939 /* Delice.entitlements */,
 			);
 			path = Delice;
@@ -195,6 +198,7 @@
 			files = (
 				135BD9FB749F431CA8B7168F /* Assets.xcassets in Resources */,
 				D94C0C591AA14F68835F2ED6 /* Localizable.xcstrings in Resources */,
+				A1B2C3D4E5F60718293A4B5C /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -351,7 +355,7 @@
 				DEVELOPMENT_TEAM = 37LM4S5FPP;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Delice;
+				INFOPLIST_KEY_CFBundleDisplayName = "Délice";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -362,7 +366,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.prodius.delice;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -385,7 +389,7 @@
 				DEVELOPMENT_TEAM = 37LM4S5FPP;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = Delice;
+				INFOPLIST_KEY_CFBundleDisplayName = "Délice";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -396,7 +400,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.1.0;
+				MARKETING_VERSION = 1.0.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.prodius.delice;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

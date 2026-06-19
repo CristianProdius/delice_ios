@@ -10,24 +10,20 @@ struct MainTabView: View {
     }
 
     var body: some View {
-        ZStack(alignment: .bottom) {
-            Group {
-                switch selectedTab {
-                case .learning:
-                    LearningTab(
-                        switchToCatalog: { selectedTab = .catalog },
-                        switchToChat: { selectedTab = .chat }
-                    )
-                case .shop:    ShopTab()
-                case .catalog: CatalogTab()
-                case .chat:    ChatTab()
-                case .profile: ProfileTab()
-                }
+        Group {
+            switch selectedTab {
+            case .learning:
+                LearningTab(
+                    switchToCatalog: { selectedTab = .catalog },
+                    switchToChat: { selectedTab = .chat }
+                )
+            case .shop:    ShopTab()
+            case .catalog: CatalogTab()
+            case .chat:    ChatTab()
+            case .profile: ProfileTab()
             }
-            .safeAreaInset(edge: .bottom) {
-                Color.clear.frame(height: 60)
-            }
-
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
             FlatTabBar(selectedTab: $selectedTab)
         }
     }

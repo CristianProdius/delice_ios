@@ -19,7 +19,9 @@ public struct ProfileView: View {
             VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
                 PageHeader(
                     title: headerTitle,
-                    subtitle: headerSubtitle
+                    subtitle: headerSubtitle,
+                    avatarInitials: viewModel.user?.initials,
+                    avatarImageURL: viewModel.user?.imageURL
                 )
                 .padding(.top, DeliceSpacing.md)
 

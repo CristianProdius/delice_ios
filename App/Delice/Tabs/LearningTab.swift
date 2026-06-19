@@ -26,6 +26,8 @@ struct LearningTab: View {
                     locale: locale.current.rawValue
                 ),
                 userFirstName: session.user?.firstName,
+                userInitials: session.user?.initials,
+                userImageURL: session.user?.imageURL,
                 onSelect: { enrollment in
                     let next = enrollment.nextLessonId ?? "l1"
                     path.append(Destination.lesson(courseId: enrollment.course.id, lessonId: next))
@@ -34,6 +36,7 @@ struct LearningTab: View {
                 onBlogTap: { blog in
                     path.append(Destination.blogPost(slug: blog.slug))
                 },
+                onCourseTap: { _ in switchToCatalog() },
                 onNotificationTap: { showNotifications = true },
                 aiCard: AnyView(
                     AIAssistantCard {

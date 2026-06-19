@@ -23,13 +23,19 @@ public struct RegisterView: View {
                     headline
                         .padding(.top, DeliceSpacing.xxl)
 
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: 12) {
-                            GoogleSignInButton(variant: .compact) { handleGoogleTap() }
-                            appleButton
-                        }
-                        VStack(spacing: 12) {
-                            GoogleSignInButton(variant: .full) { handleGoogleTap() }
+                    Group {
+                        if viewModel.isGoogleSignInAvailable {
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: 12) {
+                                    GoogleSignInButton(variant: .compact) { handleGoogleTap() }
+                                    appleButton
+                                }
+                                VStack(spacing: 12) {
+                                    GoogleSignInButton(variant: .full) { handleGoogleTap() }
+                                    appleButton
+                                }
+                            }
+                        } else {
                             appleButton
                         }
                     }

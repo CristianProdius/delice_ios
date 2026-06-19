@@ -3,10 +3,27 @@ import DesignSystem
 
 struct DashboardHeader: View {
     let firstName: String?
+    let initials: String?
+    let imageURL: URL?
     var onNotificationTap: () -> Void = {}
 
+    init(firstName: String?,
+         initials: String? = nil,
+         imageURL: URL? = nil,
+         onNotificationTap: @escaping () -> Void = {}) {
+        self.firstName = firstName
+        self.initials = initials
+        self.imageURL = imageURL
+        self.onNotificationTap = onNotificationTap
+    }
+
     var body: some View {
-        PageHeader(title: greeting, subtitle: subtitle) {
+        PageHeader(
+            title: greeting,
+            subtitle: subtitle,
+            avatarInitials: initials,
+            avatarImageURL: imageURL
+        ) {
             HeaderIconButton(
                 systemName: "bell.fill",
                 accessibilityLabel: String(localized: "dashboard.notifications",
@@ -32,8 +49,8 @@ struct DashboardHeader: View {
 
 #Preview {
     VStack(spacing: 24) {
-        DashboardHeader(firstName: "Maria")
-        DashboardHeader(firstName: nil)
+        DashboardHeader(firstName: "Maria", initials: "MI")
+        DashboardHeader(firstName: nil, initials: nil)
     }
     .padding()
     .background(DeliceColors.background)

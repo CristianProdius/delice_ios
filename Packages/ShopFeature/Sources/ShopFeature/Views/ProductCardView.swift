@@ -119,7 +119,7 @@ public struct ProductCardView: View {
                 .tracking(0.4)
         }
         .padding(.horizontal, 7).padding(.vertical, 4)
-        .background(Capsule().fill(.white.opacity(0.95)))
+        .background(Capsule().fill(DeliceColors.cardSurface.opacity(0.95)))
     }
 
     private var availabilityDisplay: (String, Color) {

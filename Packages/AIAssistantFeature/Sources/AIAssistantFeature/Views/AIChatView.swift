@@ -10,26 +10,34 @@ public struct AIChatView: View {
     }
 
     public var body: some View {
-        VStack(spacing: 0) {
-            messageList
-            inputBar
-        }
-        .background(DeliceColors.background.ignoresSafeArea())
-        .navigationTitle(String(localized: "ai.title", defaultValue: "Délice AI"))
-        #if os(iOS)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                HStack(spacing: 6) {
-                    Image(systemName: "sparkles")
-                        .foregroundStyle(DeliceColors.brandAccent)
-                    Text(String(localized: "ai.title", defaultValue: "Délice AI"))
-                        .font(DeliceTypography.bodySemibold(size: 15))
-                        .foregroundStyle(DeliceColors.brandPrimaryText)
+        messageList
+            .background(DeliceColors.background.ignoresSafeArea())
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                inputBar
+            }
+            .navigationTitle(String(localized: "ai.title", defaultValue: "Délice AI"))
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "sparkles")
+                            .foregroundStyle(DeliceColors.brandAccent)
+                        Text(String(localized: "ai.title", defaultValue: "Délice AI"))
+                            .font(DeliceTypography.bodySemibold(size: 15))
+                            .foregroundStyle(DeliceColors.brandPrimaryText)
+                    }
+                }
+                ToolbarItem(placement: .keyboard) {
+                    HStack {
+                        Spacer()
+                        Button(String(localized: "common.done", defaultValue: "Done")) {
+                            inputFocused = false
+                        }
+                    }
                 }
             }
-        }
-        #endif
+            #endif
     }
 
     @ViewBuilder
@@ -97,6 +105,8 @@ public struct AIChatView: View {
                     .frame(width: 40, height: 40)
                     .background(Circle().fill(DeliceColors.brandPrimary))
             }
+            .frame(minWidth: 44, minHeight: 44)   // 44pt HIG touch target; glyph circle stays 40pt
+            .contentShape(Rectangle())
             .disabled(viewModel.input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || viewModel.isThinking)
             .opacity((viewModel.input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || viewModel.isThinking) ? 0.5 : 1.0)
             .accessibilityLabel(Text(String(localized: "ai.send", defaultValue: "Send")))

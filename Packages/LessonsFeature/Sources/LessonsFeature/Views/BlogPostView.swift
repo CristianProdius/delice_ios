@@ -44,7 +44,7 @@ public struct BlogPostView: View {
             ScrollView {
                 if let post = viewModel.post {
                     VStack(spacing: 0) {
-                        heroImage(url: post.imageURL, width: width)
+                        heroImage(url: post.coverImageURL, width: width)
 
                         VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
                             metaRow(post: post)
@@ -54,17 +54,19 @@ public struct BlogPostView: View {
                                 .foregroundStyle(DeliceColors.brandPrimaryText)
                                 .fixedSize(horizontal: false, vertical: true)
 
-                            Text(post.excerpt)
-                                .font(DeliceTypography.body(size: 16))
-                                .italic()
-                                .foregroundStyle(DeliceColors.secondaryFG)
-                                .fixedSize(horizontal: false, vertical: true)
+                            if let excerpt = post.excerpt, !excerpt.isEmpty {
+                                Text(excerpt)
+                                    .font(DeliceTypography.body(size: 16))
+                                    .italic()
+                                    .foregroundStyle(DeliceColors.secondaryFG)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
 
                             Rectangle()
                                 .fill(DeliceColors.brandAccent)
                                 .frame(width: 32, height: 2)
 
-                            ForEach(Array(post.bodyParagraphs.enumerated()), id: \.offset) { _, paragraph in
+                            ForEach(Array(post.paragraphs.enumerated()), id: \.offset) { _, paragraph in
                                 Text(paragraph)
                                     .font(DeliceTypography.body(size: 16))
                                     .foregroundStyle(DeliceColors.foreground)
@@ -125,19 +127,15 @@ public struct BlogPostView: View {
                     .tracking(2)
                     .foregroundStyle(DeliceColors.brandAccent)
             }
-            if let mins = post.readingMinutes {
-                Text("·").foregroundStyle(DeliceColors.mutedFG)
-                Text("^[\(mins) min read](inflect: true)")
-                    .font(DeliceTypography.body(size: 11))
-                    .foregroundStyle(DeliceColors.mutedFG)
-            }
+            Text("·").foregroundStyle(DeliceColors.mutedFG)
+            Text("^[\(post.readingMinutes) min read](inflect: true)")
+                .font(DeliceTypography.body(size: 11))
+                .foregroundStyle(DeliceColors.mutedFG)
             Spacer()
-            if let author = post.authorName {
-                Text(author)
-                    .font(DeliceTypography.body(size: 11))
-                    .italic()
-                    .foregroundStyle(DeliceColors.mutedFG)
-            }
+            Text(post.author)
+                .font(DeliceTypography.body(size: 11))
+                .italic()
+                .foregroundStyle(DeliceColors.mutedFG)
         }
     }
 }

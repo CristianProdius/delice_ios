@@ -170,6 +170,8 @@ struct CartLineRow: View {
                         Image(systemName: "trash")
                             .font(.system(size: 13))
                             .foregroundStyle(DeliceColors.mutedFG)
+                            .frame(minWidth: 44, minHeight: 44)
+                            .contentShape(Rectangle())
                     }
                     .accessibilityLabel(Text(String(localized: "cart.remove", defaultValue: "Remove")))
                 }
@@ -193,7 +195,12 @@ struct CartLineRow: View {
                 .foregroundStyle(DeliceColors.brandPrimaryText)
                 .frame(width: 24, height: 24)
                 .background(Circle().fill(DeliceColors.brandAccent.opacity(0.2)))
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(Text(systemName == "plus"
+                                 ? String(localized: "cart.increment", defaultValue: "Increase quantity")
+                                 : String(localized: "cart.decrement", defaultValue: "Decrease quantity")))
     }
 }

@@ -5,9 +5,12 @@ import Networking
 public struct DashboardView: View {
     @Bindable var viewModel: DashboardViewModel
     var userFirstName: String?
+    var userInitials: String?
+    var userImageURL: URL?
     public var onSelect: (EnrolledCourse) -> Void
     public var onBrowseCatalog: () -> Void
     public var onBlogTap: (BlogPostSummary) -> Void
+    public var onCourseTap: (CourseSummary) -> Void
     public var onNotificationTap: () -> Void
     /// Optional slot for a feature card injected from the app target (e.g. AI assistant).
     /// Kept as `AnyView?` to avoid coupling LessonsFeature to higher-level feature modules.
@@ -15,16 +18,22 @@ public struct DashboardView: View {
 
     public init(viewModel: DashboardViewModel,
                 userFirstName: String?,
+                userInitials: String? = nil,
+                userImageURL: URL? = nil,
                 onSelect: @escaping (EnrolledCourse) -> Void,
                 onBrowseCatalog: @escaping () -> Void,
                 onBlogTap: @escaping (BlogPostSummary) -> Void = { _ in },
+                onCourseTap: @escaping (CourseSummary) -> Void = { _ in },
                 onNotificationTap: @escaping () -> Void = {},
                 aiCard: AnyView? = nil) {
         self.viewModel = viewModel
         self.userFirstName = userFirstName
+        self.userInitials = userInitials
+        self.userImageURL = userImageURL
         self.onSelect = onSelect
         self.onBrowseCatalog = onBrowseCatalog
         self.onBlogTap = onBlogTap
+        self.onCourseTap = onCourseTap
         self.onNotificationTap = onNotificationTap
         self.aiCard = aiCard
     }
@@ -38,6 +47,8 @@ public struct DashboardView: View {
                 VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
                     DashboardHeader(
                         firstName: userFirstName,
+                        initials: userInitials,
+                        imageURL: userImageURL,
                         onNotificationTap: onNotificationTap
                     )
                     .padding(.top, DeliceSpacing.md)
@@ -139,30 +150,144 @@ public struct DashboardView: View {
         .padding(.top, DeliceSpacing.xxl)
     }
 
+    @ViewBuilder
     private var emptyState: some View {
-        VStack(spacing: DeliceSpacing.md) {
-            Image(systemName: "graduationcap")
-                .font(.system(size: 44))
-                .foregroundStyle(DeliceColors.brandAccent)
-                .accessibilityHidden(true)
-            Text(String(localized: "dashboard.noCoursesTitle",
-                        defaultValue: "No courses yet"))
-                .font(DeliceTypography.displayBold(size: 22))
-                .foregroundStyle(DeliceColors.brandPrimaryText)
-            Text(String(localized: "dashboard.noCourses",
-                        defaultValue: "Enroll in your first course to start your chocolate journey."))
-                .font(DeliceTypography.body())
-                .foregroundStyle(DeliceColors.secondaryFG)
-                .multilineTextAlignment(.center)
-            Button(String(localized: "dashboard.browseCourses",
-                          defaultValue: "Browse courses")) {
-                onBrowseCatalog()
+        VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
+            VStack(spacing: DeliceSpacing.sm) {
+                Image(systemName: "graduationcap")
+                    .font(.system(size: 38))
+                    .foregroundStyle(DeliceColors.brandAccent)
+                    .accessibilityHidden(true)
+                Text(String(localized: "dashboard.noCoursesTitle",
+                            defaultValue: "Start your chocolate journey"))
+                    .font(DeliceTypography.displayBold(size: 22))
+                    .foregroundStyle(DeliceColors.brandPrimaryText)
+                    .multilineTextAlignment(.center)
+                Text(String(localized: "dashboard.noCourses",
+                            defaultValue: "Browse courses below or read from the journal while you decide."))
+                    .font(DeliceTypography.body())
+                    .foregroundStyle(DeliceColors.secondaryFG)
+                    .multilineTextAlignment(.center)
+                Button(String(localized: "dashboard.browseCourses",
+                              defaultValue: "Browse courses")) {
+                    onBrowseCatalog()
+                }
+                .buttonStyle(DeliceButtonStyle.primary)
+                .padding(.top, DeliceSpacing.xs)
             }
-            .buttonStyle(DeliceButtonStyle.primary)
-            .padding(.top, DeliceSpacing.sm)
+            .frame(maxWidth: .infinity)
+            .padding(.top, DeliceSpacing.lg)
+
+            if let aiCard { aiCard }
+
+            if !viewModel.discoverCourses.isEmpty {
+                discoverSection
+            }
+
+            if !viewModel.recentBlogs.isEmpty {
+                journalSection
+            }
         }
-        .frame(maxWidth: .infinity)
-        .padding(.top, DeliceSpacing.xxl)
-        .padding(.horizontal, DeliceSpacing.lg)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var discoverSection: some View {
+        VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
+            sectionEyebrow(String(localized: "dashboard.discoverEyebrow",
+                                  defaultValue: "DISCOVER"))
+            Text(String(localized: "dashboard.popularCourses",
+                        defaultValue: "Popular courses"))
+                .font(DeliceTypography.displayBold(size: 20))
+                .foregroundStyle(DeliceColors.brandPrimaryText)
+
+            LazyVStack(spacing: DeliceSpacing.sm) {
+                ForEach(viewModel.discoverCourses) { course in
+                    Button { onCourseTap(course) } label: {
+                        DiscoverCourseRow(course: course)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private var journalSection: some View {
+        VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
+            sectionEyebrow(String(localized: "dashboard.journalEyebrow",
+                                  defaultValue: "FROM THE JOURNAL"))
+            Text(String(localized: "dashboard.recentReads",
+                        defaultValue: "Recent reads"))
+                .font(DeliceTypography.displayBold(size: 20))
+                .foregroundStyle(DeliceColors.brandPrimaryText)
+            LazyVStack(spacing: DeliceSpacing.sm) {
+                ForEach(viewModel.recentBlogs) { post in
+                    FeaturedBlogCard(post: post) { onBlogTap(post) }
+                }
+            }
+        }
+    }
+
+    private func sectionEyebrow(_ text: String) -> some View {
+        HStack(spacing: 8) {
+            Rectangle()
+                .fill(DeliceColors.brandAccent)
+                .frame(width: 18, height: 1.5)
+            Text(text)
+                .font(DeliceTypography.bodySemibold(size: 11))
+                .foregroundStyle(DeliceColors.brandAccent)
+                .tracking(2.5)
+        }
+    }
+}
+
+private struct DiscoverCourseRow: View {
+    let course: CourseSummary
+
+    var body: some View {
+        HStack(spacing: DeliceSpacing.md) {
+            AsyncImage(url: course.imageURL) { phase in
+                Group {
+                    switch phase {
+                    case .success(let img): img.resizable().scaledToFill()
+                    case .empty, .failure:
+                        LinearGradient(
+                            colors: [DeliceColors.brandAccent.opacity(0.4), DeliceColors.brandPrimary],
+                            startPoint: .topLeading, endPoint: .bottomTrailing
+                        )
+                    @unknown default: DeliceColors.cardSurface
+                    }
+                }
+            }
+            .frame(width: 64, height: 64)
+            .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.md))
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(course.title)
+                    .font(DeliceTypography.bodySemibold(size: 14))
+                    .foregroundStyle(DeliceColors.brandPrimaryText)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let s = course.shortDescription {
+                    Text(s)
+                        .font(DeliceTypography.body(size: 11))
+                        .foregroundStyle(DeliceColors.secondaryFG)
+                        .lineLimit(1)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            Image(systemName: "chevron.right")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(DeliceColors.mutedFG)
+                .accessibilityHidden(true)
+        }
+        .padding(DeliceSpacing.sm + 2)
+        .background(DeliceColors.cardSurface)
+        .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.lg))
+        .overlay(
+            RoundedRectangle(cornerRadius: DeliceRadius.lg)
+                .strokeBorder(DeliceColors.foreground.opacity(0.06), lineWidth: 1)
+        )
     }
 }

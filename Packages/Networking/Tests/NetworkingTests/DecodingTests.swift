@@ -39,4 +39,44 @@ final class DecodingTests: XCTestCase {
         XCTAssertEqual(q.questions.first?.options.count, 2)
         XCTAssertEqual(q.questions.first?.questionType, .single)
     }
+
+    // The backend omits question/option `id` when the source has none
+    // (apps/product/src/lib/mobile/content.ts). Decoding must not fail; the id
+    // falls back to the prompt/label so Identifiable stays stable.
+    func testQuizDecodesWithMissingIds() throws {
+        let json = #"""
+        {
+          "enabled": true, "title": "Check", "passingScore": 70,
+          "questions": [{
+            "prompt": "Cocoa origin?", "questionType": "multiple",
+            "options": [
+              {"label": "Africa", "isCorrect": true},
+              {"label": "Asia", "isCorrect": false}
+            ],
+            "explanation": null
+          }]
+        }
+        """#
+        let q = try JSONDecoder().decode(LessonQuiz.self, from: Data(json.utf8))
+        let question = try XCTUnwrap(q.questions.first)
+        XCTAssertEqual(question.id, "Cocoa origin?")
+        XCTAssertEqual(question.options.first?.id, "Africa")
+        XCTAssertNil(question.explanation)
+    }
+
+    // The backend sends `category: null` for products whose category can't be
+    // resolved to a slug. A non-optional String would crash decoding.
+    func testProductSummaryDecodesNullCategory() throws {
+        let json = #"""
+        {
+          "id": "p1", "name": "70% Bar", "slug": "70-bar",
+          "shortDescription": "Dark", "price": 9.5, "currency": "MDL",
+          "category": null, "featured": false, "availability": "in_stock",
+          "imageURL": null, "weightGrams": 70
+        }
+        """#
+        let product = try JSONDecoder().decode(ProductSummary.self, from: Data(json.utf8))
+        XCTAssertNil(product.category)
+        XCTAssertEqual(product.availability, .inStock)
+    }
 }

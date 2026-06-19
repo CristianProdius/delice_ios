@@ -5,66 +5,77 @@ import UIKit
 import AppKit
 #endif
 
-/// Default user-avatar placeholder image (240x240 portrait photo from Unsplash, bundled).
-/// Renders inside a circular crop. Use as the avatar slot in headers until the user
-/// has a real profile image URL on `session.user.image`.
+/// Avatar slot used in headers.
+/// Priority: remote image (if `imageURL` is set) → initials (if `initials` is non-empty) → person icon.
+/// The visual is always a circle with a brand-accent border.
 public struct DefaultAvatar: View {
     public let size: CGFloat
+    public let imageURL: URL?
+    public let initials: String?
 
-    public init(size: CGFloat = 36) {
+    public init(size: CGFloat = 36, imageURL: URL? = nil, initials: String? = nil) {
         self.size = size
+        self.imageURL = imageURL
+        self.initials = initials
     }
 
     public var body: some View {
-        if let image = Self.cachedImage {
-            image
-                .resizable()
-                .scaledToFill()
-                .frame(width: size, height: size)
-                .clipShape(Circle())
-                .overlay(
-                    Circle().strokeBorder(DeliceColors.brandAccent.opacity(0.45), lineWidth: 1)
-                )
-        } else {
-            fallback
-        }
-    }
-
-    private static let cachedImage: Image? = {
-        guard let url = Bundle.module.url(forResource: "default-avatar", withExtension: "jpg"),
-              let data = try? Data(contentsOf: url) else { return nil }
-        #if canImport(UIKit)
-        guard let ui = UIImage(data: data) else { return nil }
-        return Image(uiImage: ui)
-        #elseif canImport(AppKit)
-        guard let ns = NSImage(data: data) else { return nil }
-        return Image(nsImage: ns)
-        #else
-        return nil
-        #endif
-    }()
-
-    @ViewBuilder
-    private var fallback: some View {
-        ZStack {
-            Circle().fill(DeliceColors.brandAccent.opacity(0.25))
-            Image(systemName: "person.fill")
-                .font(.system(size: size * 0.45, weight: .medium))
-                .foregroundStyle(DeliceColors.brandPrimaryText.opacity(0.85))
+        Group {
+            if let imageURL {
+                AsyncImage(url: imageURL) { phase in
+                    switch phase {
+                    case .success(let img):
+                        img.resizable().scaledToFill()
+                    case .empty, .failure:
+                        initialsOrIcon
+                    @unknown default:
+                        initialsOrIcon
+                    }
+                }
+            } else {
+                initialsOrIcon
+            }
         }
         .frame(width: size, height: size)
+        .clipShape(Circle())
         .overlay(
             Circle().strokeBorder(DeliceColors.brandAccent.opacity(0.45), lineWidth: 1)
         )
+    }
+
+    @ViewBuilder
+    private var initialsOrIcon: some View {
+        if let trimmed = initials?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty {
+            ZStack {
+                LinearGradient(
+                    colors: [DeliceColors.brandPrimary, DeliceColors.brandAccent],
+                    startPoint: .topLeading, endPoint: .bottomTrailing
+                )
+                Text(String(trimmed.prefix(2)))
+                    .font(.system(size: size * 0.42, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.white)
+                    .minimumScaleFactor(0.6)
+                    .lineLimit(1)
+                    .accessibilityHidden(true)
+            }
+        } else {
+            ZStack {
+                Circle().fill(DeliceColors.brandAccent.opacity(0.25))
+                Image(systemName: "person.fill")
+                    .font(.system(size: size * 0.45, weight: .medium))
+                    .foregroundStyle(DeliceColors.brandPrimaryText.opacity(0.85))
+                    .accessibilityHidden(true)
+            }
+        }
     }
 }
 
 #Preview {
     HStack(spacing: 16) {
-        DefaultAvatar(size: 28)
-        DefaultAvatar(size: 36)
-        DefaultAvatar(size: 48)
-        DefaultAvatar(size: 64)
+        DefaultAvatar(size: 28, initials: "MI")
+        DefaultAvatar(size: 36, initials: "C")
+        DefaultAvatar(size: 48, initials: nil)
+        DefaultAvatar(size: 64, initials: "AB")
     }
     .padding()
 }

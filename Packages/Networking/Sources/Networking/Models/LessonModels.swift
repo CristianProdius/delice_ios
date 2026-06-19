@@ -58,6 +58,18 @@ public struct QuizQuestion: Codable, Equatable, Identifiable, Sendable {
         self.options = options
         self.explanation = explanation
     }
+
+    // The backend omits `id` when the source question has none. Fall back to the
+    // prompt so the value stays decodable and Identifiable/Equatable stay stable.
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let prompt = try container.decode(String.self, forKey: .prompt)
+        self.prompt = prompt
+        self.id = try container.decodeIfPresent(String.self, forKey: .id) ?? prompt
+        self.questionType = try container.decode(QuizQuestionType.self, forKey: .questionType)
+        self.options = try container.decode([QuizOption].self, forKey: .options)
+        self.explanation = try container.decodeIfPresent(String.self, forKey: .explanation)
+    }
 }
 
 public struct QuizOption: Codable, Equatable, Identifiable, Sendable {
@@ -69,5 +81,15 @@ public struct QuizOption: Codable, Equatable, Identifiable, Sendable {
         self.id = id
         self.label = label
         self.isCorrect = isCorrect
+    }
+
+    // The backend omits `id` when the source option has none. Fall back to the
+    // label so the value stays decodable and Identifiable/Equatable stay stable.
+    public init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let label = try container.decode(String.self, forKey: .label)
+        self.label = label
+        self.id = try container.decodeIfPresent(String.self, forKey: .id) ?? label
+        self.isCorrect = try container.decode(Bool.self, forKey: .isCorrect)
     }
 }

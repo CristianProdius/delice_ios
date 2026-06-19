@@ -24,13 +24,19 @@ public struct LoginView: View {
                     headline
                         .padding(.top, DeliceSpacing.xxl)
 
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: 12) {
-                            GoogleSignInButton(variant: .compact) { handleGoogleTap() }
-                            appleButton
-                        }
-                        VStack(spacing: 12) {
-                            GoogleSignInButton(variant: .full) { handleGoogleTap() }
+                    Group {
+                        if viewModel.isGoogleSignInAvailable {
+                            ViewThatFits(in: .horizontal) {
+                                HStack(spacing: 12) {
+                                    GoogleSignInButton(variant: .compact) { handleGoogleTap() }
+                                    appleButton
+                                }
+                                VStack(spacing: 12) {
+                                    GoogleSignInButton(variant: .full) { handleGoogleTap() }
+                                    appleButton
+                                }
+                            }
+                        } else {
                             appleButton
                         }
                     }
@@ -47,16 +53,14 @@ public struct LoginView: View {
                             kind: .email
                         )
 
+                        // Forgot-password link hidden for 1.0: no backend recovery endpoint yet,
+                        // so it would surface a "coming soon" placeholder (App Review 2.1 risk).
+                        // Restore the `trailingLink:` below once a reset flow exists.
                         AuthFormField(
                             String(localized: "auth.password", defaultValue: "Password"),
                             placeholder: "••••••••",
                             text: $viewModel.password,
-                            kind: .password,
-                            trailingLink: .init(
-                                text: String(localized: "auth.forgotPassword",
-                                             defaultValue: "Forgot password?"),
-                                action: { showForgotPasswordPlaceholder = true }
-                            )
+                            kind: .password
                         )
 
                         if let error = viewModel.errorMessage {
