@@ -15,7 +15,7 @@ public struct AIChatView: View {
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 inputBar
             }
-            .navigationTitle(String(localized: "ai.title", defaultValue: "Délice AI"))
+            .navigationTitle(appString(localized: "ai.title", defaultValue: "Délice AI"))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -23,7 +23,7 @@ public struct AIChatView: View {
                     HStack(spacing: 6) {
                         Image(systemName: "sparkles")
                             .foregroundStyle(DeliceColors.brandAccent)
-                        Text(String(localized: "ai.title", defaultValue: "Délice AI"))
+                        Text(appString(localized: "ai.title", defaultValue: "Délice AI"))
                             .font(DeliceTypography.bodySemibold(size: 15))
                             .foregroundStyle(DeliceColors.brandPrimaryText)
                     }
@@ -31,13 +31,14 @@ public struct AIChatView: View {
                 ToolbarItem(placement: .keyboard) {
                     HStack {
                         Spacer()
-                        Button(String(localized: "common.done", defaultValue: "Done")) {
+                        Button(appString(localized: "common.done", defaultValue: "Done")) {
                             inputFocused = false
                         }
                     }
                 }
             }
             #endif
+            .task { await viewModel.loadContextualPrompts() }
     }
 
     @ViewBuilder
@@ -47,6 +48,9 @@ public struct AIChatView: View {
                 VStack(spacing: DeliceSpacing.sm) {
                     ForEach(viewModel.messages) { msg in
                         AIChatBubble(message: msg).id(msg.id)
+                    }
+                    if viewModel.shouldShowStarterPrompts {
+                        starterPrompts
                     }
                     if viewModel.isThinking {
                         AITypingIndicator().id("typing")
@@ -62,13 +66,13 @@ public struct AIChatView: View {
                 .padding(DeliceSpacing.lg)
             }
             .onChange(of: viewModel.messages.count) { _, _ in
-                withAnimation(.easeOut(duration: 0.2)) {
+                withAnimation(DeliceMotion.standard) {
                     proxy.scrollTo(viewModel.messages.last?.id ?? UUID(), anchor: .bottom)
                 }
             }
             .onChange(of: viewModel.isThinking) { _, isOn in
                 if isOn {
-                    withAnimation(.easeOut(duration: 0.2)) {
+                    withAnimation(DeliceMotion.standard) {
                         proxy.scrollTo("typing", anchor: .bottom)
                     }
                 }
@@ -76,11 +80,52 @@ public struct AIChatView: View {
         }
     }
 
+    private var starterPrompts: some View {
+        VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
+            Text(appString(localized: "ai.tryAsking", defaultValue: "Try asking"))
+                .font(DeliceTypography.bodySemibold(size: 11))
+                .foregroundStyle(DeliceColors.mutedFG)
+                .tracking(1.5)
+
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: DeliceSpacing.sm) {
+                    ForEach(viewModel.visibleStarterPrompts) { prompt in
+                        Button {
+                            inputFocused = false
+                            Task { await viewModel.sendStarterPrompt(prompt) }
+                        } label: {
+                            HStack(spacing: DeliceSpacing.xs) {
+                                Image(systemName: prompt.systemImage)
+                                    .font(DeliceTypography.bodySemibold(size: 12))
+                                    .accessibilityHidden(true)
+                                Text(prompt.title)
+                                    .font(DeliceTypography.bodySemibold(size: 13))
+                            }
+                            .foregroundStyle(DeliceColors.brandPrimaryText)
+                            .padding(.horizontal, DeliceSpacing.md)
+                            .frame(minHeight: 44)
+                            .background(Capsule().fill(DeliceColors.brandAccent.opacity(0.18)))
+                            .overlay(
+                                Capsule().strokeBorder(DeliceColors.brandAccent.opacity(0.32), lineWidth: 1)
+                            )
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(Text(prompt.title))
+                    }
+                }
+            }
+            .scrollClipDisabled()
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, DeliceSpacing.sm)
+        .id("starter-prompts")
+    }
+
     @ViewBuilder
     private var inputBar: some View {
         HStack(spacing: DeliceSpacing.sm) {
             TextField(
-                String(localized: "ai.inputPlaceholder",
+                appString(localized: "ai.inputPlaceholder",
                        defaultValue: "Ask about chocolate, tempering, recipes…"),
                 text: $viewModel.input,
                 axis: .vertical
@@ -100,7 +145,7 @@ public struct AIChatView: View {
                 Task { await viewModel.sendMessage() }
             } label: {
                 Image(systemName: viewModel.isThinking ? "ellipsis" : "arrow.up")
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(DeliceTypography.bodySemibold(size: 16))
                     .foregroundStyle(.white)
                     .frame(width: 40, height: 40)
                     .background(Circle().fill(DeliceColors.brandPrimary))
@@ -109,10 +154,16 @@ public struct AIChatView: View {
             .contentShape(Rectangle())
             .disabled(viewModel.input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || viewModel.isThinking)
             .opacity((viewModel.input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || viewModel.isThinking) ? 0.5 : 1.0)
-            .accessibilityLabel(Text(String(localized: "ai.send", defaultValue: "Send")))
+            .accessibilityLabel(Text(appString(localized: "ai.send", defaultValue: "Send")))
         }
         .padding(.horizontal, DeliceSpacing.lg)
         .padding(.vertical, DeliceSpacing.sm)
-        .background(.ultraThinMaterial)
+        .background(
+            VStack(spacing: 0) {
+                DeliceColors.separator.opacity(0.45).frame(height: 0.5)
+                DeliceColors.background
+            }
+            .ignoresSafeArea()
+        )
     }
 }

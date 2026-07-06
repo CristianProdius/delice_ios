@@ -64,22 +64,45 @@ public struct ChapterAccordionView: View {
 
     @ViewBuilder
     private func lessonRow(chapter: Chapter, lesson: LessonSummary) -> some View {
-        Button { onLessonTap(chapter, lesson) } label: {
-            HStack(spacing: DeliceSpacing.md) {
-                Image(systemName: (isEnrolled || lesson.isPreview) ? "play.circle.fill" : "lock.fill")
-                    .foregroundStyle((isEnrolled || lesson.isPreview) ? DeliceColors.brandPrimaryText : DeliceColors.mutedFG)
-                Text(lesson.title)
-                    .font(DeliceTypography.body(size: 14))
-                    .foregroundStyle(DeliceColors.foreground)
-                Spacer()
-                if let d = lesson.duration {
-                    Text(d).font(DeliceTypography.body(size: 12))
-                        .foregroundStyle(DeliceColors.mutedFG)
-                }
+        let canOpen = isEnrolled || lesson.isPreview
+
+        if canOpen {
+            Button { onLessonTap(chapter, lesson) } label: {
+                lessonRowContent(lesson: lesson, canOpen: canOpen)
             }
             .padding(DeliceSpacing.md)
+            .buttonStyle(.plain)
+            .accessibilityHint(Text(appString(localized: "course.openLessonHint",
+                                           defaultValue: "Open the lesson")))
+        } else {
+            lessonRowContent(lesson: lesson, canOpen: canOpen)
+                .padding(DeliceSpacing.md)
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel(Text("\(lesson.title), \(appString(localized: "course.locked", defaultValue: "Locked"))"))
+                .accessibilityHint(Text(appString(localized: "course.lockedHint",
+                                               defaultValue: "Enroll in the course to unlock this lesson when enrollment is available.")))
         }
-        .buttonStyle(.plain)
-        .disabled(!isEnrolled && !lesson.isPreview)
+    }
+
+    private func lessonRowContent(lesson: LessonSummary, canOpen: Bool) -> some View {
+        HStack(spacing: DeliceSpacing.md) {
+            Image(systemName: canOpen ? "play.circle.fill" : "lock.fill")
+                .font(DeliceTypography.bodySemibold(size: 14))
+                .foregroundStyle(canOpen ? DeliceColors.brandPrimaryText : DeliceColors.mutedFG)
+                .accessibilityHidden(true)
+            Text(lesson.title)
+                .font(DeliceTypography.body(size: 14))
+                .foregroundStyle(DeliceColors.foreground)
+            Spacer()
+            if !canOpen {
+                Text(appString(localized: "course.locked", defaultValue: "Locked"))
+                    .font(DeliceTypography.bodySemibold(size: 11))
+                    .foregroundStyle(DeliceColors.mutedFG)
+            } else if let d = lesson.duration {
+                Text(d)
+                    .font(DeliceTypography.body(size: 12))
+                    .foregroundStyle(DeliceColors.mutedFG)
+            }
+        }
     }
 }

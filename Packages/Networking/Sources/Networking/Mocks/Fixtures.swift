@@ -229,4 +229,70 @@ public enum Fixtures {
             allergens: ["milk", "soy"]
         )
     }
+
+    public static func tasteRecommendations(profile: TasteProfileRequest) -> TasteRecommendationsResponse {
+        TasteRecommendationsResponse(
+            profile: profile,
+            recommendations: [
+                TasteRecommendation(
+                    kind: .course,
+                    id: courseSummaries[0].id,
+                    title: courseSummaries[0].title,
+                    slug: courseSummaries[0].slug,
+                    description: courseSummaries[0].shortDescription,
+                    imageURL: courseSummaries[0].imageURL,
+                    reason: "Matches your \(profile.skillLevel.rawValue) learning level and dark preferences.",
+                    score: 44,
+                    price: courseSummaries[0].price,
+                    currency: nil,
+                    courseType: courseSummaries[0].courseType,
+                    skillLevel: courseSummaries[0].skillLevel
+                ),
+                TasteRecommendation(
+                    kind: .product,
+                    id: productSummaries[0].id,
+                    title: productSummaries[0].name,
+                    slug: productSummaries[0].slug,
+                    description: productSummaries[0].shortDescription,
+                    imageURL: productSummaries[0].imageURL,
+                    reason: "Matches dark flavors and is ready to order.",
+                    score: 12,
+                    price: productSummaries[0].price,
+                    currency: productSummaries[0].currency,
+                    availability: productSummaries[0].availability
+                )
+            ]
+        )
+    }
+
+    public static func aiPrompts(context: AIContext) -> AIPromptResponse {
+        let suggestions: [AIPromptSuggestion]
+        switch context {
+        case .course(let slug):
+            let title = courseSummaries.first(where: { $0.slug == slug })?.title ?? "this course"
+            suggestions = [
+                AIPromptSuggestion(id: "course-fit", title: "Check the fit", prompt: "Is \(title) right for a beginner?"),
+                AIPromptSuggestion(id: "course-tools", title: "Prep the tools", prompt: "What tools should I prepare before starting \(title)?")
+            ]
+        case .product(let slug):
+            let name = productSummaries.first(where: { $0.slug == slug })?.name ?? "this chocolate"
+            suggestions = [
+                AIPromptSuggestion(id: "product-pairing", title: "Pair it well", prompt: "What should I pair with \(name)?"),
+                AIPromptSuggestion(id: "product-tasting", title: "Taste it", prompt: "How should I taste \(name) like a chocolatier?")
+            ]
+        case .cart(let itemSlugs):
+            suggestions = [
+                AIPromptSuggestion(id: "cart-gift", title: "Gift plan", prompt: "Turn this cart into a thoughtful gift: \(itemSlugs.joined(separator: ", ")).")
+            ]
+        case .lesson(_, let lessonId):
+            suggestions = [
+                AIPromptSuggestion(id: "lesson-summary", title: "Explain the lesson", prompt: "Summarize \(lessonId) into three practice steps.")
+            ]
+        case .dashboard, .catalog, .shop:
+            suggestions = [
+                AIPromptSuggestion(id: "starter", title: "Start here", prompt: "Help me choose what to practice next.")
+            ]
+        }
+        return AIPromptResponse(context: context, suggestions: suggestions)
+    }
 }

@@ -22,7 +22,7 @@ struct EnrolledCourseRow: View {
                     )
                     .overlay(
                         Image(systemName: "play.fill")
-                            .font(.system(size: 18))
+                            .font(DeliceTypography.bodySemibold(size: 18))
                             .foregroundStyle(.white.opacity(0.5))
                     )
                 @unknown default:
@@ -40,7 +40,7 @@ struct EnrolledCourseRow: View {
 
                 HStack(spacing: 4) {
                     Image(systemName: "play.rectangle")
-                        .font(.system(size: 10))
+                        .font(DeliceTypography.bodySemibold(size: 11))
                         .foregroundStyle(DeliceColors.mutedFG)
                         .accessibilityHidden(true)
                     Text("\(item.completedLessons)/\(item.totalLessons)")
@@ -59,7 +59,7 @@ struct EnrolledCourseRow: View {
             ProgressRing(progress: item.progressPercent / 100, size: 40)
 
             Image(systemName: "chevron.right")
-                .font(.system(size: 12, weight: .semibold))
+                .font(DeliceTypography.bodySemibold(size: 12))
                 .foregroundStyle(DeliceColors.mutedFG)
                 .accessibilityHidden(true)
         }

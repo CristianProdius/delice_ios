@@ -8,7 +8,7 @@ struct AITypingIndicator: View {
     var body: some View {
         HStack(alignment: .bottom, spacing: 8) {
             Image(systemName: "sparkles")
-                .font(.system(size: 12, weight: .semibold))
+                .font(DeliceTypography.bodySemibold(size: 12))
                 .foregroundStyle(DeliceColors.brandAccent)
                 .padding(.bottom, 8)
                 .accessibilityHidden(true)

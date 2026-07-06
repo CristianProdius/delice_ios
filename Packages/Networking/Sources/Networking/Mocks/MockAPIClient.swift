@@ -46,6 +46,12 @@ public final class MockAPIClient: APIClientProtocol, @unchecked Sendable {
         case let (path, _) where path.hasPrefix("/api/mobile/products/") && path.split(separator: "/").count == 4:
             let slug = String(path.split(separator: "/").last!)
             value = Fixtures.productDetail(slug: slug)
+        case ("/api/mobile/taste-profile/recommendations", .post):
+            let profile = try Self.decodeBody(TasteProfileRequest.self, from: endpoint.body)
+            value = Fixtures.tasteRecommendations(profile: profile)
+        case ("/api/mobile/ai/prompts", .post):
+            let request = try Self.decodeBody(AIPromptRequest.self, from: endpoint.body)
+            value = Fixtures.aiPrompts(context: request.context)
         case let (path, _) where path.contains("/lessons/"):
             let parts = path.split(separator: "/")
             value = Fixtures.lessonDetail(id: String(parts.last!), courseId: String(parts[parts.count - 3]))
@@ -128,6 +134,13 @@ public final class MockAPIClient: APIClientProtocol, @unchecked Sendable {
         let trimmed = firstChunk.filter { $0.isLetter }
         guard !trimmed.isEmpty else { return "Friend" }
         return trimmed.prefix(1).uppercased() + trimmed.dropFirst().lowercased()
+    }
+
+    private static func decodeBody<T: Decodable>(_ type: T.Type, from body: Data?) throws -> T {
+        guard let body else {
+            throw APIError.decoding("MockAPIClient: missing body for \(T.self)")
+        }
+        return try JSONDecoder().decode(type, from: body)
     }
 }
 

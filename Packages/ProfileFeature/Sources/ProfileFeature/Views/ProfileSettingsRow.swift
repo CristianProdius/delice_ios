@@ -18,29 +18,37 @@ struct ProfileSettingsRow<Trailing: View>: View {
     }
 
     var body: some View {
-        Button(action: { action?() }) {
-            HStack(spacing: DeliceSpacing.md) {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 8)
-                        .fill(DeliceColors.brandAccent.opacity(0.18))
-                        .frame(width: 32, height: 32)
-                    Image(systemName: icon)
-                        .font(.system(size: 14))
-                        .foregroundStyle(DeliceColors.brandPrimaryText)
-                        .accessibilityHidden(true)
-                }
-                Text(title)
-                    .font(DeliceTypography.bodyMedium(size: 15))
-                    .foregroundStyle(DeliceColors.foreground)
-                Spacer()
-                trailing
+        if let action {
+            Button(action: action) {
+                rowContent
             }
-            .padding(.vertical, 10)
-            .padding(.horizontal, DeliceSpacing.md)
-            .contentShape(Rectangle())
+            .buttonStyle(.plain)
+        } else {
+            rowContent
         }
-        .buttonStyle(.plain)
-        .disabled(action == nil)
+    }
+
+    private var rowContent: some View {
+        HStack(spacing: DeliceSpacing.md) {
+            ZStack {
+                RoundedRectangle(cornerRadius: DeliceRadius.md)
+                    .fill(DeliceColors.brandAccent.opacity(0.18))
+                    .frame(width: 32, height: 32)
+                Image(systemName: icon)
+                    .font(DeliceTypography.bodyMedium(size: 14))
+                    .foregroundStyle(DeliceColors.brandPrimaryText)
+                    .accessibilityHidden(true)
+            }
+            Text(title)
+                .font(DeliceTypography.bodyMedium(size: 15))
+                .foregroundStyle(DeliceColors.foreground)
+            Spacer()
+            trailing
+        }
+        .padding(.vertical, 10)
+        .padding(.horizontal, DeliceSpacing.md)
+        .contentShape(Rectangle())
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -63,7 +71,7 @@ extension ProfileSettingsRow where Trailing == ValueTrailing {
 struct ChevronTrailing: View {
     var body: some View {
         Image(systemName: "chevron.right")
-            .font(.system(size: 12, weight: .semibold))
+            .font(DeliceTypography.bodySemibold(size: 12))
             .foregroundStyle(DeliceColors.mutedFG)
             .accessibilityHidden(true)
     }

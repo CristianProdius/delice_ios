@@ -26,7 +26,7 @@ struct DashboardHeader: View {
         ) {
             HeaderIconButton(
                 systemName: "bell.fill",
-                accessibilityLabel: String(localized: "dashboard.notifications",
+                accessibilityLabel: appString(localized: "dashboard.notifications",
                                             defaultValue: "Notifications"),
                 action: onNotificationTap
             )
@@ -36,13 +36,13 @@ struct DashboardHeader: View {
     private var greeting: String {
         let name = firstName?.trimmingCharacters(in: .whitespaces) ?? ""
         if name.isEmpty {
-            return String(localized: "dashboard.helloFriend", defaultValue: "Hello, friend")
+            return appString(localized: "dashboard.helloFriend", defaultValue: "Hello, friend")
         }
-        return String(localized: "dashboard.helloName", defaultValue: "Hello, \(name)")
+        return appString(localized: "dashboard.helloName", defaultValue: "Hello, \(name)")
     }
 
     private var subtitle: String {
-        String(localized: "dashboard.subPrompt",
+        appString(localized: "dashboard.subPrompt",
                defaultValue: "What would you like to learn today?")
     }
 }

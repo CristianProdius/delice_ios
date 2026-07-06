@@ -26,7 +26,7 @@ public struct CourseCardView: View {
                             )
                             .overlay(
                                 Image(systemName: "leaf.fill")
-                                    .font(.system(size: 32))
+                                    .font(DeliceTypography.displayBold(size: 30))
                                     .foregroundStyle(.white.opacity(0.22))
                             )
                         @unknown default: DeliceColors.cardSurface
@@ -71,7 +71,7 @@ public struct CourseCardView: View {
                     Spacer()
                     HStack(spacing: 4) {
                         Image(systemName: "play.rectangle")
-                            .font(.system(size: 10))
+                            .font(DeliceTypography.bodySemibold(size: 11))
                             .accessibilityHidden(true)
                         Text("\(course.lessonCount)")
                             .monospacedDigit()
@@ -89,7 +89,7 @@ public struct CourseCardView: View {
             RoundedRectangle(cornerRadius: DeliceRadius.xl)
                 .strokeBorder(DeliceColors.foreground.opacity(0.06), lineWidth: 1)
         )
-        .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 4)
+        .deliceCardShadow()
         .frame(width: width)
     }
 
@@ -110,24 +110,24 @@ public struct CourseCardView: View {
             }
             Text(skillLabel)
                 .font(DeliceTypography.bodySemibold(size: 9))
-                .foregroundStyle(DeliceColors.brandPrimary)
+                .foregroundStyle(DeliceColors.brandPrimaryText)
                 .tracking(0.3)
         }
         .padding(.horizontal, 7).padding(.vertical, 4)
-        .background(Capsule().fill(.white.opacity(0.95)))
+        .background(Capsule().fill(DeliceColors.background.opacity(0.95)))
     }
 
     private var categoryPill: some View {
         Text(categoryLabel.uppercased())
             .font(DeliceTypography.bodySemibold(size: 9))
-            .foregroundStyle(DeliceColors.brandPrimary)
+            .foregroundStyle(DeliceColors.brandPrimaryText)
             .tracking(0.4)
             .padding(.horizontal, 7).padding(.vertical, 4)
             .background(
-                Capsule().fill(LinearGradient(
-                    colors: [DeliceColors.amberGradientStart, DeliceColors.amberGradientEnd],
-                    startPoint: .leading, endPoint: .trailing
-                ))
+                Capsule().fill(DeliceColors.background.opacity(0.95))
+            )
+            .overlay(
+                Capsule().strokeBorder(DeliceColors.brandAccent.opacity(0.55), lineWidth: 1)
             )
     }
 

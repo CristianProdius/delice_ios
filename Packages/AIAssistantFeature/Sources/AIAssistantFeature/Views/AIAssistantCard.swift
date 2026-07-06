@@ -30,20 +30,21 @@ public struct AIAssistantCard: View {
 
                 // Decorative sparkles
                 Image(systemName: "sparkle")
-                    .font(.system(size: 18))
+                    .font(DeliceTypography.bodySemibold(size: 18))
                     .foregroundStyle(DeliceColors.brandAccent.opacity(0.35))
                     .rotationEffect(.degrees(-12))
                     .offset(x: 24, y: 20)
                     .accessibilityHidden(true)
                 Image(systemName: "sparkle")
-                    .font(.system(size: 10))
+                    .font(DeliceTypography.bodySemibold(size: 11))
                     .foregroundStyle(DeliceColors.brandAccent.opacity(0.45))
                     .offset(x: 56, y: 38)
                     .accessibilityHidden(true)
 
                 // Large hero sparkle on the right
                 Image(systemName: "sparkles")
-                    .font(.system(size: 78))
+                    .font(DeliceTypography.displayBold(size: 30))
+                    .imageScale(.large)
                     .foregroundStyle(
                         LinearGradient(
                             colors: [
@@ -62,24 +63,24 @@ public struct AIAssistantCard: View {
                 VStack(alignment: .leading, spacing: DeliceSpacing.md) {
                     HStack(spacing: 6) {
                         Image(systemName: "sparkle")
-                            .font(.system(size: 10))
+                            .font(DeliceTypography.bodySemibold(size: 11))
                             .foregroundStyle(DeliceColors.brandAccent)
                             .accessibilityHidden(true)
-                        Text(String(localized: "ai.eyebrow",
+                        Text(appString(localized: "ai.eyebrow",
                                     defaultValue: "DÉLICE AI"))
                             .font(DeliceTypography.bodySemibold(size: 11))
                             .foregroundStyle(DeliceColors.brandAccent)
                             .tracking(2)
                     }
 
-                    Text(String(localized: "ai.cardTitle",
+                    Text(appString(localized: "ai.cardTitle",
                                 defaultValue: "Your chocolate companion"))
                         .font(DeliceTypography.displayBold(size: 22))
                         .foregroundStyle(DeliceColors.brandPrimaryText)
                         .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
 
-                    Text(String(localized: "ai.cardDescription",
+                    Text(appString(localized: "ai.cardDescription",
                                 defaultValue: "Ask about recipes, tempering tips, origin notes, or translate tasting notes into any language."))
                         .font(DeliceTypography.body(size: 13))
                         .foregroundStyle(DeliceColors.secondaryFG)
@@ -88,9 +89,9 @@ public struct AIAssistantCard: View {
 
                     HStack(spacing: 6) {
                         Image(systemName: "wand.and.stars")
-                            .font(.system(size: 12, weight: .semibold))
+                            .font(DeliceTypography.bodySemibold(size: 12))
                             .accessibilityHidden(true)
-                        Text(String(localized: "ai.askNow", defaultValue: "Ask now"))
+                        Text(appString(localized: "ai.askNow", defaultValue: "Ask now"))
                             .font(DeliceTypography.bodySemibold(size: 13))
                     }
                     .foregroundStyle(.white)
@@ -103,5 +104,7 @@ public struct AIAssistantCard: View {
             }
         }
         .buttonStyle(.plain)
+        .deliceCardShadow()
+        .accessibilityElement(children: .combine)
     }
 }

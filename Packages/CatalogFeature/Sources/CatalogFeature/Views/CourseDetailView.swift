@@ -5,10 +5,14 @@ import Networking
 public struct CourseDetailView: View {
     @Bindable var viewModel: CourseDetailViewModel
     public var onLessonSelected: (String, String) -> Void
+    public var onAskAI: ((AIContext) -> Void)?
 
-    public init(viewModel: CourseDetailViewModel, onLessonSelected: @escaping (String, String) -> Void) {
+    public init(viewModel: CourseDetailViewModel,
+                onLessonSelected: @escaping (String, String) -> Void,
+                onAskAI: ((AIContext) -> Void)? = nil) {
         self.viewModel = viewModel
         self.onLessonSelected = onLessonSelected
+        self.onAskAI = onAskAI
     }
 
     public var body: some View {
@@ -22,6 +26,15 @@ public struct CourseDetailView: View {
 
                             VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
                                 metadataRow(course: course)
+
+                                if let onAskAI {
+                                    aiHelpButton(
+                                        title: "Ask AI about this course",
+                                        systemName: "sparkles"
+                                    ) {
+                                        onAskAI(.course(courseSlug: course.slug))
+                                    }
+                                }
 
                                 if !course.whatYouWillLearn.isEmpty {
                                     whatYoullLearn(course.whatYouWillLearn)
@@ -86,7 +99,7 @@ public struct CourseDetailView: View {
             Divider().opacity(0.4)
             HStack(spacing: DeliceSpacing.md) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(String(localized: "course.priceLabel", defaultValue: "Lifetime access"))
+                    Text(appString(localized: "course.priceLabel", defaultValue: "Lifetime access"))
                         .font(DeliceTypography.body(size: 10))
                         .tracking(1.5)
                         .foregroundStyle(DeliceColors.mutedFG)
@@ -101,7 +114,7 @@ public struct CourseDetailView: View {
                 Button {
                     // Phase 2 — StoreKit IAP
                 } label: {
-                    Text(String(localized: "course.enrollCTA.short",
+                    Text(appString(localized: "course.enrollCTA.short",
                                 defaultValue: "Enroll"))
                         .frame(maxWidth: .infinity)
                 }
@@ -110,7 +123,7 @@ public struct CourseDetailView: View {
             }
             .padding(.horizontal, DeliceSpacing.lg)
             .padding(.vertical, DeliceSpacing.md)
-            .background(.ultraThinMaterial)
+            .background(DeliceColors.cardSurface)
         }
     }
 
@@ -125,11 +138,36 @@ public struct CourseDetailView: View {
             }
             metaPill(icon: "play.rectangle",
                      label: String(format: NSLocalizedString("course.lessonsCount",
+                                                              tableName: nil,
+                                                              bundle: appLanguageBundle(),
                                                               value: "%d lessons",
                                                               comment: ""),
                                    course.chapters.flatMap(\.lessons).count))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func aiHelpButton(title: String, systemName: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: DeliceSpacing.sm) {
+                Image(systemName: systemName)
+                    .font(DeliceTypography.bodySemibold(size: 14))
+                    .accessibilityHidden(true)
+                Text(title)
+                    .font(DeliceTypography.bodySemibold(size: 14))
+                Spacer()
+                Image(systemName: "arrow.right")
+                    .font(DeliceTypography.bodySemibold(size: 12))
+                    .accessibilityHidden(true)
+            }
+            .foregroundStyle(DeliceColors.brandPrimaryText)
+            .padding(DeliceSpacing.md)
+            .frame(minHeight: 44)
+            .background(DeliceColors.brandAccent.opacity(0.16))
+            .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.lg))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(title))
     }
 
     private func skillPill(_ level: SkillLevel) -> some View {
@@ -159,7 +197,7 @@ public struct CourseDetailView: View {
     private func metaPill(icon: String, label: String) -> some View {
         HStack(spacing: 6) {
             Image(systemName: icon)
-                .font(.system(size: 11))
+                .font(DeliceTypography.bodySemibold(size: 11))
                 .accessibilityHidden(true)
             Text(label)
                 .font(DeliceTypography.bodySemibold(size: 11))
@@ -174,14 +212,14 @@ public struct CourseDetailView: View {
     private func whatYoullLearn(_ items: [String]) -> some View {
         VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
             sectionEyebrow(
-                String(localized: "course.whatYoullLearnEyebrow",
+                appString(localized: "course.whatYoullLearnEyebrow",
                        defaultValue: "WHAT YOU'LL LEARN")
             )
             ForEach(items, id: \.self) { item in
                 HStack(alignment: .top, spacing: DeliceSpacing.sm) {
                     Image(systemName: "checkmark.seal.fill")
                         .foregroundStyle(DeliceColors.brandAccent)
-                        .font(.system(size: 14))
+                        .font(DeliceTypography.bodySemibold(size: 14))
                         .accessibilityHidden(true)
                     Text(item)
                         .font(DeliceTypography.body(size: 15))
@@ -202,7 +240,7 @@ public struct CourseDetailView: View {
     private func descriptionBlock(_ desc: String) -> some View {
         VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
             sectionEyebrow(
-                String(localized: "course.aboutEyebrow",
+                appString(localized: "course.aboutEyebrow",
                        defaultValue: "ABOUT THIS COURSE")
             )
             Text(desc)
@@ -216,11 +254,11 @@ public struct CourseDetailView: View {
     private func curriculumHeader(course: CourseDetail) -> some View {
         VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
             sectionEyebrow(
-                String(localized: "course.curriculumEyebrow",
+                appString(localized: "course.curriculumEyebrow",
                        defaultValue: "CURRICULUM")
             )
             HStack {
-                Text(String(localized: "course.curriculum",
+                Text(appString(localized: "course.curriculum",
                             defaultValue: "Curriculum"))
                     .font(DeliceTypography.displayBold(size: 22))
                     .foregroundStyle(DeliceColors.brandPrimaryText)
@@ -252,11 +290,11 @@ public struct CourseDetailView: View {
                 .fill(DeliceColors.cardSurface)
                 .aspectRatio(16/9, contentMode: .fit)
             VStack(alignment: .leading, spacing: 8) {
-                RoundedRectangle(cornerRadius: 4)
+                RoundedRectangle(cornerRadius: DeliceRadius.sm)
                     .fill(DeliceColors.foreground.opacity(0.12))
                     .frame(height: 26)
                     .padding(.trailing, 80)
-                RoundedRectangle(cornerRadius: 4)
+                RoundedRectangle(cornerRadius: DeliceRadius.sm)
                     .fill(DeliceColors.foreground.opacity(0.08))
                     .frame(height: 14)
                     .padding(.trailing, 120)
@@ -269,14 +307,14 @@ public struct CourseDetailView: View {
     private func errorState(_ err: String) -> some View {
         VStack(spacing: DeliceSpacing.md) {
             Image(systemName: "wifi.exclamationmark")
-                .font(.system(size: 32))
+                .font(DeliceTypography.displayBold(size: 30))
                 .foregroundStyle(DeliceColors.mutedFG)
                 .accessibilityHidden(true)
             Text(err)
                 .font(DeliceTypography.body())
                 .foregroundStyle(DeliceColors.secondaryFG)
                 .multilineTextAlignment(.center)
-            Button(String(localized: "common.retry", defaultValue: "Retry")) {
+            Button(appString(localized: "common.retry", defaultValue: "Retry")) {
                 Task { await viewModel.load() }
             }
             .buttonStyle(DeliceButtonStyle.secondary)

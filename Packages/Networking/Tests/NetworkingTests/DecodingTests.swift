@@ -79,4 +79,55 @@ final class DecodingTests: XCTestCase {
         XCTAssertNil(product.category)
         XCTAssertEqual(product.availability, .inStock)
     }
+
+    func testTasteRecommendationsDecode() throws {
+        let json = #"""
+        {
+          "profile": {
+            "goal": "learn",
+            "skillLevel": "beginner",
+            "flavors": ["dark", "fruit"],
+            "allergensToAvoid": ["milk"],
+            "locale": "ro"
+          },
+          "recommendations": [{
+            "kind": "course",
+            "id": "course-1",
+            "title": "Bean to Bar",
+            "slug": "bean-to-bar",
+            "description": "Temper dark chocolate.",
+            "imageURL": "https://cdn/course.jpg",
+            "reason": "Matches your beginner learning level.",
+            "score": 46,
+            "price": 199,
+            "currency": null,
+            "courseType": "course",
+            "skillLevel": "beginner"
+          }]
+        }
+        """#
+
+        let response = try JSONDecoder().decode(TasteRecommendationsResponse.self, from: Data(json.utf8))
+        XCTAssertEqual(response.profile.goal, .learn)
+        XCTAssertEqual(response.profile.flavors, [.dark, .fruit])
+        XCTAssertEqual(response.recommendations.first?.kind, .course)
+        XCTAssertEqual(response.recommendations.first?.imageURL?.absoluteString, "https://cdn/course.jpg")
+    }
+
+    func testAIPromptResponseDecodesCourseContext() throws {
+        let json = #"""
+        {
+          "context": { "kind": "course", "courseSlug": "bean-to-bar" },
+          "suggestions": [{
+            "id": "course-fit",
+            "title": "Check the fit",
+            "prompt": "Is Bean to Bar right for a beginner?"
+          }]
+        }
+        """#
+
+        let response = try JSONDecoder().decode(AIPromptResponse.self, from: Data(json.utf8))
+        XCTAssertEqual(response.context, .course(courseSlug: "bean-to-bar"))
+        XCTAssertEqual(response.suggestions.first?.prompt, "Is Bean to Bar right for a beginner?")
+    }
 }

@@ -6,11 +6,19 @@ import AppCore
 public struct CatalogListView: View {
     @Bindable var viewModel: CatalogViewModel
     public var onSelect: (CourseSummary) -> Void
+    public var tasteProfileViewModel: TasteProfileViewModel?
+    public var onRecommendationSelected: (TasteRecommendation) -> Void
     @Environment(SessionStore.self) private var session
+    @State private var showsTasteProfile = false
 
-    public init(viewModel: CatalogViewModel, onSelect: @escaping (CourseSummary) -> Void) {
+    public init(viewModel: CatalogViewModel,
+                tasteProfileViewModel: TasteProfileViewModel? = nil,
+                onSelect: @escaping (CourseSummary) -> Void,
+                onRecommendationSelected: @escaping (TasteRecommendation) -> Void = { _ in }) {
         self.viewModel = viewModel
+        self.tasteProfileViewModel = tasteProfileViewModel
         self.onSelect = onSelect
+        self.onRecommendationSelected = onRecommendationSelected
     }
 
     public var body: some View {
@@ -21,13 +29,19 @@ public struct CatalogListView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
                     PageHeader(
-                        title: String(localized: "tab.catalog", defaultValue: "School"),
-                        subtitle: String(localized: "catalog.headerSubtitle",
+                        title: appString(localized: "tab.catalog", defaultValue: "School"),
+                        subtitle: appString(localized: "catalog.headerSubtitle",
                                           defaultValue: "Master the craft of chocolate"),
                         avatarInitials: session.user?.initials,
                         avatarImageURL: session.user?.imageURL
                     )
                     .padding(.top, DeliceSpacing.md)
+
+                    if tasteProfileViewModel != nil {
+                        TasteProfileEntryCard {
+                            showsTasteProfile = true
+                        }
+                    }
 
                     CatalogFiltersView(viewModel: viewModel)
 
@@ -35,14 +49,14 @@ public struct CatalogListView: View {
                         if let error = viewModel.errorMessage, viewModel.courses.isEmpty {
                             VStack(spacing: DeliceSpacing.md) {
                                 Image(systemName: "wifi.exclamationmark")
-                                    .font(.system(size: 32))
+                                    .font(DeliceTypography.displayBold(size: 30))
                                     .foregroundStyle(DeliceColors.mutedFG)
                                     .accessibilityHidden(true)
                                 Text(error)
                                     .font(DeliceTypography.body())
                                     .foregroundStyle(DeliceColors.secondaryFG)
                                     .multilineTextAlignment(.center)
-                                Button(String(localized: "common.retry", defaultValue: "Retry")) {
+                                Button(appString(localized: "common.retry", defaultValue: "Retry")) {
                                     Task { await viewModel.loadCourses() }
                                 }
                                 .buttonStyle(DeliceButtonStyle.secondary)
@@ -60,16 +74,16 @@ public struct CatalogListView: View {
                         } else if viewModel.filteredCourses.isEmpty {
                             VStack(spacing: DeliceSpacing.md) {
                                 Image(systemName: "magnifyingglass")
-                                    .font(.system(size: 32))
+                                    .font(DeliceTypography.displayBold(size: 30))
                                     .foregroundStyle(DeliceColors.mutedFG)
                                     .accessibilityHidden(true)
-                                Text(String(localized: "catalog.noMatches",
+                                Text(appString(localized: "catalog.noMatches",
                                             defaultValue: "No courses match your filters."))
                                     .font(DeliceTypography.body())
                                     .foregroundStyle(DeliceColors.secondaryFG)
                                     .multilineTextAlignment(.center)
-                                Button(String(localized: "catalog.clearFilters", defaultValue: "Clear filters")) {
-                                    withAnimation(.easeOut(duration: 0.18)) { viewModel.clearFilters() }
+                                Button(appString(localized: "catalog.clearFilters", defaultValue: "Clear filters")) {
+                                    withAnimation(DeliceMotion.standard) { viewModel.clearFilters() }
                                 }
                                 .buttonStyle(DeliceButtonStyle.secondary)
                             }
@@ -97,6 +111,14 @@ public struct CatalogListView: View {
             #endif
             .refreshable { await viewModel.loadCourses() }
             .task { if viewModel.courses.isEmpty { await viewModel.loadCourses() } }
+            .sheet(isPresented: $showsTasteProfile) {
+                if let tasteProfileViewModel {
+                    TasteProfileView(
+                        viewModel: tasteProfileViewModel,
+                        onRecommendationSelected: onRecommendationSelected
+                    )
+                }
+            }
         }
     }
 

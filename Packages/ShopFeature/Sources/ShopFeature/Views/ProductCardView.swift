@@ -26,7 +26,7 @@ public struct ProductCardView: View {
                             )
                             .overlay(
                                 Image(systemName: "bag.fill")
-                                    .font(.system(size: 32))
+                                    .font(DeliceTypography.displayBold(size: 30))
                                     .foregroundStyle(.white.opacity(0.22))
                             )
                         @unknown default: DeliceColors.cardSurface
@@ -40,16 +40,16 @@ public struct ProductCardView: View {
                     availabilityBadge
                     Spacer()
                     if product.featured {
-                        Text(String(localized: "shop.featured",
+                        Text(appString(localized: "shop.featured",
                                     defaultValue: "FEATURED"))
                             .font(DeliceTypography.bodySemibold(size: 9))
                             .tracking(0.5)
-                            .foregroundStyle(DeliceColors.brandPrimary)
+                            .foregroundStyle(DeliceColors.brandPrimaryText)
                             .padding(.horizontal, 7).padding(.vertical, 4)
-                            .background(Capsule().fill(LinearGradient(
-                                colors: [DeliceColors.amberGradientStart, DeliceColors.amberGradientEnd],
-                                startPoint: .leading, endPoint: .trailing
-                            )))
+                            .background(Capsule().fill(DeliceColors.background.opacity(0.95)))
+                            .overlay(
+                                Capsule().strokeBorder(DeliceColors.brandAccent.opacity(0.55), lineWidth: 1)
+                            )
                     }
                 }
                 .padding(8)
@@ -94,7 +94,7 @@ public struct ProductCardView: View {
             RoundedRectangle(cornerRadius: DeliceRadius.xl)
                 .strokeBorder(DeliceColors.foreground.opacity(0.06), lineWidth: 1)
         )
-        .shadow(color: .black.opacity(0.08), radius: 8, x: 0, y: 4)
+        .deliceCardShadow()
         .frame(width: width)
     }
 
@@ -115,11 +115,12 @@ public struct ProductCardView: View {
             Circle().fill(dot).frame(width: 5, height: 5)
             Text(label)
                 .font(DeliceTypography.bodySemibold(size: 9))
-                .foregroundStyle(DeliceColors.brandPrimary)
+                .foregroundStyle(DeliceColors.brandPrimaryText)
                 .tracking(0.4)
         }
         .padding(.horizontal, 7).padding(.vertical, 4)
-        .background(Capsule().fill(DeliceColors.cardSurface.opacity(0.95)))
+        .background(Capsule().fill(DeliceColors.background.opacity(0.95)))
+        .overlay(Capsule().strokeBorder(DeliceColors.foreground.opacity(0.10), lineWidth: 1))
     }
 
     private var availabilityDisplay: (String, Color) {
@@ -127,7 +128,7 @@ public struct ProductCardView: View {
         case .inStock:    return ("IN STOCK", DeliceColors.skillLevelBeginner)
         case .lowStock:   return ("LOW STOCK", DeliceColors.skillLevelIntermediate)
         case .outOfStock: return ("SOLD OUT", DeliceColors.skillLevelAdvanced)
-        case .preorder:   return ("PREORDER", DeliceColors.brandPrimary)
+        case .preorder:   return ("PREORDER", DeliceColors.brandAccent)
         }
     }
 }

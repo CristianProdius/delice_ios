@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import Networking
+import DesignSystem
 
 @MainActor
 @Observable
@@ -31,7 +32,7 @@ public final class LessonViewModel {
             lesson = try await service.lesson(courseId: courseId, lessonId: lessonId, locale: locale)
         } catch APIError.forbidden(let code, _) where code == "not_enrolled" {
             notEnrolled = true
-            errorMessage = String(localized: "lesson.notEnrolled",
+            errorMessage = appString(localized: "lesson.notEnrolled",
                                   defaultValue: "This lesson is only available to enrolled students.")
         } catch {
             errorMessage = (error as? LocalizedError)?.errorDescription ?? "Failed to load lesson."

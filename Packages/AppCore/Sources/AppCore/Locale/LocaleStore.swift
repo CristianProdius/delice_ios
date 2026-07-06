@@ -21,6 +21,9 @@ public final class LocaleStore {
     public var current: AppLocale {
         didSet {
             defaults.set(current.rawValue, forKey: key)
+            // Persist for the OS too (affects system-resolved strings on next launch). Live,
+            // in-session switching is handled by `appString(...)` reading `app.locale` + a
+            // view-tree rebuild keyed on the locale.
             UserDefaults.standard.set([current.rawValue], forKey: "AppleLanguages")
         }
     }

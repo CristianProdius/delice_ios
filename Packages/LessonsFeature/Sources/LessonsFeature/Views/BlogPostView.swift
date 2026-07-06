@@ -119,10 +119,10 @@ public struct BlogPostView: View {
         HStack(spacing: 8) {
             HStack(spacing: 6) {
                 Image(systemName: "doc.richtext.fill")
-                    .font(.system(size: 11))
+                    .font(DeliceTypography.bodySemibold(size: 11))
                     .foregroundStyle(DeliceColors.brandAccent)
                     .accessibilityHidden(true)
-                Text(String(localized: "blog.eyebrow", defaultValue: "FROM THE BLOG"))
+                Text(appString(localized: "blog.eyebrow", defaultValue: "FROM THE BLOG"))
                     .font(DeliceTypography.bodySemibold(size: 11))
                     .tracking(2)
                     .foregroundStyle(DeliceColors.brandAccent)

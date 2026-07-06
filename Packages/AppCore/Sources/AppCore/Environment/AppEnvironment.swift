@@ -41,17 +41,24 @@ public final class AppContainer: @unchecked Sendable {
         self.environment = environment
         let keychain = KeychainTokenStore()
         self.tokenStore = keychain
+        let session = SessionStore(tokenStore: keychain)
+        self.session = session
         if environment.useMockAPI {
             self.api = MockAPIClient()
         } else {
-            let refresher = TokenRefresher(baseURL: environment.apiBaseURL, tokenStore: keychain)
+            // On a definitively-expired session, clear it so AppRoot routes back to login
+            // instead of stranding the user in the authenticated shell ("Session expired").
+            let refresher = TokenRefresher(
+                baseURL: environment.apiBaseURL,
+                tokenStore: keychain,
+                onAuthExpired: { [weak session] in await session?.clear() }
+            )
             self.api = APIClient(
                 baseURL: environment.apiBaseURL,
                 tokenStore: keychain,
                 tokenRefresher: refresher
             )
         }
-        self.session = SessionStore(tokenStore: keychain)
         self.locale = LocaleStore()
         self.appearance = AppearanceStore()
         self.cart = CartStore()

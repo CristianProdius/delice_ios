@@ -1,4 +1,5 @@
 import XCTest
+import Networking
 @testable import AIAssistantFeature
 
 final class AIChatViewModelTests: XCTestCase {
@@ -20,5 +21,55 @@ final class AIChatViewModelTests: XCTestCase {
         vm.input = "   "
         await vm.sendMessage()
         XCTAssertEqual(vm.messages.count, 1) // unchanged
+    }
+
+    @MainActor
+    func testStarterPromptSendsThroughExistingChatFlow() async {
+        let service = RecordingAIService(reply: "Use a 2:1 chocolate to cream ratio.")
+        let vm = AIChatViewModel(service: service)
+        let prompt = AIStarterPrompt(
+            id: "ganache",
+            title: "Fix ganache",
+            message: "Why did my ganache split?",
+            systemImage: "drop.fill"
+        )
+
+        await vm.sendStarterPrompt(prompt)
+
+        XCTAssertEqual(service.sentMessages, ["Why did my ganache split?"])
+        XCTAssertEqual(vm.messages.count, 3)
+        XCTAssertEqual(vm.messages[1].role, .user)
+        XCTAssertEqual(vm.messages[1].text, "Why did my ganache split?")
+        XCTAssertEqual(vm.messages[2].role, .assistant)
+        XCTAssertEqual(vm.input, "")
+    }
+
+    @MainActor
+    func testLoadsContextualStarterPrompts() async {
+        let vm = AIChatViewModel(
+            service: MockAIService(),
+            promptService: AIPromptService(api: MockAPIClient()),
+            context: .course(courseSlug: "bean-to-bar"),
+            locale: "en"
+        )
+
+        await vm.loadContextualPrompts()
+
+        XCTAssertEqual(vm.visibleStarterPrompts.first?.id, "course-fit")
+        XCTAssertEqual(vm.visibleStarterPrompts.first?.message, "Is Bean to Bar Fundamentals right for a beginner?")
+    }
+}
+
+private final class RecordingAIService: AIServicing, @unchecked Sendable {
+    private let reply: String
+    private(set) var sentMessages: [String] = []
+
+    init(reply: String) {
+        self.reply = reply
+    }
+
+    func send(message: String, history: [AIChatMessage]) async throws -> String {
+        sentMessages.append(message)
+        return reply
     }
 }

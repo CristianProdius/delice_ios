@@ -19,7 +19,7 @@ struct FeaturedBlogCard: View {
                 thumbnail
                 content
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 13, weight: .semibold))
+                    .font(DeliceTypography.bodySemibold(size: 13))
                     .foregroundStyle(DeliceColors.mutedFG)
                     .padding(.trailing, 2)
                     .accessibilityHidden(true)
@@ -31,12 +31,12 @@ struct FeaturedBlogCard: View {
                 RoundedRectangle(cornerRadius: DeliceRadius.lg)
                     .strokeBorder(DeliceColors.foreground.opacity(0.06), lineWidth: 1)
             )
-            .shadow(color: .black.opacity(0.05), radius: 6, x: 0, y: 2)
+            .deliceCardShadow()
             .frame(width: width)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
-        .accessibilityHint(Text(String(localized: "blog.openHint", defaultValue: "Open the article")))
+        .accessibilityHint(Text(appString(localized: "blog.openHint", defaultValue: "Open the article")))
     }
 
     private var thumbnail: some View {
@@ -61,10 +61,10 @@ struct FeaturedBlogCard: View {
         VStack(alignment: .leading, spacing: 4) {
             HStack(spacing: 6) {
                 Image(systemName: "doc.richtext.fill")
-                    .font(.system(size: 9))
+                    .font(DeliceTypography.bodySemibold(size: 9))
                     .foregroundStyle(DeliceColors.brandAccent)
                     .accessibilityHidden(true)
-                Text(String(localized: "blog.eyebrow", defaultValue: "FROM THE BLOG"))
+                Text(appString(localized: "blog.eyebrow", defaultValue: "FROM THE BLOG"))
                     .font(DeliceTypography.bodySemibold(size: 9))
                     .tracking(1.5)
                     .foregroundStyle(DeliceColors.brandAccent)

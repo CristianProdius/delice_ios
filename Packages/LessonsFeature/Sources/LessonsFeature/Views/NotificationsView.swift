@@ -15,47 +15,53 @@ public struct NotificationItem: Identifiable, Hashable, Sendable {
 }
 
 public struct NotificationsView: View {
-    public init() {}
+    private let items: [NotificationItem]
 
-    private let items: [NotificationItem] = [
-        NotificationItem(icon: "doc.richtext.fill",
-                         title: String(localized: "notif.newBlog", defaultValue: "New article"),
-                         body: "Single-origin Madagascar — what makes it taste like sunshine.",
-                         relativeTime: "2h", unread: true),
-        NotificationItem(icon: "graduationcap.fill",
-                         title: String(localized: "notif.courseUpdate", defaultValue: "New lesson available"),
-                         body: "Bean to Bar Fundamentals — Chapter 3, Lesson 1 just dropped.",
-                         relativeTime: "5h", unread: true),
-        NotificationItem(icon: "sparkles",
-                         title: String(localized: "notif.aiTip", defaultValue: "Délice AI suggestion"),
-                         body: "Try pairing 70% dark with Moldovan sour cherries.",
-                         relativeTime: "1d", unread: false),
-        NotificationItem(icon: "bag.fill",
-                         title: String(localized: "notif.shopRestock", defaultValue: "Back in stock"),
-                         body: "Salted Caramel Bonbons (12pc) are available again.",
-                         relativeTime: "2d", unread: false),
-        NotificationItem(icon: "checkmark.seal.fill",
-                         title: String(localized: "notif.quizPassed", defaultValue: "Quiz passed"),
-                         body: "Knowledge check passed in 'Tempering theory' — 100%.",
-                         relativeTime: "3d", unread: false)
-    ]
+    public init(items: [NotificationItem] = []) {
+        self.items = items
+    }
 
     public var body: some View {
         NavigationStack {
-            ScrollView {
-                LazyVStack(spacing: DeliceSpacing.sm) {
-                    ForEach(items) { item in
-                        row(item)
+            Group {
+                if items.isEmpty {
+                    emptyState
+                } else {
+                    ScrollView {
+                        LazyVStack(spacing: DeliceSpacing.sm) {
+                            ForEach(items) { item in
+                                row(item)
+                            }
+                        }
+                        .padding(DeliceSpacing.lg)
                     }
                 }
-                .padding(DeliceSpacing.lg)
             }
             .background(DeliceColors.background.ignoresSafeArea())
-            .navigationTitle(String(localized: "notif.title", defaultValue: "Notifications"))
+            .navigationTitle(appString(localized: "notif.title", defaultValue: "Notifications"))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
         }
+    }
+
+    private var emptyState: some View {
+        VStack(spacing: DeliceSpacing.md) {
+            Image(systemName: "bell.badge")
+                .font(DeliceTypography.displayBold(size: 30))
+                .foregroundStyle(DeliceColors.brandAccent)
+                .accessibilityHidden(true)
+            Text(appString(localized: "notif.emptyTitle", defaultValue: "No notifications yet"))
+                .font(DeliceTypography.displayBold(size: 22))
+                .foregroundStyle(DeliceColors.brandPrimaryText)
+            Text(appString(localized: "notif.emptyBody",
+                        defaultValue: "Course updates and shop messages will appear here when they are available."))
+                .font(DeliceTypography.body(size: 15))
+                .foregroundStyle(DeliceColors.secondaryFG)
+                .multilineTextAlignment(.center)
+        }
+        .padding(DeliceSpacing.xxl)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
     @ViewBuilder
@@ -66,7 +72,7 @@ public struct NotificationsView: View {
                     .fill(DeliceColors.brandAccent.opacity(0.2))
                     .frame(width: 40, height: 40)
                 Image(systemName: item.icon)
-                    .font(.system(size: 15, weight: .medium))
+                    .font(DeliceTypography.bodyMedium(size: 15))
                     .foregroundStyle(DeliceColors.brandPrimaryText)
             }
 

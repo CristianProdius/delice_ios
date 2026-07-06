@@ -20,7 +20,7 @@ struct ContinueLearningCard: View {
                     )
                     .overlay(
                         Image(systemName: "play.fill")
-                            .font(.system(size: 40))
+                            .font(DeliceTypography.displayBold(size: 30))
                             .foregroundStyle(.white.opacity(0.4))
                     )
                 @unknown default: DeliceColors.cardSurface
@@ -30,13 +30,13 @@ struct ContinueLearningCard: View {
             .frame(maxWidth: .infinity)
             .clipped()
             .overlay(alignment: .topLeading) {
-                Text(String(localized: "dashboard.continueEyebrow",
+                Text(appString(localized: "dashboard.continueEyebrow",
                             defaultValue: "CONTINUE LEARNING"))
                     .font(DeliceTypography.bodySemibold(size: 10))
-                    .foregroundStyle(DeliceColors.brandPrimary)
+                    .foregroundStyle(DeliceColors.brandPrimaryText)
                     .tracking(1.5)
                     .padding(.horizontal, 10).padding(.vertical, 6)
-                    .background(Capsule().fill(.white.opacity(0.95)))
+                    .background(Capsule().fill(DeliceColors.background.opacity(0.95)))
                     .padding(DeliceSpacing.md)
             }
 
@@ -71,9 +71,9 @@ struct ContinueLearningCard: View {
                 Button(action: onResume) {
                     HStack(spacing: 6) {
                         Image(systemName: "play.fill")
-                            .font(.system(size: 12))
+                            .font(DeliceTypography.bodySemibold(size: 12))
                             .accessibilityHidden(true)
-                        Text(String(localized: "dashboard.resume", defaultValue: "Resume lesson"))
+                        Text(appString(localized: "dashboard.resume", defaultValue: "Resume lesson"))
                     }
                 }
                 .buttonStyle(DeliceButtonStyle.primary)
@@ -87,6 +87,6 @@ struct ContinueLearningCard: View {
             RoundedRectangle(cornerRadius: DeliceRadius.xl)
                 .strokeBorder(DeliceColors.brandAccent.opacity(0.15), lineWidth: 1)
         )
-        .shadow(color: .black.opacity(0.08), radius: 12, x: 0, y: 4)
+        .deliceCardShadow()
     }
 }

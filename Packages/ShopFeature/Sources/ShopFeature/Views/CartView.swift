@@ -22,7 +22,7 @@ public struct CartView: View {
         NavigationStack {
             content
                 .background(DeliceColors.background.ignoresSafeArea())
-                .navigationTitle(String(localized: "cart.title", defaultValue: "Cart"))
+                .navigationTitle(appString(localized: "cart.title", defaultValue: "Cart"))
                 #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)
                 #endif
@@ -48,10 +48,10 @@ public struct CartView: View {
     private var closeButton: some View {
         Button { onClose() } label: {
             Image(systemName: "xmark.circle.fill")
-                .font(.system(size: 20))
+                .font(DeliceTypography.bodySemibold(size: 20))
                 .foregroundStyle(DeliceColors.mutedFG)
         }
-        .accessibilityLabel(Text(String(localized: "common.close", defaultValue: "Close")))
+        .accessibilityLabel(Text(appString(localized: "common.close", defaultValue: "Close")))
     }
 
     @ViewBuilder
@@ -77,17 +77,22 @@ public struct CartView: View {
     private var emptyState: some View {
         VStack(spacing: DeliceSpacing.md) {
             Image(systemName: "bag")
-                .font(.system(size: 44))
+                .font(DeliceTypography.displayBold(size: 30))
                 .foregroundStyle(DeliceColors.brandAccent)
                 .accessibilityHidden(true)
-            Text(String(localized: "cart.emptyTitle", defaultValue: "Your cart is empty"))
+            Text(appString(localized: "cart.emptyTitle", defaultValue: "Your cart is empty"))
                 .font(DeliceTypography.displayBold(size: 22))
                 .foregroundStyle(DeliceColors.brandPrimaryText)
-            Text(String(localized: "cart.emptyBody",
+            Text(appString(localized: "cart.emptyBody",
                         defaultValue: "Browse the shop and add some chocolate to get started."))
                 .font(DeliceTypography.body())
                 .foregroundStyle(DeliceColors.secondaryFG)
                 .multilineTextAlignment(.center)
+            Button(appString(localized: "cart.browseShop", defaultValue: "Browse shop")) {
+                onClose()
+            }
+            .buttonStyle(DeliceButtonStyle.secondary)
+            .padding(.top, DeliceSpacing.xs)
         }
         .padding(DeliceSpacing.xxl)
         .frame(maxWidth: .infinity)
@@ -98,7 +103,7 @@ public struct CartView: View {
         VStack(spacing: DeliceSpacing.sm) {
             Divider()
             HStack {
-                Text(String(localized: "cart.subtotal", defaultValue: "Subtotal"))
+                Text(appString(localized: "cart.subtotal", defaultValue: "Subtotal"))
                     .font(DeliceTypography.body(size: 14))
                     .foregroundStyle(DeliceColors.secondaryFG)
                 Spacer()
@@ -113,15 +118,15 @@ public struct CartView: View {
             } label: {
                 HStack(spacing: 6) {
                     Image(systemName: "lock.fill")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(DeliceTypography.bodySemibold(size: 13))
                         .accessibilityHidden(true)
-                    Text(String(localized: "cart.checkout",
+                    Text(appString(localized: "cart.checkout",
                                 defaultValue: "Continue to checkout"))
                 }
             }
             .buttonStyle(DeliceButtonStyle.primary)
 
-            Text(String(localized: "cart.checkoutHint",
+            Text(appString(localized: "cart.checkoutHint",
                         defaultValue: "Secure payment on delice.academy. Opens in an in-app browser."))
                 .font(DeliceTypography.body(size: 11))
                 .foregroundStyle(DeliceColors.mutedFG)
@@ -168,12 +173,12 @@ struct CartLineRow: View {
                         cart.remove(line)
                     } label: {
                         Image(systemName: "trash")
-                            .font(.system(size: 13))
+                            .font(DeliceTypography.bodySemibold(size: 13))
                             .foregroundStyle(DeliceColors.mutedFG)
                             .frame(minWidth: 44, minHeight: 44)
                             .contentShape(Rectangle())
                     }
-                    .accessibilityLabel(Text(String(localized: "cart.remove", defaultValue: "Remove")))
+                    .accessibilityLabel(Text(appString(localized: "cart.remove", defaultValue: "Remove")))
                 }
                 .padding(.top, 2)
             }
@@ -191,7 +196,7 @@ struct CartLineRow: View {
     private func qtyButton(systemName: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Image(systemName: systemName)
-                .font(.system(size: 11, weight: .semibold))
+                .font(DeliceTypography.bodySemibold(size: 11))
                 .foregroundStyle(DeliceColors.brandPrimaryText)
                 .frame(width: 24, height: 24)
                 .background(Circle().fill(DeliceColors.brandAccent.opacity(0.2)))
@@ -200,7 +205,7 @@ struct CartLineRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(systemName == "plus"
-                                 ? String(localized: "cart.increment", defaultValue: "Increase quantity")
-                                 : String(localized: "cart.decrement", defaultValue: "Decrease quantity")))
+                                 ? appString(localized: "cart.increment", defaultValue: "Increase quantity")
+                                 : appString(localized: "cart.decrement", defaultValue: "Decrease quantity")))
     }
 }
