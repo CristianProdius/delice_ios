@@ -58,7 +58,7 @@ public struct TasteProfileView: View {
                     Button {
                         Task { await viewModel.loadRecommendations() }
                     } label: {
-                        HStack(spacing: 6) {
+                        HStack(spacing: DeliceSpacing.sm) {
                             Text(viewModel.isLoading ? "Matching..." : "Get recommendations")
                             Image(systemName: "sparkles")
                                 .accessibilityHidden(true)
@@ -96,7 +96,7 @@ public struct TasteProfileView: View {
             Text("Match lessons and chocolate to your palate.")
                 .font(DeliceTypography.displayBold(size: 24))
                 .foregroundStyle(DeliceColors.brandPrimaryText)
-            Text("A short profile is sent to the mobile API and ranked against the live catalog.")
+            Text("Answer a few palate questions for live course and shop matches.")
                 .font(DeliceTypography.body(size: 14))
                 .foregroundStyle(DeliceColors.secondaryFG)
         }
@@ -128,7 +128,7 @@ public struct TasteProfileView: View {
                         .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.md))
                         .accessibilityHidden(true)
 
-                        VStack(alignment: .leading, spacing: 4) {
+                        VStack(alignment: .leading, spacing: DeliceSpacing.xs) {
                             Text(item.kind == .course ? "COURSE" : "SHOP")
                                 .font(DeliceTypography.bodySemibold(size: 10))
                                 .foregroundStyle(DeliceColors.brandAccent)
@@ -186,8 +186,8 @@ public struct TasteProfileView: View {
             Text(title)
                 .font(DeliceTypography.bodySemibold(size: 12))
                 .foregroundStyle(selected ? .white : DeliceColors.brandPrimaryText)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
+                .padding(.horizontal, DeliceSpacing.md)
+                .padding(.vertical, DeliceSpacing.sm)
                 .frame(minHeight: 44)
                 .background(
                     Capsule().fill(selected ? DeliceColors.brandPrimary : DeliceColors.cardSurface)
@@ -245,7 +245,7 @@ public struct TasteProfileEntryCard: View {
                     .background(Circle().fill(DeliceColors.brandAccent.opacity(0.18)))
                     .accessibilityHidden(true)
 
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: DeliceSpacing.xs) {
                     Text("Taste Profile")
                         .font(DeliceTypography.displayBold(size: 18))
                         .foregroundStyle(DeliceColors.brandPrimaryText)

@@ -57,4 +57,24 @@ final class APIEndpointTests: XCTestCase {
         let decoded = try JSONDecoder().decode(AIPromptRequest.self, from: body)
         XCTAssertEqual(decoded.context, .course(courseSlug: "bean-to-bar"))
     }
+
+    func testAIReplyEndpointEncodesMessageHistoryAndContext() throws {
+        let request = AIReplyRequest(
+            message: "What should I practice first?",
+            history: [
+                AIReplyHistoryMessage(role: .assistant, text: "Bonjour."),
+                AIReplyHistoryMessage(role: .user, text: "I am starting Bean to Bar.")
+            ],
+            context: .course(courseSlug: "bean-to-bar"),
+            locale: "en"
+        )
+        let endpoint = try SignatureEndpoints.aiReply(request)
+        let urlRequest = try endpoint.urlRequest(baseURL: URL(string: "https://api.delice.academy")!)
+
+        XCTAssertEqual(urlRequest.url?.absoluteString, "https://api.delice.academy/api/mobile/ai/reply")
+        XCTAssertEqual(urlRequest.httpMethod, "POST")
+        let body = try XCTUnwrap(urlRequest.httpBody)
+        let decoded = try JSONDecoder().decode(AIReplyRequest.self, from: body)
+        XCTAssertEqual(decoded, request)
+    }
 }

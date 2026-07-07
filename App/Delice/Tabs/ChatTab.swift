@@ -7,7 +7,11 @@ struct ChatTab: View {
 
     init(context: AIContext = .dashboard, locale: String = "en") {
         _viewModel = State(initialValue: AIChatViewModel(
-            service: MockAIService(),
+            service: APIAIService(
+                api: Container.shared.app.api,
+                context: context,
+                locale: locale
+            ),
             promptService: AIPromptService(api: Container.shared.app.api),
             context: context,
             locale: locale

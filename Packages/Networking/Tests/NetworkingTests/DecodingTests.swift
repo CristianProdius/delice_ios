@@ -130,4 +130,24 @@ final class DecodingTests: XCTestCase {
         XCTAssertEqual(response.context, .course(courseSlug: "bean-to-bar"))
         XCTAssertEqual(response.suggestions.first?.prompt, "Is Bean to Bar right for a beginner?")
     }
+
+    func testAIReplyResponseDecodesContextualSources() throws {
+        let json = #"""
+        {
+          "context": { "kind": "course", "courseSlug": "bean-to-bar" },
+          "reply": "Start Bean to Bar with a short tempering practice block.",
+          "sources": [{
+            "kind": "course",
+            "title": "Bean to Bar",
+            "slug": "bean-to-bar"
+          }]
+        }
+        """#
+
+        let response = try JSONDecoder().decode(AIReplyResponse.self, from: Data(json.utf8))
+        XCTAssertEqual(response.context, .course(courseSlug: "bean-to-bar"))
+        XCTAssertEqual(response.reply, "Start Bean to Bar with a short tempering practice block.")
+        XCTAssertEqual(response.sources.first?.kind, .course)
+        XCTAssertEqual(response.sources.first?.slug, "bean-to-bar")
+    }
 }

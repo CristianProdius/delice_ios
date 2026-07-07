@@ -97,14 +97,15 @@ public struct ProductDetailView: View {
             .frame(height: 140)
             .allowsHitTesting(false)
 
-            VStack(alignment: .leading, spacing: 6) {
-                HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
+                HStack(spacing: DeliceSpacing.sm) {
                     if let category = product.category, !category.isEmpty {
                         Text(category.uppercased())
                             .font(DeliceTypography.bodySemibold(size: 11))
                             .tracking(2)
                             .foregroundStyle(.white)
-                            .padding(.horizontal, 10).padding(.vertical, 5)
+                            .padding(.horizontal, DeliceSpacing.md)
+                            .padding(.vertical, DeliceSpacing.xs + 1)
                             .background(Capsule().fill(DeliceColors.brandAccent.opacity(0.92)))
                     }
 
@@ -133,14 +134,15 @@ public struct ProductDetailView: View {
             case .outOfStock: return ("Sold out", DeliceColors.destructive)
             }
         }()
-        HStack(spacing: 5) {
-            Circle().fill(color).frame(width: 6, height: 6)
+        HStack(spacing: DeliceSpacing.xs) {
+            Circle().fill(color).frame(width: DeliceSpacing.sm, height: DeliceSpacing.sm)
             Text(text.uppercased())
                 .font(DeliceTypography.bodySemibold(size: 10))
                 .tracking(1.5)
                 .foregroundStyle(.white)
         }
-        .padding(.horizontal, 9).padding(.vertical, 5)
+        .padding(.horizontal, DeliceSpacing.sm + 1)
+        .padding(.vertical, DeliceSpacing.xs + 1)
         .background(Capsule().fill(.black.opacity(0.42)))
         .overlay(Capsule().strokeBorder(.white.opacity(0.25), lineWidth: 0.5))
     }
@@ -223,7 +225,7 @@ public struct ProductDetailView: View {
 
     @ViewBuilder
     private func sectionEyebrow(_ text: String) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: DeliceSpacing.sm) {
             Rectangle()
                 .fill(DeliceColors.brandAccent)
                 .frame(width: 18, height: 1.5)
@@ -243,7 +245,7 @@ public struct ProductDetailView: View {
             Divider().opacity(0.4)
             VStack(spacing: DeliceSpacing.xs) {
                 HStack(spacing: DeliceSpacing.md) {
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: DeliceSpacing.xs / 2) {
                         Text(appString(localized: "shop.priceLabel", defaultValue: "Price"))
                             .font(DeliceTypography.body(size: 10))
                             .tracking(1.5)
@@ -259,7 +261,7 @@ public struct ProductDetailView: View {
                     Button {
                         addCurrentToCart(product)
                     } label: {
-                        HStack(spacing: 6) {
+                        HStack(spacing: DeliceSpacing.sm) {
                             Image(systemName: isAvailable ? (showAdded ? "checkmark" : "bag.badge.plus") : "xmark.circle")
                                 .font(DeliceTypography.bodySemibold(size: 13))
                                 .accessibilityHidden(true)
@@ -323,19 +325,19 @@ public struct ProductDetailView: View {
             Rectangle()
                 .fill(DeliceColors.cardSurface)
                 .aspectRatio(1, contentMode: .fit)
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: DeliceSpacing.md) {
                 RoundedRectangle(cornerRadius: DeliceRadius.sm)
                     .fill(DeliceColors.foreground.opacity(0.12))
-                    .frame(height: 28)
-                    .padding(.trailing, 80)
+                    .frame(height: DeliceSpacing.xxl - DeliceSpacing.xs)
+                    .padding(.trailing, DeliceSpacing.xxl * 2 + DeliceSpacing.lg)
                 RoundedRectangle(cornerRadius: DeliceRadius.sm)
                     .fill(DeliceColors.foreground.opacity(0.08))
-                    .frame(height: 14)
-                    .padding(.trailing, 120)
+                    .frame(height: DeliceSpacing.lg - DeliceSpacing.xs / 2)
+                    .padding(.trailing, DeliceSpacing.xxl * 3 + DeliceSpacing.xl)
                 RoundedRectangle(cornerRadius: DeliceRadius.sm)
                     .fill(DeliceColors.foreground.opacity(0.08))
-                    .frame(height: 14)
-                    .padding(.trailing, 40)
+                    .frame(height: DeliceSpacing.lg - DeliceSpacing.xs / 2)
+                    .padding(.trailing, DeliceSpacing.xxl + DeliceSpacing.sm)
             }
             .padding(.horizontal, DeliceSpacing.lg)
         }
@@ -367,11 +369,12 @@ public struct ProductDetailView: View {
 private struct FlowChips: View {
     let values: [String]
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: DeliceSpacing.sm) {
             ForEach(values, id: \.self) { value in
                 Text(value)
                     .font(DeliceTypography.body(size: 12))
-                    .padding(.horizontal, 10).padding(.vertical, 5)
+                    .padding(.horizontal, DeliceSpacing.md)
+                    .padding(.vertical, DeliceSpacing.xs + 1)
                     .background(Capsule().fill(DeliceColors.brandAccent.opacity(0.18)))
             }
         }

@@ -295,4 +295,34 @@ public enum Fixtures {
         }
         return AIPromptResponse(context: context, suggestions: suggestions)
     }
+
+    public static func aiReply(request: AIReplyRequest) -> AIReplyResponse {
+        let reply: String
+        let sources: [AIReplySource]
+
+        switch request.context {
+        case .course(let slug):
+            let title = courseSummaries.first(where: { $0.slug == slug })?.title ?? "this course"
+            reply = "Start \(title) with one focused tempering practice block."
+            sources = [AIReplySource(kind: .course, title: title, slug: slug)]
+        case .lesson(let courseSlug, let lessonId):
+            reply = "Practice \(lessonId) slowly, then compare your result with the \(courseSlug) lesson goal."
+            sources = [AIReplySource(kind: .lesson, title: lessonId, slug: lessonId)]
+        case .product(let slug):
+            let name = productSummaries.first(where: { $0.slug == slug })?.name ?? "this chocolate"
+            reply = "Taste \(name) at room temperature and pair it with one contrasting flavor."
+            sources = [AIReplySource(kind: .product, title: name, slug: slug)]
+        case .cart:
+            reply = "Confirm delivery details, allergens, and whether this cart is a tasting set or a gift."
+            sources = [AIReplySource(kind: .shop, title: "Délice cart")]
+        case .dashboard, .catalog:
+            reply = "Choose one lesson, one practice goal, and one tasting note before adding more work."
+            sources = [AIReplySource(kind: .catalog, title: "Délice course catalog")]
+        case .shop:
+            reply = "Pick one chocolate for contrast, one for comfort, and confirm allergens before checkout."
+            sources = [AIReplySource(kind: .shop, title: "Délice shop")]
+        }
+
+        return AIReplyResponse(context: request.context, reply: reply, sources: sources)
+    }
 }

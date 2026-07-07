@@ -184,3 +184,62 @@ public struct AIPromptResponse: Codable, Equatable, Sendable {
         self.suggestions = suggestions
     }
 }
+
+public enum AIReplyRole: String, Codable, Sendable {
+    case user, assistant
+}
+
+public struct AIReplyHistoryMessage: Codable, Equatable, Sendable {
+    public let role: AIReplyRole
+    public let text: String
+
+    public init(role: AIReplyRole, text: String) {
+        self.role = role
+        self.text = text
+    }
+}
+
+public struct AIReplyRequest: Codable, Equatable, Sendable {
+    public let message: String
+    public let history: [AIReplyHistoryMessage]?
+    public let context: AIContext
+    public let locale: String?
+
+    public init(message: String,
+                history: [AIReplyHistoryMessage]? = nil,
+                context: AIContext,
+                locale: String? = nil) {
+        self.message = message
+        self.history = history
+        self.context = context
+        self.locale = locale
+    }
+}
+
+public enum AIReplySourceKind: String, Codable, Sendable {
+    case course, lesson, product, shop, catalog
+}
+
+public struct AIReplySource: Codable, Equatable, Sendable {
+    public let kind: AIReplySourceKind
+    public let title: String
+    public let slug: String?
+
+    public init(kind: AIReplySourceKind, title: String, slug: String? = nil) {
+        self.kind = kind
+        self.title = title
+        self.slug = slug
+    }
+}
+
+public struct AIReplyResponse: Codable, Equatable, Sendable {
+    public let context: AIContext
+    public let reply: String
+    public let sources: [AIReplySource]
+
+    public init(context: AIContext, reply: String, sources: [AIReplySource]) {
+        self.context = context
+        self.reply = reply
+        self.sources = sources
+    }
+}

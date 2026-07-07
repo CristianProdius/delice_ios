@@ -45,11 +45,11 @@ public struct WelcomeView: View {
     // MARK: - Language toggle
 
     private var languageToggle: some View {
-        HStack(spacing: 2) {
+        HStack(spacing: DeliceSpacing.xs) {
             langSegment("EN", .en)
             langSegment("RU", .ru)
         }
-        .padding(3)
+        .padding(DeliceSpacing.xs)
         .background(Capsule().fill(.black.opacity(0.30)))
         .overlay(Capsule().strokeBorder(.white.opacity(0.30), lineWidth: 1))
     }
@@ -62,8 +62,8 @@ public struct WelcomeView: View {
             Text(title)
                 .font(DeliceTypography.bodySemibold(size: 13))
                 .foregroundStyle(selected ? DeliceColors.brandPrimaryText : .white)
-                .padding(.horizontal, DeliceSpacing.sm + 2)
-                .padding(.vertical, 5)
+                .frame(minWidth: 44, minHeight: 44)
+                .contentShape(Capsule())
                 .background(Capsule().fill(selected ? DeliceColors.background : Color.clear))
         }
         .buttonStyle(.plain)
@@ -100,7 +100,7 @@ public struct WelcomeView: View {
                     .scaledToFit()
                     .frame(width: 220)
             } else {
-                VStack(spacing: 3) {
+                VStack(spacing: DeliceSpacing.xs) {
                     Text("DÉLICE")
                         .font(DeliceTypography.display(size: 34))
                         .tracking(5)

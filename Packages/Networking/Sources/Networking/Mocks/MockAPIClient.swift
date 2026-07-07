@@ -3,9 +3,11 @@ import Foundation
 public final class MockAPIClient: APIClientProtocol, @unchecked Sendable {
     public var simulatedLatency: TimeInterval = 0.25
     public var failNextRequest: APIError?
+    public private(set) var lastEndpoint: APIEndpoint?
     public init() {}
 
     public func send<T: Decodable>(_ endpoint: APIEndpoint) async throws -> T {
+        lastEndpoint = endpoint
         if let err = failNextRequest { failNextRequest = nil; throw err }
         try await Task.sleep(nanoseconds: UInt64(simulatedLatency * 1_000_000_000))
         let value: Any
@@ -52,6 +54,9 @@ public final class MockAPIClient: APIClientProtocol, @unchecked Sendable {
         case ("/api/mobile/ai/prompts", .post):
             let request = try Self.decodeBody(AIPromptRequest.self, from: endpoint.body)
             value = Fixtures.aiPrompts(context: request.context)
+        case ("/api/mobile/ai/reply", .post):
+            let request = try Self.decodeBody(AIReplyRequest.self, from: endpoint.body)
+            value = Fixtures.aiReply(request: request)
         case let (path, _) where path.contains("/lessons/"):
             let parts = path.split(separator: "/")
             value = Fixtures.lessonDetail(id: String(parts.last!), courseId: String(parts[parts.count - 3]))
@@ -65,6 +70,7 @@ public final class MockAPIClient: APIClientProtocol, @unchecked Sendable {
     }
 
     public func sendVoid(_ endpoint: APIEndpoint) async throws {
+        lastEndpoint = endpoint
         if let err = failNextRequest { failNextRequest = nil; throw err }
         try await Task.sleep(nanoseconds: UInt64(simulatedLatency * 1_000_000_000))
     }

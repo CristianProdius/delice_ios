@@ -18,4 +18,13 @@ public enum SignatureEndpoints {
             requiresAuth: false
         )
     }
+
+    public static func aiReply(_ request: AIReplyRequest) throws -> APIEndpoint {
+        APIEndpoint(
+            path: "/api/mobile/ai/reply",
+            method: .post,
+            body: try JSONEncoder().encode(request),
+            requiresAuth: false
+        )
+    }
 }

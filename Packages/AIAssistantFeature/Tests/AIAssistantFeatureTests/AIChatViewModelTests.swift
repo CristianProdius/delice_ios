@@ -5,7 +5,7 @@ import Networking
 final class AIChatViewModelTests: XCTestCase {
     @MainActor
     func testSendAppendsUserThenAssistantMessage() async {
-        let vm = AIChatViewModel(service: MockAIService())
+        let vm = AIChatViewModel(service: StaticAIService(reply: "Try a 31°C finish for dark chocolate."))
         XCTAssertEqual(vm.messages.count, 1) // welcome message
         vm.input = "Tell me about Madagascar cocoa"
         await vm.sendMessage()
@@ -17,7 +17,7 @@ final class AIChatViewModelTests: XCTestCase {
 
     @MainActor
     func testEmptyMessageIsIgnored() async {
-        let vm = AIChatViewModel(service: MockAIService())
+        let vm = AIChatViewModel(service: StaticAIService())
         vm.input = "   "
         await vm.sendMessage()
         XCTAssertEqual(vm.messages.count, 1) // unchanged
@@ -47,7 +47,7 @@ final class AIChatViewModelTests: XCTestCase {
     @MainActor
     func testLoadsContextualStarterPrompts() async {
         let vm = AIChatViewModel(
-            service: MockAIService(),
+            service: StaticAIService(),
             promptService: AIPromptService(api: MockAPIClient()),
             context: .course(courseSlug: "bean-to-bar"),
             locale: "en"
@@ -57,6 +57,27 @@ final class AIChatViewModelTests: XCTestCase {
 
         XCTAssertEqual(vm.visibleStarterPrompts.first?.id, "course-fit")
         XCTAssertEqual(vm.visibleStarterPrompts.first?.message, "Is Bean to Bar Fundamentals right for a beginner?")
+    }
+
+    @MainActor
+    func testAPIAIServiceSendsMessageHistoryAndContextToBackend() async throws {
+        let api = MockAPIClient()
+        api.simulatedLatency = 0
+        let service = APIAIService(
+            api: api,
+            context: .course(courseSlug: "bean-to-bar"),
+            locale: "en"
+        )
+        let reply = try await service.send(
+            message: "What should I practice first?",
+            history: [
+                AIChatMessage(role: .assistant, text: "Bonjour."),
+                AIChatMessage(role: .user, text: "I am starting Bean to Bar.")
+            ]
+        )
+
+        XCTAssertEqual(reply, "Start Bean to Bar Fundamentals with one focused tempering practice block.")
+        XCTAssertEqual(api.lastEndpoint?.path, "/api/mobile/ai/reply")
     }
 }
 
@@ -71,5 +92,17 @@ private final class RecordingAIService: AIServicing, @unchecked Sendable {
     func send(message: String, history: [AIChatMessage]) async throws -> String {
         sentMessages.append(message)
         return reply
+    }
+}
+
+private final class StaticAIService: AIServicing, @unchecked Sendable {
+    private let reply: String
+
+    init(reply: String = "Use one focused practice block before moving on.") {
+        self.reply = reply
+    }
+
+    func send(message: String, history: [AIChatMessage]) async throws -> String {
+        reply
     }
 }
