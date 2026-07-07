@@ -114,6 +114,7 @@ public final class AIChatViewModel {
         let trimmed = input.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, !isThinking else { return }
 
+        let previousMessages = messages
         let userMessage = AIChatMessage(role: .user, text: trimmed)
         messages.append(userMessage)
         input = ""
@@ -122,7 +123,7 @@ public final class AIChatViewModel {
         defer { isThinking = false }
 
         do {
-            let reply = try await service.send(message: trimmed, history: messages)
+            let reply = try await service.send(message: trimmed, history: previousMessages)
             messages.append(AIChatMessage(role: .assistant, text: reply))
         } catch {
             errorMessage = (error as? LocalizedError)?.errorDescription ?? "The assistant is taking a break. Try again in a moment."

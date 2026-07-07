@@ -45,6 +45,21 @@ final class AIChatViewModelTests: XCTestCase {
     }
 
     @MainActor
+    func testSendMessagePassesOnlyPreviousConversationAsHistory() async {
+        let service = RecordingAIService(reply: "Practice one controlled tempering batch first.")
+        let vm = AIChatViewModel(service: service)
+        vm.input = "What should I practice today?"
+
+        await vm.sendMessage()
+
+        XCTAssertEqual(service.sentMessages, ["What should I practice today?"])
+        XCTAssertEqual(service.sentHistories.count, 1)
+        XCTAssertEqual(service.sentHistories[0].count, 1)
+        XCTAssertEqual(service.sentHistories[0][0].role, .assistant)
+        XCTAssertFalse(service.sentHistories[0].contains { $0.text == "What should I practice today?" })
+    }
+
+    @MainActor
     func testLoadsContextualStarterPrompts() async {
         let vm = AIChatViewModel(
             service: StaticAIService(),
@@ -84,6 +99,7 @@ final class AIChatViewModelTests: XCTestCase {
 private final class RecordingAIService: AIServicing, @unchecked Sendable {
     private let reply: String
     private(set) var sentMessages: [String] = []
+    private(set) var sentHistories: [[AIChatMessage]] = []
 
     init(reply: String) {
         self.reply = reply
@@ -91,6 +107,7 @@ private final class RecordingAIService: AIServicing, @unchecked Sendable {
 
     func send(message: String, history: [AIChatMessage]) async throws -> String {
         sentMessages.append(message)
+        sentHistories.append(history)
         return reply
     }
 }
