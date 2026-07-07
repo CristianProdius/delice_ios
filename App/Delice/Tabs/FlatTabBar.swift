@@ -13,23 +13,23 @@ struct FlatTabBar: View {
             HStack(spacing: 0) {
                 tabButton(.learning,
                           icon: "graduationcap.fill",
-                          label: String(localized: "tab.learning", defaultValue: "Learning"))
+                          label: appString(localized: "tab.learning", defaultValue: "Learning"))
                 tabButton(.shop,
                           icon: "bag.fill",
-                          label: String(localized: "tab.shop", defaultValue: "Shop"))
+                          label: appString(localized: "tab.shop", defaultValue: "Shop"))
                 tabButton(.catalog,
                           icon: "book.fill",
-                          label: String(localized: "tab.catalog", defaultValue: "School"))
+                          label: appString(localized: "tab.catalog", defaultValue: "School"))
                 tabButton(.chat,
                           icon: "sparkles",
-                          label: String(localized: "tab.chat", defaultValue: "Chat"))
+                          label: appString(localized: "tab.chat", defaultValue: "Chat"))
                 tabButton(.profile,
                           icon: "person.crop.circle.fill",
-                          label: String(localized: "tab.profile", defaultValue: "Profile"))
+                          label: appString(localized: "tab.profile", defaultValue: "Profile"))
             }
-            .padding(.top, 8)
-            .padding(.horizontal, 4)
-            .background(.regularMaterial)
+            .padding(.top, DeliceSpacing.sm)
+            .padding(.horizontal, DeliceSpacing.xs)
+            .background(DeliceColors.cardSurface)
         }
     }
 
@@ -41,11 +41,12 @@ struct FlatTabBar: View {
         } label: {
             VStack(spacing: 3) {
                 Image(systemName: icon)
-                    .font(.system(size: 19, weight: .medium))
+                    .font(DeliceTypography.bodyMedium(size: 18))
                     .symbolRenderingMode(.hierarchical)
                 Text(label)
-                    .font(.system(size: 10, weight: .medium))
+                    .font(DeliceTypography.bodyMedium(size: 11))
                     .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                 Circle()
                     .fill(isSelected ? DeliceColors.brandAccent : Color.clear)
                     .frame(width: 4, height: 4)
@@ -53,7 +54,8 @@ struct FlatTabBar: View {
             }
             .foregroundStyle(isSelected ? DeliceColors.brandPrimaryText : DeliceColors.mutedFG)
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 4)
+            .frame(minHeight: 44)
+            .padding(.vertical, DeliceSpacing.xs)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

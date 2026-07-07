@@ -12,19 +12,19 @@ struct DashboardStatsRow: View {
             statChip(
                 icon: "graduationcap.fill",
                 value: "\(enrolledCount)",
-                label: String(localized: "dashboard.stat.enrolled", defaultValue: "Enrolled")
+                label: appString(localized: "dashboard.stat.enrolled", defaultValue: "Enrolled")
             )
             divider
             statChip(
                 icon: "play.rectangle.fill",
                 value: "\(completedLessons)/\(totalLessons)",
-                label: String(localized: "dashboard.stat.lessons", defaultValue: "Lessons")
+                label: appString(localized: "dashboard.stat.lessons", defaultValue: "Lessons")
             )
             divider
             statChip(
                 icon: "chart.bar.fill",
                 value: "\(Int(overallPercent))%",
-                label: String(localized: "dashboard.stat.progress", defaultValue: "Progress")
+                label: appString(localized: "dashboard.stat.progress", defaultValue: "Progress")
             )
         }
         .padding(.vertical, DeliceSpacing.md)
@@ -45,7 +45,7 @@ struct DashboardStatsRow: View {
     private func statChip(icon: String, value: String, label: String) -> some View {
         VStack(spacing: 4) {
             Image(systemName: icon)
-                .font(.system(size: 14))
+                .font(DeliceTypography.bodySemibold(size: 14))
                 .foregroundStyle(DeliceColors.brandAccent)
                 .accessibilityHidden(true)
             Text(value)

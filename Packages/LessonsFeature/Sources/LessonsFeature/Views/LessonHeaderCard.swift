@@ -12,7 +12,7 @@ struct LessonHeaderCard: View {
                 Rectangle()
                     .fill(DeliceColors.brandAccent)
                     .frame(width: 18, height: 1.5)
-                Text(String(localized: "lesson.eyebrow",
+                Text(appString(localized: "lesson.eyebrow",
                             defaultValue: "LESSON"))
                     .font(DeliceTypography.bodySemibold(size: 11))
                     .foregroundStyle(DeliceColors.brandAccent)
@@ -22,10 +22,10 @@ struct LessonHeaderCard: View {
                     Spacer()
                     HStack(spacing: 4) {
                         Image(systemName: "checkmark.seal.fill")
-                            .font(.system(size: 11))
+                            .font(DeliceTypography.bodySemibold(size: 11))
                             .foregroundStyle(.white)
                             .accessibilityHidden(true)
-                        Text(String(localized: "lesson.completed",
+                        Text(appString(localized: "lesson.completed",
                                     defaultValue: "Completed"))
                             .font(DeliceTypography.bodySemibold(size: 11))
                             .foregroundStyle(.white)
@@ -33,11 +33,7 @@ struct LessonHeaderCard: View {
                     }
                     .padding(.horizontal, 10).padding(.vertical, 5)
                     .background(
-                        Capsule().fill(LinearGradient(
-                            colors: [Color(red: 0.13, green: 0.65, blue: 0.34),
-                                     Color(red: 0.10, green: 0.55, blue: 0.28)],
-                            startPoint: .leading, endPoint: .trailing
-                        ))
+                        Capsule().fill(DeliceColors.skillLevelBeginner)
                     )
                 }
             }
@@ -59,7 +55,7 @@ struct LessonHeaderCard: View {
                 if let secs = lesson.durationSeconds {
                     HStack(spacing: 5) {
                         Image(systemName: "clock")
-                            .font(.system(size: 11))
+                            .font(DeliceTypography.bodySemibold(size: 11))
                             .accessibilityHidden(true)
                         Text(formatDuration(secs))
                             .font(DeliceTypography.body(size: 12))
@@ -69,9 +65,9 @@ struct LessonHeaderCard: View {
                 if lesson.quiz?.enabled == true {
                     HStack(spacing: 5) {
                         Image(systemName: "checkmark.circle")
-                            .font(.system(size: 11))
+                            .font(DeliceTypography.bodySemibold(size: 11))
                             .accessibilityHidden(true)
-                        Text(String(localized: "lesson.hasQuiz",
+                        Text(appString(localized: "lesson.hasQuiz",
                                     defaultValue: "Knowledge check"))
                             .font(DeliceTypography.body(size: 12))
                     }

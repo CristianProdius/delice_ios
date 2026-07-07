@@ -34,8 +34,8 @@ struct GoogleSignInButton: View {
 
     private var label: String {
         switch variant {
-        case .full:    String(localized: "auth.continueGoogle", defaultValue: "Continue with Google")
-        case .compact: String(localized: "auth.google", defaultValue: "Google")
+        case .full:    appString(localized: "auth.continueGoogle", defaultValue: "Continue with Google")
+        case .compact: appString(localized: "auth.google", defaultValue: "Google")
         }
     }
 }

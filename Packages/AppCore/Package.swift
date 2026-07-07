@@ -9,9 +9,10 @@ let package = Package(
     ],
     dependencies: [
         .package(path: "../Networking"),
+        .package(path: "../DesignSystem"),
     ],
     targets: [
-        .target(name: "AppCore", dependencies: ["Networking"]),
+        .target(name: "AppCore", dependencies: ["Networking", "DesignSystem"]),
         .testTarget(name: "AppCoreTests", dependencies: ["AppCore"]),
     ]
 )

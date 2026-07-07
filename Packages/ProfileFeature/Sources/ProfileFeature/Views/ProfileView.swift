@@ -29,21 +29,21 @@ public struct ProfileView: View {
                     membershipCard
 
                     ProfileSettingsGroup(
-                        title: String(localized: "profile.section.preferences",
+                        title: appString(localized: "profile.section.preferences",
                                       defaultValue: "Preferences")
                     ) {
                         VStack(alignment: .leading, spacing: 6) {
                             HStack(spacing: DeliceSpacing.md) {
                                 ZStack {
-                                    RoundedRectangle(cornerRadius: 8)
+                                    RoundedRectangle(cornerRadius: DeliceRadius.md)
                                         .fill(DeliceColors.brandAccent.opacity(0.18))
                                         .frame(width: 32, height: 32)
                                     Image(systemName: "globe")
-                                        .font(.system(size: 14))
+                                        .font(DeliceTypography.bodyMedium(size: 14))
                                         .foregroundStyle(DeliceColors.brandPrimaryText)
                                         .accessibilityHidden(true)
                                 }
-                                Text(String(localized: "profile.language",
+                                Text(appString(localized: "profile.language",
                                             defaultValue: "Language"))
                                     .font(DeliceTypography.bodyMedium(size: 15))
                                     .foregroundStyle(DeliceColors.foreground)
@@ -63,15 +63,15 @@ public struct ProfileView: View {
 
                             HStack(spacing: DeliceSpacing.md) {
                                 ZStack {
-                                    RoundedRectangle(cornerRadius: 8)
+                                    RoundedRectangle(cornerRadius: DeliceRadius.md)
                                         .fill(DeliceColors.brandAccent.opacity(0.18))
                                         .frame(width: 32, height: 32)
                                     Image(systemName: appearanceIcon)
-                                        .font(.system(size: 14))
+                                        .font(DeliceTypography.bodyMedium(size: 14))
                                         .foregroundStyle(DeliceColors.brandPrimaryText)
                                         .accessibilityHidden(true)
                                 }
-                                Text(String(localized: "profile.theme",
+                                Text(appString(localized: "profile.theme",
                                             defaultValue: "Theme"))
                                     .font(DeliceTypography.bodyMedium(size: 15))
                                     .foregroundStyle(DeliceColors.foreground)
@@ -91,39 +91,39 @@ public struct ProfileView: View {
                     }
 
                     ProfileSettingsGroup(
-                        title: String(localized: "profile.section.about",
+                        title: appString(localized: "profile.section.about",
                                       defaultValue: "About")
                     ) {
                         ProfileSettingsRow(
                             icon: "info.circle.fill",
-                            title: String(localized: "profile.version",
+                            title: appString(localized: "profile.version",
                                           defaultValue: "App version"),
                             value: appVersion
                         )
                         Divider().padding(.leading, DeliceSpacing.xxl + DeliceSpacing.xs)
                         ProfileSettingsRow(
                             icon: "envelope.fill",
-                            title: String(localized: "profile.feedback",
+                            title: appString(localized: "profile.feedback",
                                           defaultValue: "Send feedback"),
                             action: { openFeedback() }
                         )
                         Divider().padding(.leading, DeliceSpacing.xxl + DeliceSpacing.xs)
                         ProfileSettingsRow(
                             icon: "lock.shield.fill",
-                            title: String(localized: "profile.privacy",
+                            title: appString(localized: "profile.privacy",
                                           defaultValue: "Privacy policy"),
                             action: { openURL("https://delice.academy/privacy") }
                         )
                         Divider().padding(.leading, DeliceSpacing.xxl + DeliceSpacing.xs)
                         ProfileSettingsRow(
                             icon: "doc.text.fill",
-                            title: String(localized: "profile.terms",
+                            title: appString(localized: "profile.terms",
                                           defaultValue: "Terms of service"),
                             action: { openURL("https://delice.academy/terms") }
                         )
                     }
 
-                    Button(String(localized: "profile.signOut",
+                    Button(appString(localized: "profile.signOut",
                                   defaultValue: "Sign out")) {
                         confirmSignOut = true
                     }
@@ -142,24 +142,24 @@ public struct ProfileView: View {
         .toolbar(.hidden, for: .navigationBar)
         #endif
         .confirmationDialog(
-            String(localized: "profile.signOutConfirm",
+            appString(localized: "profile.signOutConfirm",
                    defaultValue: "Sign out of your account?"),
             isPresented: $confirmSignOut, titleVisibility: .visible
         ) {
-            Button(String(localized: "profile.signOut", defaultValue: "Sign out"),
+            Button(appString(localized: "profile.signOut", defaultValue: "Sign out"),
                    role: .destructive) {
                 Task { await viewModel.signOut() }
             }
-            Button(String(localized: "common.cancel", defaultValue: "Cancel"),
+            Button(appString(localized: "common.cancel", defaultValue: "Cancel"),
                    role: .cancel) {}
         }
         .alert(
-            String(localized: "profile.feedback", defaultValue: "Send feedback"),
+            appString(localized: "profile.feedback", defaultValue: "Send feedback"),
             isPresented: $showFeedbackPlaceholder
         ) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text(String(localized: "profile.feedbackMessage",
+            Text(appString(localized: "profile.feedbackMessage",
                         defaultValue: "Email us at hello@delice.academy"))
         }
     }
@@ -167,7 +167,7 @@ public struct ProfileView: View {
     private var membershipCard: some View {
         HStack(spacing: DeliceSpacing.md) {
             VStack(alignment: .leading, spacing: 2) {
-                Text(String(localized: "profile.role",
+                Text(appString(localized: "profile.role",
                             defaultValue: "Role"))
                     .font(DeliceTypography.body(size: 11))
                     .foregroundStyle(DeliceColors.mutedFG)
@@ -178,7 +178,7 @@ public struct ProfileView: View {
             }
             Spacer()
             Image(systemName: "graduationcap.fill")
-                .font(.system(size: 24))
+                .font(DeliceTypography.displayBold(size: 24))
                 .foregroundStyle(DeliceColors.brandAccent)
                 .accessibilityHidden(true)
         }
@@ -194,7 +194,7 @@ public struct ProfileView: View {
     private var footer: some View {
         VStack(spacing: 6) {
             DeliceLogo(height: 36)
-            Text(String(localized: "profile.versionNote",
+            Text(appString(localized: "profile.versionNote",
                         defaultValue: "Délice iOS v0.1 — Phase 1 MVP"))
                 .font(DeliceTypography.body(size: 11))
                 .foregroundStyle(DeliceColors.mutedFG)
@@ -219,12 +219,12 @@ public struct ProfileView: View {
     private var headerTitle: String {
         let first = viewModel.user?.firstName?.trimmingCharacters(in: .whitespaces) ?? ""
         if !first.isEmpty { return first }
-        return String(localized: "tab.profile", defaultValue: "Profile")
+        return appString(localized: "tab.profile", defaultValue: "Profile")
     }
 
     private var headerSubtitle: String {
         if let email = viewModel.user?.email, !email.isEmpty { return email }
-        return String(localized: "profile.headerSubtitleFallback",
+        return appString(localized: "profile.headerSubtitleFallback",
                       defaultValue: "Your account")
     }
 

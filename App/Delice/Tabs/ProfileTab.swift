@@ -2,6 +2,7 @@ import SwiftUI
 import AppCore
 import AuthFeature
 import ProfileFeature
+import DesignSystem
 
 struct ProfileTab: View {
     @Environment(SessionStore.self) private var session
@@ -16,7 +17,7 @@ struct ProfileTab: View {
                 appearance: appearance,
                 auth: AuthService(api: Container.shared.app.api)
             ))
-            .navigationTitle(String(localized: "tab.profile", defaultValue: "Profile"))
+            .navigationTitle(appString(localized: "tab.profile", defaultValue: "Profile"))
         }
     }
 }

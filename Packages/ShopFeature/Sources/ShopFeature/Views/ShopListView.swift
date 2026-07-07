@@ -27,8 +27,8 @@ public struct ShopListView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
                     PageHeader(
-                        title: String(localized: "tab.shop", defaultValue: "Shop"),
-                        subtitle: String(localized: "shop.headerSubtitle",
+                        title: appString(localized: "tab.shop", defaultValue: "Shop"),
+                        subtitle: appString(localized: "shop.headerSubtitle",
                                           defaultValue: "Crafted in small batches"),
                         avatarInitials: session.user?.initials,
                         avatarImageURL: session.user?.imageURL
@@ -36,7 +36,7 @@ public struct ShopListView: View {
                         HeaderIconButton(
                             systemName: "bag.fill",
                             badgeCount: cart.totalQuantity,
-                            accessibilityLabel: String(localized: "shop.cart",
+                            accessibilityLabel: appString(localized: "shop.cart",
                                                        defaultValue: "Cart"),
                             action: onCartTap
                         )
@@ -102,14 +102,14 @@ public struct ShopListView: View {
     private func errorState(_ err: String) -> some View {
         VStack(spacing: DeliceSpacing.md) {
             Image(systemName: "wifi.exclamationmark")
-                .font(.system(size: 32))
+                .font(DeliceTypography.displayBold(size: 30))
                 .foregroundStyle(DeliceColors.mutedFG)
                 .accessibilityHidden(true)
             Text(err)
                 .font(DeliceTypography.body())
                 .foregroundStyle(DeliceColors.secondaryFG)
                 .multilineTextAlignment(.center)
-            Button(String(localized: "common.retry", defaultValue: "Retry")) {
+            Button(appString(localized: "common.retry", defaultValue: "Retry")) {
                 Task { await viewModel.loadProducts() }
             }
             .buttonStyle(DeliceButtonStyle.secondary)

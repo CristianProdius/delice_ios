@@ -7,10 +7,19 @@ import Networking
 struct LearningTab: View {
     @Environment(SessionStore.self) private var session
     @Environment(LocaleStore.self) private var locale
+    @Binding var pendingDeepLink: AppDeepLink?
     @State private var path = NavigationPath()
     @State private var showNotifications = false
     var switchToCatalog: () -> Void
     var switchToChat: () -> Void
+
+    init(pendingDeepLink: Binding<AppDeepLink?> = .constant(nil),
+         switchToCatalog: @escaping () -> Void,
+         switchToChat: @escaping () -> Void) {
+        self._pendingDeepLink = pendingDeepLink
+        self.switchToCatalog = switchToCatalog
+        self.switchToChat = switchToChat
+    }
 
     enum Destination: Hashable {
         case lesson(courseId: String, lessonId: String)
@@ -72,6 +81,20 @@ struct LearningTab: View {
                 NotificationsView()
             }
             .task { await Container.shared.progressOutbox.drain() }
+            .onAppear { consumePendingDeepLink() }
+            .onChange(of: pendingDeepLink) { _, _ in consumePendingDeepLink() }
+        }
+    }
+
+    private func consumePendingDeepLink() {
+        guard let pendingDeepLink else { return }
+        switch pendingDeepLink {
+        case .lesson(let courseId, let lessonId):
+            path = NavigationPath()
+            path.append(Destination.lesson(courseId: courseId, lessonId: lessonId))
+            self.pendingDeepLink = nil
+        case .course, .product, .cart:
+            break
         }
     }
 }

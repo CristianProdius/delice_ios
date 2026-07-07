@@ -1,2904 +1,2970 @@
 {
-  "sourceLanguage" : "en",
-  "strings" : {
-    "auth.comingSoonTitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Coming soon"
+  "sourceLanguage": "en",
+  "strings": {
+    "auth.comingSoonTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coming soon"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "În curând"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "În curând"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Скоро"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скоро"
           }
         }
       }
     },
-    "auth.continueGoogle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continue with Google"
+    "auth.continueGoogle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue with Google"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continuă cu Google"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuă cu Google"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Продолжить с Google"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжить с Google"
           }
         }
       }
     },
-    "auth.createAccount" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Create account"
+    "auth.createAccount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create account"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Creează cont"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creează cont"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Создать аккаунт"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создать аккаунт"
           }
         }
       }
     },
-    "auth.emailLabel" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Email Address"
+    "auth.emailLabel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email Address"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adresă de email"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresă de email"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Адрес электронной почты"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Адрес электронной почты"
           }
         }
       }
     },
-    "auth.firstName" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "First name"
+    "auth.firstName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First name"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prenume"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prenume"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Имя"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Имя"
           }
         }
       }
     },
-    "auth.footerBrand" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Délice"
+    "auth.footerBrand": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Délice"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Délice"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Délice"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Délice"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Délice"
           }
         }
       }
     },
-    "auth.footerTagline" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chocolate & Berries"
+    "auth.footerTagline": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chocolate & Berries"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ciocolată & Fructe de pădure"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciocolată & Fructe de pădure"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Шоколад и ягоды"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шоколад и ягоды"
           }
         }
       }
     },
-    "auth.forgotPassword" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Forgot password?"
+    "auth.forgotPassword": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forgot password?"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ai uitat parola?"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai uitat parola?"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Забыли пароль?"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Забыли пароль?"
           }
         }
       }
     },
-    "auth.forgotPasswordComingSoon" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Password recovery will be available once our team finishes the backend integration."
+    "auth.forgotPasswordComingSoon": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password recovery will be available once our team finishes the backend integration."
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Recuperarea parolei va fi disponibilă în curând."
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperarea parolei va fi disponibilă în curând."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Восстановление пароля скоро будет доступно."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Восстановление пароля скоро будет доступно."
           }
         }
       }
     },
-    "auth.forgotPasswordTitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Forgot password?"
+    "auth.forgotPasswordTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forgot password?"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ai uitat parola?"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai uitat parola?"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Забыли пароль?"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Забыли пароль?"
           }
         }
       }
     },
-    "auth.google" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Google"
+    "auth.google": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Google"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Google"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google"
           }
         }
       }
     },
-    "auth.googleComingSoon" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign in with Google will be available once our team finishes the backend integration."
+    "auth.googleComingSoon": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with Google will be available once our team finishes the backend integration."
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Autentificarea cu Google va fi disponibilă în curând."
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autentificarea cu Google va fi disponibilă în curând."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вход через Google скоро будет доступен."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Вход через Google скоро будет доступен."
           }
         }
       }
     },
-    "auth.haveAccountQ" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Already have an account?"
+    "auth.haveAccountQ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already have an account?"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ai deja cont?"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ai deja cont?"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Уже есть аккаунт?"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уже есть аккаунт?"
           }
         }
       }
     },
-    "auth.lastName" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Last name"
+    "auth.lastName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last name"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nume"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nume"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Фамилия"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Фамилия"
           }
         }
       }
     },
-    "auth.login" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Login"
+    "auth.login": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Login"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conectare"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectare"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Войти"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Войти"
           }
         }
       }
     },
-    "auth.loginHeading" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Login to your account"
+    "auth.loginHeading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Login to your account"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conectează-te în cont"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectează-te în cont"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Войти в аккаунт"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Войти в аккаунт"
           }
         }
       }
     },
-    "auth.loginSubheading" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Please enter your details to login."
+    "auth.loginSubheading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please enter your details to login."
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Te rugăm să introduci datele tale."
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te rugăm să introduci datele tale."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Пожалуйста, введите данные для входа."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пожалуйста, введите данные для входа."
           }
         }
       }
     },
-    "auth.noAccountQ" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Don't have an account?"
+    "auth.noAccountQ": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't have an account?"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nu ai cont?"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu ai cont?"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Нет аккаунта?"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет аккаунта?"
           }
         }
       }
     },
-    "auth.orContinueWith" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Or continue with"
+    "auth.orContinueWith": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Or continue with"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sau continuă cu"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sau continuă cu"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Или продолжите с"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Или продолжите с"
           }
         }
       }
     },
-    "auth.password" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Password"
+    "auth.password": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Password"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Parolă"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parolă"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Пароль"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пароль"
           }
         }
       }
     },
-    "auth.register" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Register"
+    "auth.register": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Register"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Înregistrare"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Înregistrare"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Зарегистрироваться"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зарегистрироваться"
           }
         }
       }
     },
-    "auth.registerHeading" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Create your account"
+    "auth.registerHeading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create your account"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Creează-ți contul"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creează-ți contul"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Создайте аккаунт"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создайте аккаунт"
           }
         }
       }
     },
-    "auth.registerSubheading" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Join Délice to enroll in courses and order chocolate."
+    "auth.registerSubheading": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join Délice to enroll in courses and order chocolate."
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alătură-te Délice pentru cursuri și ciocolată."
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alătură-te Délice pentru cursuri și ciocolată."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Присоединяйтесь к Délice — курсы и шоколад."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Присоединяйтесь к Délice — курсы и шоколад."
           }
         }
       }
     },
-    "auth.signIn" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign in"
+    "auth.signIn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conectare"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectare"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Войти"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Войти"
           }
         }
       }
     },
-    "auth.tagline" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chocolate & Berries"
+    "auth.tagline": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chocolate & Berries"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ciocolată & Fructe de pădure"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ciocolată & Fructe de pădure"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Шоколад и ягоды"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Шоколад и ягоды"
           }
         }
       }
     },
-    "blog.eyebrow" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FROM THE BLOG"
+    "auth.welcome": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DE PE BLOG"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bun venit"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ИЗ БЛОГА"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добро пожаловать"
           }
         }
       }
     },
-    "blog.readMore" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Read more"
+    "auth.welcomeTagline": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Learn the art of chocolate and pastry — from your first ganache to showpiece desserts."
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Citește mai mult"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Învață arta ciocolatei și a patiseriei — de la primul ganache la deserturi de prezentare."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Читать далее"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Освойте искусство шоколада и кондитерского дела — от первого ганаша до эффектных десертов."
           }
         }
       }
     },
-    "cart.checkout" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continue to checkout"
+    "blog.eyebrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FROM THE BLOG"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continuă la plată"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DE PE BLOG"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Перейти к оплате"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ИЗ БЛОГА"
           }
         }
       }
     },
-    "cart.checkoutHint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Secure payment on delice.academy. Opens in an in-app browser."
+    "blog.readMore": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read more"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plată securizată pe delice.academy. Se deschide în browser intern."
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Citește mai mult"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Безопасная оплата на delice.academy. Открывается во встроенном браузере."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Читать далее"
           }
         }
       }
     },
-    "cart.emptyBody" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Browse the shop and add some chocolate to get started."
+    "cart.checkout": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue to checkout"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Răsfoiește magazinul și adaugă ciocolată."
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuă la plată"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Откройте магазин и добавьте шоколад."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перейти к оплате"
           }
         }
       }
     },
-    "cart.emptyTitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your cart is empty"
+    "cart.checkoutHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secure payment on delice.academy. Opens in an in-app browser."
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Coșul tău este gol"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plată securizată pe delice.academy. Se deschide în browser intern."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Корзина пуста"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Безопасная оплата на delice.academy. Открывается во встроенном браузере."
           }
         }
       }
     },
-    "cart.remove" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove"
+    "cart.emptyBody": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browse the shop and add some chocolate to get started."
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Șterge"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Răsfoiește magazinul și adaugă ciocolată."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Удалить"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откройте магазин и добавьте шоколад."
           }
         }
       }
     },
-    "cart.subtotal" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Subtotal"
+    "cart.emptyTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your cart is empty"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Subtotal"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coșul tău este gol"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сумма"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Корзина пуста"
           }
         }
       }
     },
-    "cart.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cart"
+    "cart.remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Coș"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Корзина"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить"
           }
         }
       }
     },
-    "catalog.cat.course" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Courses"
+    "cart.subtotal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subtotal"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cursuri"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subtotal"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Курсы"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сумма"
           }
         }
       }
     },
-    "catalog.cat.event" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Events"
+    "cart.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cart"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Evenimente"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coș"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "События"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Корзина"
           }
         }
       }
     },
-    "catalog.cat.masterclass" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Masterclasses"
+    "catalog.cat.course": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Courses"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Masterclass-uri"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursuri"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Мастер-классы"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Курсы"
           }
         }
       }
     },
-    "catalog.cat.workshop" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Workshops"
+    "catalog.cat.event": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Events"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ateliere"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evenimente"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Воркшопы"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "События"
           }
         }
       }
     },
-    "catalog.clearFilters" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clear filters"
+    "catalog.cat.masterclass": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masterclasses"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Șterge filtrele"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masterclass-uri"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сбросить фильтры"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Мастер-классы"
           }
         }
       }
     },
-    "catalog.headerSubtitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Master the craft of chocolate"
+    "catalog.cat.workshop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workshops"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stăpânește arta ciocolatei"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ateliere"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Овладей искусством шоколада"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Воркшопы"
           }
         }
       }
     },
-    "catalog.heroSubtitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "From bean to bar — pick a course and start learning today."
+    "catalog.clearFilters": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear filters"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "De la fasole la baton — alege un curs și începe să înveți astăzi."
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge filtrele"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "От боба до плитки — выберите курс и начните учиться сегодня."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сбросить фильтры"
           }
         }
       }
     },
-    "catalog.heroTitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Master the craft"
+    "catalog.headerSubtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Master the craft of chocolate"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stăpânește arta"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stăpânește arta ciocolatei"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Овладей мастерством"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Овладей искусством шоколада"
           }
         }
       }
     },
-    "catalog.noMatches" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No courses match your filters."
+    "catalog.heroSubtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From bean to bar — pick a course and start learning today."
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Niciun curs nu corespunde filtrelor tale."
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De la fasole la baton — alege un curs și începe să înveți astăzi."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Нет курсов, соответствующих фильтрам."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "От боба до плитки — выберите курс и начните учиться сегодня."
           }
         }
       }
     },
-    "catalog.searchPlaceholder" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search courses"
+    "catalog.heroTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Master the craft"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Caută cursuri"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stăpânește arta"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Поиск курсов"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Овладей мастерством"
           }
         }
       }
     },
-    "catalog.section" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DÉLICE SCHOOL"
+    "catalog.noMatches": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No courses match your filters."
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ȘCOALA DÉLICE"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niciun curs nu corespunde filtrelor tale."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ШКОЛА DÉLICE"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет курсов, соответствующих фильтрам."
           }
         }
       }
     },
-    "catalog.skill.advanced" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Advanced"
+    "catalog.searchPlaceholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search courses"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Avansat"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caută cursuri"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Продвинутый"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поиск курсов"
           }
         }
       }
     },
-    "catalog.skill.beginner" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Beginner"
+    "catalog.section": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DÉLICE SCHOOL"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Începător"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ȘCOALA DÉLICE"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Начинающий"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ШКОЛА DÉLICE"
           }
         }
       }
     },
-    "catalog.skill.intermediate" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Intermediate"
+    "catalog.skill.advanced": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advanced"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Intermediar"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avansat"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Средний"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продвинутый"
           }
         }
       }
     },
-    "catalog.title" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "School"
+    "catalog.skill.beginner": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beginner"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Școală"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Începător"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Школа"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Начинающий"
           }
         }
       }
     },
-    "common.cancel" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancel"
+    "catalog.skill.intermediate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intermediate"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Anulează"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intermediar"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отмена"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Средний"
           }
         }
       }
     },
-    "common.clear" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Clear"
+    "catalog.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "School"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Șterge"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Școală"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Очистить"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Школа"
           }
         }
       }
     },
-    "common.close" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Close"
+    "common.back": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Închide"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Înapoi"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Закрыть"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Назад"
           }
         }
       }
     },
-    "common.retry" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retry"
+    "common.cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reîncearcă"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulează"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Повторить"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отмена"
           }
         }
       }
     },
-    "common.search" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Search"
+    "common.clear": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Caută"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șterge"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Поиск"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистить"
           }
         }
       }
     },
-    "course.aboutEyebrow" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ABOUT THIS COURSE"
+    "common.close": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DESPRE ACEST CURS"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Închide"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ОБ ЭТОМ КУРСЕ"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрыть"
           }
         }
       }
     },
-    "course.curriculum" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Curriculum"
+    "common.retry": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Curriculum"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reîncearcă"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Программа"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторить"
           }
         }
       }
     },
-    "course.curriculumEyebrow" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CURRICULUM"
+    "common.search": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CURRICULUM"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caută"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ПРОГРАММА"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поиск"
           }
         }
       }
     },
-    "course.enrollCTA" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enroll — "
+    "course.aboutEyebrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ABOUT THIS COURSE"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Înscrie-te — "
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DESPRE ACEST CURS"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Записаться — "
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ОБ ЭТОМ КУРСЕ"
           }
         }
       }
     },
-    "course.enrollHint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lifetime access. Apple in-app purchase."
+    "course.curriculum": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curriculum"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Acces pe viață. Achiziție Apple."
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curriculum"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Пожизненный доступ. Покупка через Apple."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Программа"
           }
         }
       }
     },
-    "course.eyebrow.course" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "COURSE"
+    "course.curriculumEyebrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CURRICULUM"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CURS"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CURRICULUM"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "КУРС"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПРОГРАММА"
           }
         }
       }
     },
-    "course.eyebrow.event" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EVENT"
+    "course.enrollCTA": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enroll — "
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EVENIMENT"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Înscrie-te — "
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "СОБЫТИЕ"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Записаться — "
           }
         }
       }
     },
-    "course.eyebrow.masterclass" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MASTERCLASS"
+    "course.enrollHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lifetime access. Apple in-app purchase."
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MASTERCLASS"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acces pe viață. Achiziție Apple."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "МАСТЕР-КЛАСС"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пожизненный доступ. Покупка через Apple."
           }
         }
       }
     },
-    "course.eyebrow.workshop" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WORKSHOP"
+    "course.eyebrow.course": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "COURSE"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ATELIER"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CURS"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "МАСТЕРСКАЯ"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "КУРС"
           }
         }
       }
     },
-    "course.lessonsCount" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%d lessons"
+    "course.eyebrow.event": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EVENT"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%d lecții"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EVENIMENT"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%d уроков"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "СОБЫТИЕ"
           }
         }
       }
     },
-    "course.whatYoullLearnEyebrow" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WHAT YOU'LL LEARN"
+    "course.eyebrow.masterclass": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MASTERCLASS"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CE VEI ÎNVĂȚA"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MASTERCLASS"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ЧТО ВЫ ИЗУЧИТЕ"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "МАСТЕР-КЛАСС"
           }
         }
       }
     },
-    "dashboard.browseCourses" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Browse courses"
+    "course.eyebrow.workshop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WORKSHOP"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Răsfoiește cursuri"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ATELIER"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Просмотреть курсы"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "МАСТЕРСКАЯ"
           }
         }
       }
     },
-    "dashboard.continueEyebrow" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CONTINUE LEARNING"
+    "course.lessonsCount": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d lessons"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CONTINUĂ ÎNVĂȚAREA"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d lecții"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ПРОДОЛЖИТЕ ОБУЧЕНИЕ"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d уроков"
           }
         }
       }
     },
-    "dashboard.continueJourney" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continue your journey."
+    "course.whatYoullLearnEyebrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WHAT YOU'LL LEARN"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continuă călătoria ta."
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CE VEI ÎNVĂȚA"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Продолжите своё путешествие."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ЧТО ВЫ ИЗУЧИТЕ"
           }
         }
       }
     },
-    "dashboard.eyebrow" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MY LEARNING"
+    "dashboard.browseCourses": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browse courses"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ÎNVĂȚAREA MEA"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Răsfoiește cursuri"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "МОЁ ОБУЧЕНИЕ"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Просмотреть курсы"
           }
         }
       }
     },
-    "dashboard.helloFriend" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hello, friend"
+    "dashboard.continueEyebrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONTINUE LEARNING"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salut, prietene"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONTINUĂ ÎNVĂȚAREA"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Привет, друг"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПРОДОЛЖИТЕ ОБУЧЕНИЕ"
           }
         }
       }
     },
-    "dashboard.helloName" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hello, %@"
+    "dashboard.continueJourney": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue your journey."
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Salut, %@"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuă călătoria ta."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Привет, %@"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжите своё путешествие."
           }
         }
       }
     },
-    "dashboard.heroSubtitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continue your chocolate journey."
+    "dashboard.eyebrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MY LEARNING"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continuă călătoria ta cu ciocolată."
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ÎNVĂȚAREA MEA"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Продолжите своё шоколадное путешествие."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "МОЁ ОБУЧЕНИЕ"
           }
         }
       }
     },
-    "dashboard.noCourses" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enroll in your first course to start your chocolate journey."
+    "dashboard.helloFriend": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hello, friend"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Înscrie-te la primul curs pentru a începe călătoria ta."
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salut, prietene"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Запишитесь на первый курс."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Привет, друг"
           }
         }
       }
     },
-    "dashboard.noCoursesTitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No courses yet"
+    "dashboard.helloName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hello, %@"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Niciun curs încă"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salut, %@"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Пока нет курсов"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Привет, %@"
           }
         }
       }
     },
-    "dashboard.notifications" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notifications"
+    "dashboard.heroSubtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue your chocolate journey."
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notificări"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuă călătoria ta cu ciocolată."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Уведомления"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжите своё шоколадное путешествие."
           }
         }
       }
     },
-    "dashboard.overall" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Overall progress"
+    "dashboard.noCourses": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enroll in your first course to start your chocolate journey."
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Progres general"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Înscrie-te la primul curs pentru a începe călătoria ta."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Общий прогресс"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запишитесь на первый курс."
           }
         }
       }
     },
-    "dashboard.resume" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Resume lesson"
+    "dashboard.noCoursesTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No courses yet"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reia lecția"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niciun curs încă"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Продолжить урок"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пока нет курсов"
           }
         }
       }
     },
-    "dashboard.stat.enrolled" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enrolled"
+    "dashboard.notifications": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Înscris"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notificări"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Курсы"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уведомления"
           }
         }
       }
     },
-    "dashboard.stat.lessons" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lessons"
+    "dashboard.overall": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overall progress"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lecții"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progres general"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Уроки"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Общий прогресс"
           }
         }
       }
     },
-    "dashboard.stat.progress" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Progress"
+    "dashboard.resume": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume lesson"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Progres"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reia lecția"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Прогресс"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжить урок"
           }
         }
       }
     },
-    "dashboard.subPrompt" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What would you like to learn today?"
+    "dashboard.stat.enrolled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enrolled"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ce ai vrea să înveți azi?"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Înscris"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Что хотите изучить сегодня?"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Курсы"
           }
         }
       }
     },
-    "dashboard.welcomeBack" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Welcome back"
+    "dashboard.stat.lessons": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lessons"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bine ai revenit"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecții"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "С возвращением"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Уроки"
           }
         }
       }
     },
-    "dashboard.welcomeBackName" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Welcome back, %@"
+    "dashboard.stat.progress": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bine ai revenit, %@"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progres"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "С возвращением, %@"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прогресс"
           }
         }
       }
     },
-    "dashboard.yourCourses" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your courses"
+    "dashboard.subPrompt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What would you like to learn today?"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cursurile tale"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce ai vrea să înveți azi?"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ваши курсы"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Что хотите изучить сегодня?"
           }
         }
       }
     },
-    "header.avatar" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your profile"
+    "dashboard.welcomeBack": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome back"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Profilul tău"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bine ai revenit"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ваш профиль"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С возвращением"
           }
         }
       }
     },
-    "lesson.completed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Completed"
+    "dashboard.welcomeBackName": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome back, %@"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Finalizat"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bine ai revenit, %@"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Завершено"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "С возвращением, %@"
           }
         }
       }
     },
-    "lesson.eyebrow" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LESSON"
+    "dashboard.yourCourses": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your courses"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "LECȚIE"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cursurile tale"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "УРОК"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваши курсы"
           }
         }
       }
     },
-    "lesson.hasQuiz" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Knowledge check"
+    "header.avatar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your profile"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Test de cunoștințe"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profilul tău"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Проверка знаний"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш профиль"
           }
         }
       }
     },
-    "lesson.next" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continue to next lesson"
+    "lesson.completed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completed"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continuă la lecția următoare"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finalizat"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "К следующему уроку"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Завершено"
           }
         }
       }
     },
-    "lesson.quizEyebrow" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "KNOWLEDGE CHECK"
+    "lesson.eyebrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LESSON"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TEST DE CUNOȘTINȚE"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LECȚIE"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ПРОВЕРКА ЗНАНИЙ"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "УРОК"
           }
         }
       }
     },
-    "profile.eyebrow" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MY PROFILE"
+    "lesson.hasQuiz": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knowledge check"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PROFILUL MEU"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Test de cunoștințe"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "МОЙ ПРОФИЛЬ"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка знаний"
           }
         }
       }
     },
-    "profile.feedback" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Send feedback"
+    "lesson.next": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue to next lesson"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trimite feedback"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuă la lecția următoare"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Отправить отзыв"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "К следующему уроку"
           }
         }
       }
     },
-    "profile.feedbackMessage" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Email us at hello@delice.academy"
+    "lesson.quizEyebrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KNOWLEDGE CHECK"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Trimite-ne email la hello@delice.academy"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TEST DE CUNOȘTINȚE"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Напишите нам hello@delice.academy"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПРОВЕРКА ЗНАНИЙ"
           }
         }
       }
     },
-    "profile.headerSubtitleFallback" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your account"
+    "profile.eyebrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MY PROFILE"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contul tău"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PROFILUL MEU"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ваш аккаунт"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "МОЙ ПРОФИЛЬ"
           }
         }
       }
     },
-    "profile.language" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Language"
+    "profile.feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send feedback"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Limbă"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trimite feedback"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Язык"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отправить отзыв"
           }
         }
       }
     },
-    "profile.privacy" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privacy policy"
+    "profile.feedbackMessage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email us at hello@delice.academy"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Politica de confidențialitate"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trimite-ne email la hello@delice.academy"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Политика конфиденциальности"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Напишите нам hello@delice.academy"
           }
         }
       }
     },
-    "profile.role" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Role"
+    "profile.headerSubtitleFallback": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rol"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contul tău"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Роль"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ваш аккаунт"
           }
         }
       }
     },
-    "profile.section.about" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "About"
+    "profile.language": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Despre"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limbă"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "О приложении"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Язык"
           }
         }
       }
     },
-    "profile.section.preferences" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preferences"
+    "profile.privacy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Preferințe"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Politica de confidențialitate"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Настройки"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Политика конфиденциальности"
           }
         }
       }
     },
-    "profile.signOut" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign out"
+    "profile.role": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Role"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deconectare"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rol"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выйти"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Роль"
           }
         }
       }
     },
-    "profile.signOutConfirm" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sign out of your account?"
+    "profile.section.about": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Te deconectezi din cont?"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Despre"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Выйти из аккаунта?"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "О приложении"
           }
         }
       }
     },
-    "profile.terms" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terms of service"
+    "profile.section.preferences": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preferences"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Termenii de utilizare"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preferințe"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Условия использования"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройки"
           }
         }
       }
     },
-    "profile.version" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App version"
+    "profile.signOut": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Versiunea aplicației"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deconectare"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Версия приложения"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выйти"
           }
         }
       }
     },
-    "profile.versionNote" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Délice iOS v0.1 — Phase 1 MVP"
+    "profile.signOutConfirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out of your account?"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Délice iOS v0.1 — Faza 1 MVP"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Te deconectezi din cont?"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Délice iOS v0.1 — Этап 1 MVP"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выйти из аккаунта?"
           }
         }
       }
     },
-    "quiz.checkAnswers" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Check answers"
+    "profile.terms": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms of service"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verifică răspunsurile"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termenii de utilizare"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Проверить ответы"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Условия использования"
           }
         }
       }
     },
-    "quiz.failed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not quite"
+    "profile.version": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App version"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nu chiar"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versiunea aplicației"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не совсем"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Версия приложения"
           }
         }
       }
     },
-    "quiz.passed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Passed"
+    "profile.versionNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Délice iOS v0.1 — Phase 1 MVP"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Promovat"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Délice iOS v0.1 — Faza 1 MVP"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сдан"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Délice iOS v0.1 — Этап 1 MVP"
           }
         }
       }
     },
-    "quiz.scoreCorrect" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "correct"
+    "quiz.checkAnswers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check answers"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "corect"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifică răspunsurile"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "правильно"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверить ответы"
           }
         }
       }
     },
-    "quiz.tryAgain" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Try again"
+    "quiz.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not quite"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Încearcă din nou"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu chiar"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Попробовать снова"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не совсем"
           }
         }
       }
     },
-    "shop.addToCart" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add to cart"
+    "quiz.passed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passed"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adaugă în coș"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Promovat"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Добавить в корзину"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сдан"
           }
         }
       }
     },
-    "shop.addedToast" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Added to cart"
+    "quiz.scoreCorrect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "correct"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adăugat în coș"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "corect"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Добавлено в корзину"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "правильно"
           }
         }
       }
     },
-    "shop.allergens" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allergens"
+    "quiz.tryAgain": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Alergeni"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Încearcă din nou"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Аллергены"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Попробовать снова"
           }
         }
       }
     },
-    "shop.cart" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cart"
+    "shop.addToCart": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to cart"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Coș"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaugă în coș"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Корзина"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавить в корзину"
           }
         }
       }
     },
-    "shop.checkout" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continue on web"
+    "shop.addedToast": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added to cart"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continuă pe web"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adăugat în coș"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Продолжить на сайте"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавлено в корзину"
           }
         }
       }
     },
-    "shop.eyebrow" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DÉLICE SHOP"
+    "shop.allergens": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allergens"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MAGAZIN DÉLICE"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alergeni"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "МАГАЗИН DÉLICE"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Аллергены"
           }
         }
       }
     },
-    "shop.featured" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "FEATURED"
+    "shop.cart": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cart"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "RECOMANDAT"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coș"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "РЕКОМЕНДУЕМ"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Корзина"
           }
         }
       }
     },
-    "shop.headerSubtitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Crafted in small batches"
+    "shop.checkout": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue on web"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Făcut în loturi mici"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuă pe web"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Создано малыми партиями"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжить на сайте"
           }
         }
       }
     },
-    "shop.heroSubtitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Single-origin cocoa, slow-conched. Shipped from Moldova."
+    "shop.eyebrow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DÉLICE SHOP"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cacao de origine unică. Trimis din Moldova."
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MAGAZIN DÉLICE"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Какао одного происхождения. Доставка из Молдовы."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "МАГАЗИН DÉLICE"
           }
         }
       }
     },
-    "shop.heroTitle" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Crafted in small batches"
+    "shop.featured": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FEATURED"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Făcut în loturi mici"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RECOMANDAT"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Создано малыми партиями"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "РЕКОМЕНДУЕМ"
           }
         }
       }
     },
-    "shop.orderCTA" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Order on delice.academy"
+    "shop.headerSubtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crafted in small batches"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comandă pe delice.academy"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Făcut în loturi mici"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Заказать на delice.academy"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создано малыми партиями"
           }
         }
       }
     },
-    "shop.orderCTAHint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opens delice.academy in an in-app browser."
+    "shop.heroSubtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Single-origin cocoa, slow-conched. Shipped from Moldova."
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deschide delice.academy în browser."
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cacao de origine unică. Trimis din Moldova."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Открывает delice.academy в браузере."
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Какао одного происхождения. Доставка из Молдовы."
           }
         }
       }
     },
-    "tab.catalog" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "School"
+    "shop.heroTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crafted in small batches"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Școală"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Făcut în loturi mici"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Школа"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Создано малыми партиями"
           }
         }
       }
     },
-    "tab.chat" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chat"
+    "shop.orderCTA": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Order on delice.academy"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chat"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comandă pe delice.academy"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Чат"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заказать на delice.academy"
           }
         }
       }
     },
-    "tab.learning" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Learning"
+    "shop.orderCTAHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens delice.academy in an in-app browser."
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Învățare"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide delice.academy în browser."
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Обучение"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открывает delice.academy в браузере."
           }
         }
       }
     },
-    "tab.profile" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Profile"
+    "tab.catalog": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "School"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Profil"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Școală"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Профиль"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Школа"
           }
         }
       }
     },
-    "tab.shop" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shop"
+    "tab.chat": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat"
           }
         },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Magazin"
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chat"
           }
         },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Магазин"
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чат"
+          }
+        }
+      }
+    },
+    "tab.learning": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Learning"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Învățare"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обучение"
+          }
+        }
+      }
+    },
+    "tab.profile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profil"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Профиль"
+          }
+        }
+      }
+    },
+    "tab.shop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shop"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magazin"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Магазин"
           }
         }
       }
     }
   },
-  "version" : "1.1"
+  "version": "1.1"
 }

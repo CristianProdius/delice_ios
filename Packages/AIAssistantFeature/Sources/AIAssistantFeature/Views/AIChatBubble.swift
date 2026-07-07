@@ -9,7 +9,7 @@ struct AIChatBubble: View {
             if message.role == .user { Spacer(minLength: 40) }
             if message.role == .assistant {
                 Image(systemName: "sparkles")
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(DeliceTypography.bodySemibold(size: 12))
                     .foregroundStyle(DeliceColors.brandAccent)
                     .padding(.bottom, 8)
                     .accessibilityHidden(true)

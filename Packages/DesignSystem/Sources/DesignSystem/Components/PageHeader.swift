@@ -26,18 +26,20 @@ public struct PageHeader<Trailing: View>: View {
     public var body: some View {
         HStack(spacing: DeliceSpacing.sm + 2) {
             DefaultAvatar(size: 34, imageURL: avatarImageURL, initials: avatarInitials)
-                .accessibilityLabel(Text(String(localized: "header.avatar",
+                .accessibilityLabel(Text(appString(localized: "header.avatar",
                                                   defaultValue: "Your profile")))
 
             VStack(alignment: .leading, spacing: 1) {
                 Text(title)
                     .font(DeliceTypography.displayBold(size: 17))
                     .foregroundStyle(DeliceColors.brandPrimaryText)
-                    .lineLimit(1)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.85)
                 Text(subtitle)
                     .font(DeliceTypography.body(size: 11))
                     .foregroundStyle(DeliceColors.secondaryFG)
-                    .lineLimit(1)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.85)
             }
 
             Spacer(minLength: DeliceSpacing.sm)
@@ -82,7 +84,7 @@ public struct HeaderIconButton: View {
         Button(action: action) {
             ZStack(alignment: .topTrailing) {
                 Image(systemName: systemName)
-                    .font(.system(size: 14, weight: .medium))
+                    .font(DeliceTypography.bodyMedium(size: 14))
                     .foregroundStyle(DeliceColors.brandPrimaryText)
                     .frame(width: 34, height: 34)
                     .background(Circle().fill(DeliceColors.cardSurface))
@@ -91,7 +93,7 @@ public struct HeaderIconButton: View {
                     )
                 if badgeCount > 0 {
                     Text("\(min(badgeCount, 99))")
-                        .font(.system(size: 9, weight: .bold))
+                        .font(DeliceTypography.bodySemibold(size: 9))
                         .foregroundStyle(.white)
                         .padding(.horizontal, 4)
                         .frame(minWidth: 14, minHeight: 14)

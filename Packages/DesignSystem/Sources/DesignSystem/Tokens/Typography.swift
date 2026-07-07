@@ -38,7 +38,11 @@ public enum DeliceTypography {
 
     public static func displayBold(size: CGFloat) -> Font {
         DeliceFonts.registerOnce()
-        return Font.custom("PlayfairDisplay-Bold", size: size, relativeTo: .title)
+        // The bundled Playfair is a variable font registered under the PostScript name
+        // "PlayfairDisplay-Regular" — there is NO "PlayfairDisplay-Bold" face, so asking for
+        // it silently fell back to the system sans-serif. Request the real registered face and
+        // apply bold weight (engages the variable weight axis) so titles render in the brand serif.
+        return Font.custom("PlayfairDisplay-Regular", size: size, relativeTo: .title).weight(.bold)
     }
 
     public static func body(size: CGFloat = 16) -> Font {

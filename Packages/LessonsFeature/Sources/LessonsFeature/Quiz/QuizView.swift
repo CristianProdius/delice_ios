@@ -23,12 +23,12 @@ public struct QuizView: View {
 
             if viewModel.isSubmitted {
                 resultBanner
-                Button(String(localized: "quiz.tryAgain", defaultValue: "Try again")) {
+                Button(appString(localized: "quiz.tryAgain", defaultValue: "Try again")) {
                     viewModel.retry()
                 }
                 .buttonStyle(DeliceButtonStyle.secondary)
             } else {
-                Button(String(localized: "quiz.checkAnswers", defaultValue: "Check answers")) {
+                Button(appString(localized: "quiz.checkAnswers", defaultValue: "Check answers")) {
                     viewModel.submit()
                     if viewModel.didPass { onPassed() }
                 }
@@ -42,12 +42,12 @@ public struct QuizView: View {
         let passed = viewModel.didPass
         HStack(spacing: DeliceSpacing.md) {
             Image(systemName: passed ? "checkmark.seal.fill" : "xmark.octagon.fill")
-                .foregroundStyle(passed ? .green : DeliceColors.destructive)
+                .foregroundStyle(passed ? DeliceColors.skillLevelBeginner : DeliceColors.destructive)
             VStack(alignment: .leading) {
-                Text(passed ? String(localized: "quiz.passed", defaultValue: "Passed")
-                            : String(localized: "quiz.failed", defaultValue: "Not quite"))
+                Text(passed ? appString(localized: "quiz.passed", defaultValue: "Passed")
+                            : appString(localized: "quiz.failed", defaultValue: "Not quite"))
                     .font(DeliceTypography.bodySemibold(size: 15))
-                Text("\(viewModel.score)% \(String(localized: "quiz.scoreCorrect", defaultValue: "correct"))")
+                Text("\(viewModel.score)% \(appString(localized: "quiz.scoreCorrect", defaultValue: "correct"))")
                     .font(DeliceTypography.body(size: 13))
                     .foregroundStyle(DeliceColors.secondaryFG)
             }
@@ -76,7 +76,7 @@ public struct QuizView: View {
                         Text(option.label).font(DeliceTypography.body(size: 14))
                             .foregroundStyle(DeliceColors.foreground)
                         Spacer()
-                        if revealCorrect { Image(systemName: "checkmark").foregroundStyle(.green) }
+                        if revealCorrect { Image(systemName: "checkmark").foregroundStyle(DeliceColors.skillLevelBeginner) }
                         if revealIncorrect { Image(systemName: "xmark").foregroundStyle(DeliceColors.destructive) }
                     }
                     .padding(DeliceSpacing.md)
@@ -99,7 +99,7 @@ public struct QuizView: View {
     }
 
     private func rowBackground(selected: Bool, revealCorrect: Bool, revealIncorrect: Bool) -> Color {
-        if revealCorrect { return Color.green.opacity(0.12) }
+        if revealCorrect { return DeliceColors.skillLevelBeginner.opacity(0.12) }
         if revealIncorrect { return DeliceColors.destructive.opacity(0.12) }
         if selected { return DeliceColors.brandAccent.opacity(0.15) }
         return DeliceColors.background.opacity(0.5)

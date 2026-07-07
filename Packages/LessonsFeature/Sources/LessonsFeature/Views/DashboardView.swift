@@ -116,7 +116,7 @@ public struct DashboardView: View {
 
     private var sectionHeader: some View {
         HStack {
-            Text(String(localized: "dashboard.yourCourses",
+            Text(appString(localized: "dashboard.yourCourses",
                         defaultValue: "Your courses"))
                 .font(DeliceTypography.displayBold(size: 20))
                 .foregroundStyle(DeliceColors.brandPrimaryText)
@@ -134,14 +134,14 @@ public struct DashboardView: View {
     private func errorState(_ err: String) -> some View {
         VStack(spacing: DeliceSpacing.md) {
             Image(systemName: "wifi.exclamationmark")
-                .font(.system(size: 32))
+                .font(DeliceTypography.displayBold(size: 30))
                 .foregroundStyle(DeliceColors.mutedFG)
                 .accessibilityHidden(true)
             Text(err)
                 .font(DeliceTypography.body())
                 .foregroundStyle(DeliceColors.secondaryFG)
                 .multilineTextAlignment(.center)
-            Button(String(localized: "common.retry", defaultValue: "Retry")) {
+            Button(appString(localized: "common.retry", defaultValue: "Retry")) {
                 Task { await viewModel.load() }
             }
             .buttonStyle(DeliceButtonStyle.secondary)
@@ -155,20 +155,20 @@ public struct DashboardView: View {
         VStack(alignment: .leading, spacing: DeliceSpacing.lg) {
             VStack(spacing: DeliceSpacing.sm) {
                 Image(systemName: "graduationcap")
-                    .font(.system(size: 38))
+                    .font(DeliceTypography.displayBold(size: 30))
                     .foregroundStyle(DeliceColors.brandAccent)
                     .accessibilityHidden(true)
-                Text(String(localized: "dashboard.noCoursesTitle",
+                Text(appString(localized: "dashboard.noCoursesTitle",
                             defaultValue: "Start your chocolate journey"))
                     .font(DeliceTypography.displayBold(size: 22))
                     .foregroundStyle(DeliceColors.brandPrimaryText)
                     .multilineTextAlignment(.center)
-                Text(String(localized: "dashboard.noCourses",
+                Text(appString(localized: "dashboard.noCourses",
                             defaultValue: "Browse courses below or read from the journal while you decide."))
                     .font(DeliceTypography.body())
                     .foregroundStyle(DeliceColors.secondaryFG)
                     .multilineTextAlignment(.center)
-                Button(String(localized: "dashboard.browseCourses",
+                Button(appString(localized: "dashboard.browseCourses",
                               defaultValue: "Browse courses")) {
                     onBrowseCatalog()
                 }
@@ -193,9 +193,9 @@ public struct DashboardView: View {
 
     private var discoverSection: some View {
         VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
-            sectionEyebrow(String(localized: "dashboard.discoverEyebrow",
+            sectionEyebrow(appString(localized: "dashboard.discoverEyebrow",
                                   defaultValue: "DISCOVER"))
-            Text(String(localized: "dashboard.popularCourses",
+            Text(appString(localized: "dashboard.popularCourses",
                         defaultValue: "Popular courses"))
                 .font(DeliceTypography.displayBold(size: 20))
                 .foregroundStyle(DeliceColors.brandPrimaryText)
@@ -213,9 +213,9 @@ public struct DashboardView: View {
 
     private var journalSection: some View {
         VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
-            sectionEyebrow(String(localized: "dashboard.journalEyebrow",
+            sectionEyebrow(appString(localized: "dashboard.journalEyebrow",
                                   defaultValue: "FROM THE JOURNAL"))
-            Text(String(localized: "dashboard.recentReads",
+            Text(appString(localized: "dashboard.recentReads",
                         defaultValue: "Recent reads"))
                 .font(DeliceTypography.displayBold(size: 20))
                 .foregroundStyle(DeliceColors.brandPrimaryText)
@@ -278,7 +278,7 @@ private struct DiscoverCourseRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
 
             Image(systemName: "chevron.right")
-                .font(.system(size: 12, weight: .semibold))
+                .font(DeliceTypography.bodySemibold(size: 12))
                 .foregroundStyle(DeliceColors.mutedFG)
                 .accessibilityHidden(true)
         }

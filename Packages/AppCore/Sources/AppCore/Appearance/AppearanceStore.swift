@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import SwiftUI
+import DesignSystem
 
 public enum AppAppearance: String, CaseIterable, Identifiable, Sendable {
     case light, dark, system
@@ -9,9 +10,9 @@ public enum AppAppearance: String, CaseIterable, Identifiable, Sendable {
 
     public var displayName: String {
         switch self {
-        case .light:  String(localized: "appearance.light", defaultValue: "Light")
-        case .dark:   String(localized: "appearance.dark", defaultValue: "Dark")
-        case .system: String(localized: "appearance.system", defaultValue: "System")
+        case .light:  appString(localized: "appearance.light", defaultValue: "Light")
+        case .dark:   appString(localized: "appearance.dark", defaultValue: "Dark")
+        case .system: appString(localized: "appearance.system", defaultValue: "System")
         }
     }
 

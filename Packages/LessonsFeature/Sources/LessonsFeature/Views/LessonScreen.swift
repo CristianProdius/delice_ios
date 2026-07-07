@@ -43,10 +43,10 @@ public struct LessonScreen: View {
     private var notEnrolledState: some View {
         VStack(spacing: DeliceSpacing.md) {
             Image(systemName: "lock.fill")
-                .font(.system(size: 32))
+                .font(DeliceTypography.displayBold(size: 30))
                 .foregroundStyle(DeliceColors.brandAccent)
                 .accessibilityHidden(true)
-            Text(String(localized: "lesson.notEnrolledTitle",
+            Text(appString(localized: "lesson.notEnrolledTitle",
                         defaultValue: "Enrollment required"))
                 .font(DeliceTypography.bodySemibold(size: 18))
                 .foregroundStyle(DeliceColors.foreground)
@@ -57,12 +57,12 @@ public struct LessonScreen: View {
                 .font(DeliceTypography.body())
                 .foregroundStyle(DeliceColors.secondaryFG)
                 .multilineTextAlignment(.center)
-            Button(String(localized: "lesson.enrollCTA",
-                          defaultValue: "Enroll in this course")) {
-                // CTA wiring lands when the enrollment flow is in place.
-            }
-            .buttonStyle(DeliceButtonStyle.primary)
-            .padding(.top, DeliceSpacing.sm)
+            Text(appString(localized: "lesson.notEnrolledHint",
+                        defaultValue: "Return to the course page to check access details or start with an available preview lesson."))
+                .font(DeliceTypography.body(size: 13))
+                .foregroundStyle(DeliceColors.mutedFG)
+                .multilineTextAlignment(.center)
+                .padding(.top, DeliceSpacing.xs)
         }
         .padding(DeliceSpacing.lg)
         .frame(maxWidth: .infinity)
@@ -98,7 +98,7 @@ public struct LessonScreen: View {
                 )
                 .aspectRatio(16/9, contentMode: .fit)
                 .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.lg))
-                .shadow(color: .black.opacity(0.18), radius: 12, x: 0, y: 6)
+                .deliceCardShadow()
             }
             #endif
 
@@ -115,7 +115,7 @@ public struct LessonScreen: View {
                         Rectangle()
                             .fill(DeliceColors.brandAccent)
                             .frame(width: 18, height: 1.5)
-                        Text(String(localized: "lesson.quizEyebrow",
+                        Text(appString(localized: "lesson.quizEyebrow",
                                     defaultValue: "KNOWLEDGE CHECK"))
                             .font(DeliceTypography.bodySemibold(size: 11))
                             .foregroundStyle(DeliceColors.brandAccent)
@@ -133,7 +133,7 @@ public struct LessonScreen: View {
                     onNextLesson?(nextID)
                 } label: {
                     HStack(spacing: 6) {
-                        Text(String(localized: "lesson.next",
+                        Text(appString(localized: "lesson.next",
                                     defaultValue: "Continue to next lesson"))
                         Image(systemName: "arrow.right")
                             .accessibilityHidden(true)
@@ -151,11 +151,11 @@ public struct LessonScreen: View {
                 .fill(DeliceColors.cardSurface)
                 .aspectRatio(16/9, contentMode: .fit)
             VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
-                RoundedRectangle(cornerRadius: 4)
+                RoundedRectangle(cornerRadius: DeliceRadius.sm)
                     .fill(DeliceColors.foreground.opacity(0.12))
                     .frame(height: 20)
                     .padding(.trailing, 60)
-                RoundedRectangle(cornerRadius: 4)
+                RoundedRectangle(cornerRadius: DeliceRadius.sm)
                     .fill(DeliceColors.foreground.opacity(0.08))
                     .frame(height: 14)
                     .padding(.trailing, 120)
@@ -168,14 +168,14 @@ public struct LessonScreen: View {
     private func errorState(_ err: String) -> some View {
         VStack(spacing: DeliceSpacing.md) {
             Image(systemName: "wifi.exclamationmark")
-                .font(.system(size: 32))
+                .font(DeliceTypography.displayBold(size: 30))
                 .foregroundStyle(DeliceColors.mutedFG)
                 .accessibilityHidden(true)
             Text(err)
                 .font(DeliceTypography.body())
                 .foregroundStyle(DeliceColors.secondaryFG)
                 .multilineTextAlignment(.center)
-            Button(String(localized: "common.retry",
+            Button(appString(localized: "common.retry",
                           defaultValue: "Retry")) {
                 Task { await viewModel.load() }
             }

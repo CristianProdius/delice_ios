@@ -11,15 +11,26 @@ public final class TokenRefresher: AuthRefreshing, @unchecked Sendable {
     private let baseURL: URL
     private let tokenStore: TokenStore
     private let session: URLSession
+    /// Invoked when the refresh fails *definitively* (no refresh token, or the
+    /// backend rejects the refresh token) — i.e. the session is truly dead and the
+    /// app should sign the user out. NOT called for transient failures (offline, 5xx).
+    private let onAuthExpired: (() async -> Void)?
 
-    public init(baseURL: URL, tokenStore: TokenStore, session: URLSession = .shared) {
+    public init(baseURL: URL,
+                tokenStore: TokenStore,
+                session: URLSession = .shared,
+                onAuthExpired: (() async -> Void)? = nil) {
         self.baseURL = baseURL
         self.tokenStore = tokenStore
         self.session = session
+        self.onAuthExpired = onAuthExpired
     }
 
     public func refresh() async -> Bool {
-        guard let refreshToken = await tokenStore.refreshToken() else { return false }
+        guard let refreshToken = await tokenStore.refreshToken() else {
+            await onAuthExpired?()   // nothing to refresh with — session is dead
+            return false
+        }
 
         let url = baseURL.appendingPathComponent("/api/mobile/auth/refresh")
         var req = URLRequest(url: url)
@@ -35,8 +46,13 @@ public final class TokenRefresher: AuthRefreshing, @unchecked Sendable {
 
         do {
             let (data, response) = try await session.data(for: req)
-            guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+            guard let http = response as? HTTPURLResponse else { return false }
+            if http.statusCode == 401 || http.statusCode == 403 {
+                await onAuthExpired?()   // refresh token rejected — sign out, route to login
                 return false
+            }
+            guard http.statusCode == 200 else {
+                return false   // transient (5xx etc.) — keep the session, allow retry
             }
             let dec = JSONDecoder()
             dec.dateDecodingStrategy = .iso8601

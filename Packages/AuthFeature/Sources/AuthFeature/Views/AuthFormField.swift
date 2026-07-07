@@ -55,11 +55,11 @@ struct AuthFormField: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 13)
                 .background(
-                    RoundedRectangle(cornerRadius: 10)
+                    RoundedRectangle(cornerRadius: DeliceRadius.lg)
                         .fill(DeliceColors.background)
                 )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 10)
+                    RoundedRectangle(cornerRadius: DeliceRadius.lg)
                         .strokeBorder(
                             isFocused ? DeliceColors.brandPrimary.opacity(0.55)
                                       : DeliceColors.foreground.opacity(0.12),
@@ -67,12 +67,12 @@ struct AuthFormField: View {
                         )
                 )
                 .focused($isFocused)
-                .animation(.easeOut(duration: 0.15), value: isFocused)
+                .animation(DeliceMotion.fast, value: isFocused)
 
             if let errorMessage {
                 HStack(alignment: .center, spacing: 4) {
                     Image(systemName: "exclamationmark.circle.fill")
-                        .font(.system(size: 11))
+                        .font(DeliceTypography.bodySemibold(size: 11))
                         .accessibilityHidden(true)
                     Text(errorMessage)
                         .font(DeliceTypography.body(size: 12))

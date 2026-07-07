@@ -5,12 +5,15 @@ import AppCore
 
 public struct ProductDetailView: View {
     @Bindable var viewModel: ProductDetailViewModel
+    public var onAskAI: ((AIContext) -> Void)?
     @Environment(CartStore.self) private var cart
     @State private var showAdded: Bool = false
     @State private var selectedImageIndex: Int = 0
 
-    public init(viewModel: ProductDetailViewModel) {
+    public init(viewModel: ProductDetailViewModel,
+                onAskAI: ((AIContext) -> Void)? = nil) {
         self.viewModel = viewModel
+        self.onAskAI = onAskAI
     }
 
     public var body: some View {
@@ -29,8 +32,7 @@ public struct ProductDetailView: View {
                             .frame(width: width)
                             .padding(.top, DeliceSpacing.xxl)
                     } else if let err = viewModel.errorMessage {
-                        Text(err)
-                            .foregroundStyle(DeliceColors.destructive)
+                        errorState(err)
                             .padding(DeliceSpacing.lg)
                             .frame(width: width)
                     }
@@ -95,14 +97,15 @@ public struct ProductDetailView: View {
             .frame(height: 140)
             .allowsHitTesting(false)
 
-            VStack(alignment: .leading, spacing: 6) {
-                HStack(spacing: 8) {
+            VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
+                HStack(spacing: DeliceSpacing.sm) {
                     if let category = product.category, !category.isEmpty {
                         Text(category.uppercased())
                             .font(DeliceTypography.bodySemibold(size: 11))
                             .tracking(2)
                             .foregroundStyle(.white)
-                            .padding(.horizontal, 10).padding(.vertical, 5)
+                            .padding(.horizontal, DeliceSpacing.md)
+                            .padding(.vertical, DeliceSpacing.xs + 1)
                             .background(Capsule().fill(DeliceColors.brandAccent.opacity(0.92)))
                     }
 
@@ -131,14 +134,15 @@ public struct ProductDetailView: View {
             case .outOfStock: return ("Sold out", DeliceColors.destructive)
             }
         }()
-        HStack(spacing: 5) {
-            Circle().fill(color).frame(width: 6, height: 6)
+        HStack(spacing: DeliceSpacing.xs) {
+            Circle().fill(color).frame(width: DeliceSpacing.sm, height: DeliceSpacing.sm)
             Text(text.uppercased())
                 .font(DeliceTypography.bodySemibold(size: 10))
                 .tracking(1.5)
                 .foregroundStyle(.white)
         }
-        .padding(.horizontal, 9).padding(.vertical, 5)
+        .padding(.horizontal, DeliceSpacing.sm + 1)
+        .padding(.vertical, DeliceSpacing.xs + 1)
         .background(Capsule().fill(.black.opacity(0.42)))
         .overlay(Capsule().strokeBorder(.white.opacity(0.25), lineWidth: 0.5))
     }
@@ -169,9 +173,33 @@ public struct ProductDetailView: View {
                     .foregroundStyle(DeliceColors.secondaryFG)
             }
 
+            if let onAskAI {
+                Button {
+                    onAskAI(.product(productSlug: product.slug))
+                } label: {
+                    HStack(spacing: DeliceSpacing.sm) {
+                        Image(systemName: "sparkles")
+                            .font(DeliceTypography.bodySemibold(size: 14))
+                            .accessibilityHidden(true)
+                        Text(appString(localized: "ai.askProduct", defaultValue: "Ask AI for pairings"))
+                            .font(DeliceTypography.bodySemibold(size: 14))
+                        Spacer()
+                        Image(systemName: "arrow.right")
+                            .font(DeliceTypography.bodySemibold(size: 12))
+                            .accessibilityHidden(true)
+                    }
+                    .foregroundStyle(DeliceColors.brandPrimaryText)
+                    .padding(DeliceSpacing.md)
+                    .frame(minHeight: 44)
+                    .background(DeliceColors.brandAccent.opacity(0.16))
+                    .clipShape(RoundedRectangle(cornerRadius: DeliceRadius.lg))
+                }
+                .buttonStyle(.plain)
+            }
+
             if let desc = product.description, !desc.isEmpty {
                 VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
-                    sectionEyebrow(String(localized: "shop.aboutEyebrow",
+                    sectionEyebrow(appString(localized: "shop.aboutEyebrow",
                                           defaultValue: "ABOUT"))
                     Text(desc)
                         .font(DeliceTypography.body(size: 15))
@@ -182,7 +210,7 @@ public struct ProductDetailView: View {
 
             if !product.allergens.isEmpty {
                 VStack(alignment: .leading, spacing: DeliceSpacing.sm) {
-                    sectionEyebrow(String(localized: "shop.allergens",
+                    sectionEyebrow(appString(localized: "shop.allergens",
                                           defaultValue: "ALLERGENS"))
                     FlowChips(values: product.allergens.map { $0.capitalized })
                 }
@@ -197,7 +225,7 @@ public struct ProductDetailView: View {
 
     @ViewBuilder
     private func sectionEyebrow(_ text: String) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: DeliceSpacing.sm) {
             Rectangle()
                 .fill(DeliceColors.brandAccent)
                 .frame(width: 18, height: 1.5)
@@ -212,41 +240,56 @@ public struct ProductDetailView: View {
 
     @ViewBuilder
     private func stickyCTA(product: ProductDetail) -> some View {
+        let isAvailable = product.availability != .outOfStock
         VStack(spacing: 0) {
             Divider().opacity(0.4)
-            HStack(spacing: DeliceSpacing.md) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(String(localized: "shop.priceLabel", defaultValue: "Price"))
-                        .font(DeliceTypography.body(size: 10))
-                        .tracking(1.5)
-                        .foregroundStyle(DeliceColors.mutedFG)
-                    Text(product.price.formatted(.currency(code: product.currency).precision(.fractionLength(0...2))))
-                        .font(DeliceTypography.displayBold(size: 20))
-                        .foregroundStyle(DeliceColors.brandPrimaryText)
-                        .monospacedDigit()
-                }
-
-                Spacer(minLength: DeliceSpacing.md)
-
-                Button {
-                    addCurrentToCart(product)
-                } label: {
-                    HStack(spacing: 6) {
-                        Image(systemName: showAdded ? "checkmark" : "bag.badge.plus")
-                            .accessibilityHidden(true)
-                        Text(showAdded
-                             ? String(localized: "shop.addedToast", defaultValue: "Added")
-                             : String(localized: "shop.addToCart", defaultValue: "Add to cart"))
+            VStack(spacing: DeliceSpacing.xs) {
+                HStack(spacing: DeliceSpacing.md) {
+                    VStack(alignment: .leading, spacing: DeliceSpacing.xs / 2) {
+                        Text(appString(localized: "shop.priceLabel", defaultValue: "Price"))
+                            .font(DeliceTypography.body(size: 10))
+                            .tracking(1.5)
+                            .foregroundStyle(DeliceColors.mutedFG)
+                        Text(product.price.formatted(.currency(code: product.currency).precision(.fractionLength(0...2))))
+                            .font(DeliceTypography.displayBold(size: 20))
+                            .foregroundStyle(DeliceColors.brandPrimaryText)
+                            .monospacedDigit()
                     }
-                    .frame(maxWidth: .infinity)
+
+                    Spacer(minLength: DeliceSpacing.md)
+
+                    Button {
+                        addCurrentToCart(product)
+                    } label: {
+                        HStack(spacing: DeliceSpacing.sm) {
+                            Image(systemName: isAvailable ? (showAdded ? "checkmark" : "bag.badge.plus") : "xmark.circle")
+                                .font(DeliceTypography.bodySemibold(size: 13))
+                                .accessibilityHidden(true)
+                            Text(isAvailable
+                                 ? (showAdded
+                                    ? appString(localized: "shop.addedToast", defaultValue: "Added")
+                                    : appString(localized: "shop.addToCart", defaultValue: "Add to cart"))
+                                 : appString(localized: "shop.soldOut", defaultValue: "Sold out"))
+                        }
+                        .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(DeliceButtonStyle(variant: isAvailable ? .primary : .secondary))
+                    .frame(minWidth: 160)
+                    .disabled(!isAvailable)
                 }
-                .buttonStyle(DeliceButtonStyle.primary)
-                .frame(minWidth: 160)
-                .disabled(product.availability == .outOfStock)
+
+                Text(isAvailable
+                     ? appString(localized: "shop.checkoutHandoff",
+                               defaultValue: "Adds to your cart for secure checkout on delice.academy.")
+                     : appString(localized: "shop.outOfStockHint",
+                               defaultValue: "This batch is unavailable right now."))
+                    .font(DeliceTypography.body(size: 11))
+                    .foregroundStyle(DeliceColors.mutedFG)
+                    .multilineTextAlignment(.center)
             }
             .padding(.horizontal, DeliceSpacing.lg)
             .padding(.vertical, DeliceSpacing.md)
-            .background(.ultraThinMaterial)
+            .background(DeliceColors.cardSurface)
         }
     }
 
@@ -282,23 +325,42 @@ public struct ProductDetailView: View {
             Rectangle()
                 .fill(DeliceColors.cardSurface)
                 .aspectRatio(1, contentMode: .fit)
-            VStack(alignment: .leading, spacing: 10) {
-                RoundedRectangle(cornerRadius: 4)
+            VStack(alignment: .leading, spacing: DeliceSpacing.md) {
+                RoundedRectangle(cornerRadius: DeliceRadius.sm)
                     .fill(DeliceColors.foreground.opacity(0.12))
-                    .frame(height: 28)
-                    .padding(.trailing, 80)
-                RoundedRectangle(cornerRadius: 4)
+                    .frame(height: DeliceSpacing.xxl - DeliceSpacing.xs)
+                    .padding(.trailing, DeliceSpacing.xxl * 2 + DeliceSpacing.lg)
+                RoundedRectangle(cornerRadius: DeliceRadius.sm)
                     .fill(DeliceColors.foreground.opacity(0.08))
-                    .frame(height: 14)
-                    .padding(.trailing, 120)
-                RoundedRectangle(cornerRadius: 4)
+                    .frame(height: DeliceSpacing.lg - DeliceSpacing.xs / 2)
+                    .padding(.trailing, DeliceSpacing.xxl * 3 + DeliceSpacing.xl)
+                RoundedRectangle(cornerRadius: DeliceRadius.sm)
                     .fill(DeliceColors.foreground.opacity(0.08))
-                    .frame(height: 14)
-                    .padding(.trailing, 40)
+                    .frame(height: DeliceSpacing.lg - DeliceSpacing.xs / 2)
+                    .padding(.trailing, DeliceSpacing.xxl + DeliceSpacing.sm)
             }
             .padding(.horizontal, DeliceSpacing.lg)
         }
         .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private func errorState(_ err: String) -> some View {
+        VStack(spacing: DeliceSpacing.md) {
+            Image(systemName: "wifi.exclamationmark")
+                .font(DeliceTypography.displayBold(size: 30))
+                .foregroundStyle(DeliceColors.mutedFG)
+                .accessibilityHidden(true)
+            Text(err)
+                .font(DeliceTypography.body(size: 15))
+                .foregroundStyle(DeliceColors.secondaryFG)
+                .multilineTextAlignment(.center)
+            Button(appString(localized: "common.retry", defaultValue: "Retry")) {
+                Task { await viewModel.load() }
+            }
+            .buttonStyle(DeliceButtonStyle.secondary)
+        }
+        .frame(maxWidth: .infinity)
     }
 }
 
@@ -307,11 +369,12 @@ public struct ProductDetailView: View {
 private struct FlowChips: View {
     let values: [String]
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: DeliceSpacing.sm) {
             ForEach(values, id: \.self) { value in
                 Text(value)
                     .font(DeliceTypography.body(size: 12))
-                    .padding(.horizontal, 10).padding(.vertical, 5)
+                    .padding(.horizontal, DeliceSpacing.md)
+                    .padding(.vertical, DeliceSpacing.xs + 1)
                     .background(Capsule().fill(DeliceColors.brandAccent.opacity(0.18)))
             }
         }

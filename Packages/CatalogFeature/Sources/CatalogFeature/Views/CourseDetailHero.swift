@@ -26,7 +26,8 @@ struct CourseDetailHero: View {
                         )
                         .overlay(
                             Image(systemName: "leaf.fill")
-                                .font(.system(size: 60))
+                                .font(DeliceTypography.displayBold(size: 30))
+                                .imageScale(.large)
                                 .foregroundStyle(.white.opacity(0.18))
                         )
                     @unknown default:
@@ -89,10 +90,10 @@ struct CourseDetailHero: View {
 
     private var categoryEyebrow: String {
         switch course.courseType {
-        case .course: return String(localized: "course.eyebrow.course", defaultValue: "COURSE")
-        case .masterclass: return String(localized: "course.eyebrow.masterclass", defaultValue: "MASTERCLASS")
-        case .event: return String(localized: "course.eyebrow.event", defaultValue: "EVENT")
-        case .workshop: return String(localized: "course.eyebrow.workshop", defaultValue: "WORKSHOP")
+        case .course: return appString(localized: "course.eyebrow.course", defaultValue: "COURSE")
+        case .masterclass: return appString(localized: "course.eyebrow.masterclass", defaultValue: "MASTERCLASS")
+        case .event: return appString(localized: "course.eyebrow.event", defaultValue: "EVENT")
+        case .workshop: return appString(localized: "course.eyebrow.workshop", defaultValue: "WORKSHOP")
         }
     }
 }
